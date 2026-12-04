@@ -139,6 +139,9 @@ def build_highlights(topics, group_names, ua, cache_file, per_group=4, cand=8, f
             for c, img in zip(need, ex.map(lambda c: og_image(c["a"]["link"], ua), need)):
                 cache[c["a"]["link"]] = img
         with _lock:
+            if len(cache) > 3000:                      # giữ file gọn: bỏ bớt các bài cũ nhất
+                for k in list(cache)[:1000]:
+                    cache.pop(k, None)
             try:
                 with open(cache_file, "w", encoding="utf-8") as f:
                     json.dump(cache, f, ensure_ascii=False)

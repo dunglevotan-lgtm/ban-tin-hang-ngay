@@ -765,9 +765,34 @@ def render_ban_tin(topics, mode, archive=None):
                            n_sources=n_sources, archive=archive, generated=f"{now_vn():%H:%M %d/%m/%Y}")
 
 
+KEEP_DAYS = 30           # tin cũ hơn số ngày này sẽ tự xóa (tin bạn bấm "Lưu" nằm riêng nên không bị xóa)
+
+
+def cleanup_old(out_dir=None, keep_days=KEEP_DAYS):
+    """Xóa trang lưu trữ (YYYY-MM-DD.html) và bộ nhớ tạm theo ngày cũ hơn keep_days ngày. Chỉ đụng tới đúng các file này."""
+    cutoff = f"{now_vn() - timedelta(days=keep_days):%Y-%m-%d}"
+    targets = [(CACHE_DIR, re.compile(r"^(\d{4}-\d\d-\d\d)_.+\.json$"))]
+    if out_dir and os.path.isdir(out_dir):
+        targets.append((out_dir, re.compile(r"^(\d{4}-\d\d-\d\d)\.html$")))
+    removed = 0
+    for folder, rx in targets:
+        for n in os.listdir(folder):
+            m = rx.match(n)
+            if m and m.group(1) < cutoff:
+                try:
+                    os.remove(os.path.join(folder, n))
+                    removed += 1
+                except OSError:
+                    pass
+    if removed:
+        print(f" Đã xóa {removed} file tin cũ hơn {keep_days} ngày.")
+    return removed
+
+
 def build_site(out_dir, mode="yesterday"):
     """Dựng trang web tĩnh (dùng cho bot GitHub): index.html = bản tin mới nhất, YYYY-MM-DD.html = lưu trữ theo ngày."""
     os.makedirs(out_dir, exist_ok=True)
+    cleanup_old(out_dir)
     topics = load_topics_for_page(mode)
     if not topics:
         print(" Không có dữ liệu để dựng trang.")
@@ -789,7 +814,8 @@ def build_site(out_dir, mode="yesterday"):
                 '.w{max-width:672px;margin:0 auto;padding:50px 15px}h1{font-size:36px;line-height:46px;font-weight:800;margin:0 0 16px}'
                 'a{color:#000;text-decoration:none;border-bottom:1px dotted #ccc}a:hover{color:#888}'
                 'li{margin:6px 0}</style></head><body><div class="w"><h1>Lưu trữ bản tin</h1>'
-                f'<p><a href="index.html">← Bản tin mới nhất</a></p><ul>{li}</ul></div></body></html>')
+                f'<p><a href="index.html">← Bản tin mới nhất</a></p><ul>{li}</ul>'
+                f'<p style="color:#888;font-size:13px">Tin cũ hơn {KEEP_DAYS} ngày được tự xóa. Tin bạn đã bấm “Lưu” thì được giữ lại.</p></div></body></html>')
     print(f" Đã dựng trang: {out_dir} ({len(topics)} chủ đề)")
     return day
 
@@ -875,6 +901,7 @@ if __name__ == "__main__":
             site_dir = os.environ.get("SITE_DIR") or "site"
             build_site(site_dir if os.path.isabs(site_dir) else os.path.join(BASE, site_dir))
         sys.exit(0)
+    cleanup_old()
     warm_up_translators()
     start_prefetch()
     app.run(host=HOST, port=PORT, debug=False, threaded=True)
