@@ -746,6 +746,17 @@ def render_ban_tin(topics, mode, archive=None):
             groups.append({"id": gi + 1, "name": g["name"], "emoji": emoji, "short": short,
                            "n_articles": sum(len(t["articles"]) for t in present),
                            "topics": [{"id": t["id"], "name": t["name"], "n": len(t["articles"])} for t in present]})
+    for t in topics:                      # xếp 3 tầng cho từng chủ đề: cần nhớ (5) -> đáng chú ý (10) -> tin khác
+        scored = []
+        for a in t["articles"]:
+            sc, a["lv"] = highlights.analyse(a)
+            scored.append((sc, a["time"], a))
+        scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
+        ranked = [x[2] for x in scored]
+        t["must"], t["notable"] = ranked[:5], ranked[5:15]
+        t["rest"] = sorted(ranked[15:], key=lambda a: a["time"], reverse=True)
+        words = sum(len((a.get("title_vi", "") + " " + a.get("summary_vi", "")).split()) for a in t["must"])
+        t["read_min"] = max(1, round(words / 110))
     try:
         hero, hl = highlights.build_highlights(topics, [g["name"] for g in groups], UA,
                                                os.path.join(CACHE_DIR, "_anh.json"))

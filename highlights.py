@@ -15,10 +15,10 @@ import requests
 
 # ---- từ khóa: NGHIÊM TRỌNG (thiên tai, tai nạn, sụp đổ, chiến sự...) ----
 SEVERE = [
-    "khẩn cấp", "tử vong", "thiệt mạng", "sập", "sụp đổ", "khủng hoảng", "thảm họa", "phá sản", "vỡ nợ",
+    "khẩn cấp", "tử vong", "thiệt mạng", "sập", "sụp đổ", "khủng hoảng", "phá sản", "vỡ nợ",
     "chiến sự", "tấn công", "động đất", "bão lớn", "siêu bão", "lũ quét", "sạt lở", "cháy lớn", "nổ lớn",
     "đình chỉ", "khởi tố", "bắt giữ", "bê bối", "rò rỉ dữ liệu", "tin tặc", "sự cố",
-    "emergency", "killed", "dead", "death", "collapse", "crisis", "disaster", "bankrupt", "default", "war",
+    "emergency", "killed", "dead", "death", "collapse", "crisis", "bankrupt", "default", "war",
     "attack", "earthquake", "hurricane", "outage", "breach", "hack", "indicted", "arrested", "recall",
 ]
 # ---- từ khóa: ĐẶC BIỆT (kỷ lục, bước ngoặt, biến động mạnh...) ----
@@ -43,8 +43,15 @@ def analyse(a):
     sev = len(set(m.group(0).lower() for m in _SEVERE_RX.finditer(text)))
     spe = len(set(m.group(0).lower() for m in _SPECIAL_RX.finditer(text)))
     also = len(a.get("also") or [])
-    score = 4 * min(also, 5) + 3 * min(sev, 2) + 2 * min(spe, 2) + (1 if a.get("summary_vi") else 0)
-    level = "nghiem-trong" if sev else ("dac-biet" if (spe or also >= 3) else "")
+    score = 4 * min(also, 5) + 2 * min(sev, 2) + min(spe, 2) + (1 if a.get("summary_vi") else 0)
+    # Chỉ gắn nhãn "Nghiêm trọng" khi có từ khóa nặng VÀ có ít nhất một báo khác cùng đưa tin
+    # (một báo dùng chữ "thảm họa" theo nghĩa bóng thì không đủ để coi là nghiêm trọng).
+    if sev and also >= 1:
+        level = "nghiem-trong"
+    elif also >= 2 or sev >= 2 or (spe and also >= 1):
+        level = "dac-biet"
+    else:
+        level = ""
     return score, level
 
 
