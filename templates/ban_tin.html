@@ -91,7 +91,7 @@ body[data-view=topic] .post .crumb{display:block}
 .ov li{margin:10px 0}
 .ov li b{font-weight:700;color:#000}
 .ov .s{display:block;font-size:14px;color:#444;line-height:24px;margin-top:1px}
-.ov .src{font-size:13px;color:var(--mute)}
+.ov .src{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 .art{padding:11px 0;border-top:1px dotted #e4e4e4}
 .list:not(.more) .art:first-child{border-top:0}
 .art a.t{font-weight:700;color:#000;line-height:25px}
@@ -99,8 +99,24 @@ body[data-view=topic] .post .crumb{display:block}
 .art .m{font-size:13px;color:var(--mute);line-height:21px;margin-top:1px}
 .art .sm{font-size:14px;color:#444;line-height:24px;margin-top:2px}
 .more{display:none}
-.post.open .more,body[data-view=topic] .more{display:block}
-body[data-view=topic] .post .btn{display:none}
+.post.open .more{display:block}
+/* bản rút gọn (xem nhóm) và bản đầy đủ (xem một chủ đề) */
+.dg{display:none}
+.full{display:none}
+body[data-view=group] .dg{display:block}
+body[data-view=topic] .full,body[data-view=search] .full{display:block}
+.dg .ov{margin-bottom:12px}
+.ov li .flags{margin:0 0 3px}
+.ov li .src a,.m a.rd{border-bottom:1px dotted var(--dot)}
+.ov li .src a:hover{color:#000}
+.rt{font-size:12.5px;font-weight:400;color:var(--mute);margin-left:8px}
+.tier{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:30px 0 6px;padding-bottom:7px;border-bottom:1px solid #ddd;font-weight:700}
+.tier span{font-weight:400;text-transform:none;letter-spacing:0;margin-left:8px}
+.art .flags{margin:0 0 2px}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.art.mini{padding:8px 0}
+.art.mini a.t{font-weight:600;font-size:14.5px;line-height:23px}
+.art.mini .m{display:inline;font-size:12.5px}
 .btn{display:inline-block;margin-top:18px;height:38px;line-height:36px;padding:0 22px;border:.8px solid #000;border-radius:30px;background:transparent;color:var(--ink);font:15px/36px "Noto Serif","Helvetica Neue",Georgia,serif;cursor:pointer}
 .btn:hover{background:#000;color:#fff}
 .nores{color:var(--mute)}
@@ -147,7 +163,9 @@ body:not(.show-orig) .orig{display:none}
 {% macro photo(c) %}{% if c.image %}<a class="ph" href="{{ c.link }}" target="_blank" rel="noopener"><img src="{{ c.image }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="var p=this.parentNode,c=p.parentNode;p.remove();if(c.classList.contains('big'))c.classList.remove('big'),c.classList.add('row')"></a>{% endif %}{% endmacro %}
 {% macro title(c) %}<a href="{{ c.link }}" target="_blank" rel="noopener"><span class="vi">{{ c.title_vi }}</span><span class="orig">{{ c.title }}</span></a>{% endmacro %}
 {% macro summ(c) %}{% if c.summary_vi %}<p class="sm"><span class="vi">{{ c.summary_vi }}</span><span class="orig">{{ c.summary }}</span></p>{% endif %}{% endmacro %}
-{% macro savebtn(c) %}<button class="save" type="button" data-link="{{ c.link }}" data-tv="{{ c.title_vi }}" data-to="{{ c.title }}" data-sv="{{ c.summary_vi }}" data-so="{{ c.summary }}" data-src="{{ c.source }}" data-hm="{{ c.hm }}">☆ Lưu</button>{% endmacro %}
+{% macro savebtn(c) %}<button class="save" type="button" data-link="{{ c.link }}" data-tv="{{ c.title_vi }}" data-to="{{ c.title if c.title != c.title_vi else '' }}" data-sv="{{ c.summary_vi }}" data-so="{{ c.summary if c.summary != c.summary_vi else '' }}" data-src="{{ c.source }}" data-hm="{{ c.hm }}">☆ Lưu</button>{% endmacro %}
+{% macro saveart(a) %}{{ savebtn({'link': a.link, 'title_vi': a.title_vi, 'title': a.title, 'summary_vi': a.summary_vi, 'summary': a.summary, 'source': a.source, 'hm': a.hm}) }}{% endmacro %}
+{% macro aflags(a) %}{% if a.lv or a.also %}<div class="flags">{% if a.lv == 'nghiem-trong' %}<span class="flag sev">Nghiêm trọng</span>{% elif a.lv == 'dac-biet' %}<span class="flag">Đặc biệt</span>{% endif %}{% if a.also %}<span class="flag">{{ a.also|length + 1 }} báo cùng đưa tin</span>{% endif %}</div>{% endif %}{% endmacro %}
 {% macro meta(c) %}<div class="m">{{ c.source }} · {{ c.hm }} · <a href="#chu-de-{{ c.tid }}">{{ c.tname }}</a>{{ savebtn(c) }}</div>{% endmacro %}
 
 <div class="topbar"><div class="in" id="nav">
@@ -164,7 +182,8 @@ body:not(.show-orig) .orig{display:none}
   <!-- ===== TRANG CHỦ: tin nổi bật của 5 nhóm ===== -->
   <section id="v-home">
     <h1 class="site-title">Bản tin hàng ngày</h1>
-    <p class="intro">Tin tức của <b>{{ news_date }}</b> từ {{ n_sources }} nguồn báo uy tín trong và ngoài nước. Dưới đây là những tin đặc sắc, đặc biệt hoặc nghiêm trọng nhất của từng nhóm (được chọn theo số báo cùng đưa tin và các từ khóa quan trọng); bấm vào tên nhóm để xem toàn bộ tin của nhóm đó.</p>
+    <p class="intro">Tin tức của <b>{{ news_date }}</b> từ {{ n_sources }} nguồn báo uy tín trong và ngoài nước. Dưới đây là những tin đặc sắc, đặc biệt hoặc nghiêm trọng nhất của từng nhóm (được chọn theo số báo cùng đưa tin và các từ khóa quan trọng); bấm vào tên nhóm để xem tin cần nhớ của từng chủ đề.</p>
+    <p class="intro" style="font-size:14px;color:var(--mute)"><b style="color:var(--ink)">Gợi ý đọc trong 15 phút:</b> đọc trang chủ này (khoảng 4 phút) → vào từng nhóm trong 5 nhóm, mỗi nhóm khoảng 2 phút → chủ đề nào cần đào sâu thì bấm vào xem đầy đủ. Tin hay thì bấm “☆ Lưu”.</p>
     {% if hero %}
     <div class="hero-sec">
       <div class="label">Tin nổi bật nhất hôm nay</div>
@@ -206,7 +225,7 @@ body:not(.show-orig) .orig{display:none}
   <section class="gh" id="gh-{{ g.id }}" data-g="{{ g.id }}" hidden>
     <p class="crumb"><a href="#home">Trang chủ</a> › {{ g.short }}</p>
     <h1 class="site-title">{{ g.emoji }} {{ g.name }}</h1>
-    <p class="intro">{{ g.topics|length }} chủ đề · {{ g.n_articles }} bài. Bấm vào một chủ đề để chỉ xem chủ đề đó:</p>
+    <p class="intro">{{ g.topics|length }} chủ đề · {{ g.n_articles }} bài. Bên dưới, mỗi chủ đề chỉ giữ <b>3 tin cần nhớ nhất</b> để bạn nắm nhanh. Muốn xem sâu hơn, bấm tên chủ đề:</p>
     <ul class="intro-list">{% for t in g.topics %}<li><a href="#chu-de-{{ t.id }}">{{ t.name }}</a></li>{% endfor %}</ul>
   </section>
   {% endfor %}
@@ -218,18 +237,42 @@ body:not(.show-orig) .orig{display:none}
     <h2><a href="#chu-de-{{ t.id }}">{{ t.name }}</a></h2>
     <div class="meta"><span class="cat">{{ t.group }}</span><span class="sep">{{ t.articles|length }} bài</span><span class="sep">{{ t.sources_ok }}/{{ t.sources_total }} nguồn</span></div>
     {% if t.articles %}
-    <div class="ov"><h3>Tóm tắt tổng quan nhanh</h3><ol>
-    {% for i in t.overview %}{% set a = t.articles[i] %}<li><b><span class="vi">{{ a.title_vi }}</span><span class="orig">{{ a.title }}</span></b>
-      {% if a.summary_vi %}<span class="s"><span class="vi">{{ a.summary_vi }}</span><span class="orig">{{ a.summary }}</span></span>{% endif %}
-      <span class="src">{{ a.source }}{% if a.also %} · +{{ a.also|length }} báo khác cũng đưa tin{% endif %}</span></li>{% endfor %}
-    </ol></div>
-    <div class="list">
-    {% for a in t.articles %}{% if loop.index == 9 %}</div><div class="more list">{% endif %}
-      <div class="art"><a class="t" href="{{ a.link }}" target="_blank" rel="noopener"><span class="vi">{{ a.title_vi }}</span><span class="orig">{{ a.title }}</span></a>
-        <div class="m">{{ a.source }} · {{ a.hm }}{% if a.also %} · cũng đưa tin: {{ a.also|map(attribute='source')|join(', ') }}{% endif %}{{ savebtn({'link': a.link, 'title_vi': a.title_vi, 'title': a.title, 'summary_vi': a.summary_vi, 'summary': a.summary, 'source': a.source, 'hm': a.hm}) }}</div>
-        {% if a.summary_vi %}<div class="sm"><span class="vi">{{ a.summary_vi }}</span><span class="orig">{{ a.summary }}</span></div>{% endif %}</div>
-    {% endfor %}</div>
-    {% if t.articles|length > 8 %}<button class="btn" type="button" data-more="{{ t.articles|length - 8 }}">Đọc tiếp ({{ t.articles|length - 8 }} bài)</button>{% endif %}
+    {# --- Bản rút gọn: dùng khi xem cả nhóm (chỉ 3 tin cần nhớ nhất của chủ đề) --- #}
+    <div class="dg">
+      <div class="ov"><h3>Cần nhớ</h3><ol>
+      {% for a in t.must[:3] %}<li>{{ aflags(a) }}<b><span class="vi">{{ a.title_vi }}</span><span class="orig">{{ a.title }}</span></b>
+        {% if a.summary_vi %}<span class="s"><span class="vi">{{ a.summary_vi|truncate(170, False, '…') }}</span><span class="orig">{{ a.summary|truncate(170, False, '…') }}</span></span>{% endif %}
+        <span class="src">{{ a.source }} · {{ a.hm }} · <a href="{{ a.link }}" target="_blank" rel="noopener">Đọc bài gốc</a>{{ saveart(a) }}</span></li>{% endfor %}
+      </ol></div>
+      <a class="btn" href="#chu-de-{{ t.id }}">Xem đầy đủ {{ t.articles|length }} bài</a>
+    </div>
+    {# --- Bản đầy đủ: khi mở riêng một chủ đề. 3 tầng: cần nhớ -> đáng chú ý -> tin khác --- #}
+    <div class="full">
+      <div class="ov"><h3>Cần nhớ <span class="rt">{{ t.must|length }} tin quan trọng nhất · đọc nhanh khoảng {{ t.read_min }} phút</span></h3><ol>
+      {% for a in t.must %}<li>{{ aflags(a) }}<b><span class="vi">{{ a.title_vi }}</span><span class="orig">{{ a.title }}</span></b>
+        {% if a.summary_vi %}<span class="s"><span class="vi">{{ a.summary_vi }}</span><span class="orig">{{ a.summary }}</span></span>{% endif %}
+        <span class="src">{{ a.source }} · {{ a.hm }}{% if a.also %} · cũng đưa tin: {{ a.also|map(attribute='source')|join(', ') }}{% endif %} · <a href="{{ a.link }}" target="_blank" rel="noopener">Đọc bài gốc</a>{{ saveart(a) }}</span></li>{% endfor %}
+      </ol></div>
+      {% if t.notable %}
+      <h3 class="tier">Đáng chú ý <span>{{ t.notable|length }} tin</span></h3>
+      <div class="list">
+      {% for a in t.notable %}
+        <div class="art">{{ aflags(a) }}<a class="t" href="{{ a.link }}" target="_blank" rel="noopener"><span class="vi">{{ a.title_vi }}</span><span class="orig">{{ a.title }}</span></a>
+          <div class="m">{{ a.source }} · {{ a.hm }}{{ saveart(a) }}</div>
+          {% if a.summary_vi %}<div class="sm clamp"><span class="vi">{{ a.summary_vi }}</span><span class="orig">{{ a.summary }}</span></div>{% endif %}</div>
+      {% endfor %}</div>
+      {% endif %}
+      {% if t.rest %}
+      <div class="more list">
+        <h3 class="tier">Tin khác <span>{{ t.rest|length }} tin, mới nhất trước</span></h3>
+        {% for a in t.rest %}
+        <div class="art mini"><a class="t" href="{{ a.link }}" target="_blank" rel="noopener"><span class="vi">{{ a.title_vi }}</span><span class="orig">{{ a.title }}</span></a>
+          <span class="m"> · {{ a.source }} · {{ a.hm }}</span>{{ saveart(a) }}</div>
+        {% endfor %}
+      </div>
+      <button class="btn" type="button" data-more="{{ t.rest|length }}">Xem thêm {{ t.rest|length }} tin khác</button>
+      {% endif %}
+    </div>
     {% else %}<p class="nores">Không có tin nào trong khung giờ này.</p>{% endif %}
   </article>
   {% endfor %}
@@ -280,7 +323,7 @@ body:not(.show-orig) .orig{display:none}
     posts.forEach(function (p) {
       p.hidden = !((view === "group" && p.dataset.g === id) || (view === "topic" && p.dataset.t === id));
       p.style.display = ""; $$(".art", p).forEach(function (a) { a.style.display = ""; });
-      var mo = $(".more", p), bt = $(".btn", p);
+      var mo = $(".more", p), bt = $(".btn[data-more]", p);
       if (mo) mo.style.display = ""; if (bt) bt.style.display = "";
     });
     $("#no-result").hidden = true;
@@ -300,7 +343,7 @@ body:not(.show-orig) .orig{display:none}
   $$(".btn[data-more]").forEach(function (b) {
     b.addEventListener("click", function () {
       var post = b.closest(".post"), open = post.classList.toggle("open");
-      b.textContent = open ? "Thu gọn" : "Đọc tiếp (" + b.getAttribute("data-more") + " bài)";
+      b.textContent = open ? "Thu gọn" : "Xem thêm " + b.getAttribute("data-more") + " tin khác";
     });
   });
 
@@ -323,7 +366,7 @@ body:not(.show-orig) .orig{display:none}
         a.style.display = hit ? "" : "none"; if (hit) any = true;
       });
       p.hidden = !any; p.style.display = ""; if (any) found++;
-      var more = $(".more", p), btn = $(".btn", p);
+      var more = $(".more", p), btn = $(".btn[data-more]", p);
       if (more) more.style.display = "block";
       if (btn) btn.style.display = "none";
     });
