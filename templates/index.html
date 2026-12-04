@@ -3,120 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bảng tin của tôi</title>
+<title>Bản tin hàng ngày</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f5f9;--card:#fff;--line:#dde3ee;--ink:#1d2433;--mute:#6b7385;--pri:#2748b8;--pri-d:#1f3a8a;--soft:#eef3ff;--ok:#1f8a4c;--warn:#b45309}
+:root{--ink:#222;--mute:#666;--line:#eee;--dot:#ccc;--ok:#2e7d32;--warn:#b45309}
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.55 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column}
-header{background:var(--pri-d);color:#fff;padding:12px 22px;display:flex;align-items:center;gap:14px;flex-shrink:0}
-header h1{margin:0;font-size:19px;font-weight:600;flex:1}
-header .today{opacity:.85;font-size:13.5px}
-.wrap{flex:1;display:flex;min-height:0}
-aside{width:350px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
-.side-top{padding:12px 14px;border-bottom:1px solid var(--line)}
-.side-top input[type=search]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}
-.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:6px 11px}
-button:hover{background:var(--soft);border-color:#bcc8e6}
-button.pri{background:var(--pri);color:#fff;border-color:var(--pri);font-weight:600}
-button.pri:hover{background:var(--pri-d)}
-button:disabled{opacity:.55;cursor:not-allowed}
-.topics{flex:1;overflow:auto;padding:6px 8px 20px}
-.grp{margin:8px 0}
-.grp-h{display:flex;align-items:center;gap:8px;padding:7px 8px;font-weight:600;color:var(--pri-d);background:var(--soft);border-radius:8px;cursor:pointer;user-select:none}
-.grp-h .arrow{width:14px;transition:transform .15s}
+html{scroll-behavior:smooth;scroll-padding-top:130px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:15px/27px "Noto Serif","Helvetica Neue",Georgia,"Times New Roman",serif}
+a{color:#000;text-decoration:none}
+/* ---- thanh menu trên cùng (giống blog) ---- */
+.topbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1023px;margin:0 auto;padding:0 15px;display:flex;align-items:center;gap:14px;min-height:50px}
+.topbar .brand{font-weight:800;font-size:16px;color:#000}
+.topbar .sp{flex:1}
+.topbar .pill{font-size:12.5px;color:var(--mute);border:1px solid var(--line);border-radius:30px;padding:0 12px;line-height:24px;display:none}
+.topbar .today{font-size:13px;color:var(--mute)}
+/* ---- khung 2 cột: nội dung 672px + thanh bên 266px ---- */
+.wrap{max-width:1023px;margin:0 auto;padding:40px 15px 70px;display:flex;gap:85px;align-items:flex-start}
+main{flex:0 0 672px;max-width:672px;min-width:0}
+aside{flex:1;min-width:0;position:sticky;top:78px;max-height:calc(100vh - 98px);overflow-y:auto;scrollbar-width:thin}
+.site-title{font-size:36px;line-height:46px;font-weight:800;margin:0 0 10px}
+.intro{margin:0 0 18px;color:#444}
+/* ---- nút (kiểu viên thuốc, viền mảnh) ---- */
+button{font:14px/1 "Noto Serif","Helvetica Neue",Georgia,serif;cursor:pointer;height:34px;padding:0 16px;border:.8px solid #000;border-radius:30px;background:transparent;color:var(--ink)}
+button:hover{background:#000;color:#fff}
+button.pri{background:#000;color:#fff;height:38px;padding:0 22px;font-size:15px}
+button.pri:hover{background:#444;border-color:#444}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.sm{height:30px;padding:0 12px;font-size:13px}
+/* ---- thanh công cụ (dính phía trên khi cuộn) ---- */
+.toolbar{position:sticky;top:50px;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:12px 0 12px;margin-bottom:6px}
+.toolbar .line{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.toolbar .line+.line{margin-top:10px}
+.toolbar label{cursor:pointer;font-size:14px;color:#444;display:inline-flex;align-items:center;gap:5px}
+.toolbar input{accent-color:#000}
+.bar{height:6px;background:#eee;border-radius:6px;overflow:hidden;margin-top:12px;display:none}
+.bar>i{display:block;height:100%;width:0;background:#000;transition:width .4s}
+.status{font-size:13px;color:var(--mute);margin-top:6px;line-height:21px;display:none}
+.empty{color:var(--mute);margin:50px 0}
+/* ---- danh sách chủ đề đã quét ---- */
+.intro-list{margin:14px 0 8px;padding-left:20px}
+.intro-list li{margin:6px 0}
+.intro-list a{font-weight:700;border-bottom:2px solid #222}
+.intro-list a:hover{color:#888;border-color:#888}
+.post{padding:34px 0 38px;border-top:1px solid var(--line)}
+.post h2{font-size:26px;line-height:36px;font-weight:700;margin:0 0 4px;color:#000}
+.meta{font-size:14px;color:var(--mute);line-height:22px;margin:0 0 18px}
+.ov{background:#fafafa;border-radius:10px;padding:16px 22px 14px;margin:0 0 20px}
+.ov h3{font-size:15px;font-weight:700;margin:0 0 6px}
+.ov ol{margin:0;padding-left:20px}
+.ov li{margin:10px 0}
+.ov li b{font-weight:700;color:#000}
+.ov li .s{display:block;font-size:14px;color:#444;line-height:24px;margin-top:1px}
+.ov li .m{display:block;font-size:13px;color:var(--mute)}
+.ov li .m b{font-weight:400;color:var(--mute)}
+.art{padding:11px 0;border-top:1px dotted #e4e4e4}
+.art:first-of-type{border-top:0}
+.art a.t{font-weight:700;color:#000;line-height:25px}
+.art a.t:hover{color:#888}
+.m{font-size:13px;color:var(--mute);line-height:21px;margin-top:1px}
+.m b{font-weight:400;color:#333}
+.sm{font-size:14px;color:#444;line-height:24px;margin-top:2px}
+.tag{display:inline-block;font-size:11px;border:1px solid #ddd;color:#777;border-radius:4px;padding:0 5px;margin-left:6px;line-height:17px}
+.warn{color:var(--warn);font-size:13px;line-height:21px;margin:0 0 8px}
+/* ---- thanh bên: chọn chủ đề ---- */
+.search{position:relative;margin:0 0 18px}
+.search input{width:100%;border:1px solid #ecedec;background:#fff;padding:12px 12px;font:15px/20px "Noto Serif","Helvetica Neue",Georgia,serif;color:var(--ink);outline:none;border-radius:0}
+.search input:focus{border-color:#bbb}
+.side-row{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.count{font-size:13px;color:var(--mute);margin:10px 0 4px;line-height:20px}
+.grp{margin:0}
+.grp-h{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute);margin:20px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+.grp-h .arrow{width:12px;font-size:10px;transition:transform .15s}
 .grp.closed .arrow{transform:rotate(-90deg)}
 .grp.closed .grp-list{display:none}
-.grp-list{padding:2px 0 2px 6px}
-.t-item{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border-radius:6px;cursor:pointer}
-.t-item:hover{background:#f6f8fd}
-.t-item input{margin-top:4px;flex-shrink:0}
+.grp-h input,.t-item input{accent-color:#000;flex-shrink:0}
+.t-item{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid #f3f3f3;font-size:13px;line-height:20px;color:#444;cursor:pointer}
+.t-item:hover{color:#000}
+.t-item input{margin-top:3px}
 .t-item .badge{font-size:11px;color:var(--ok);margin-left:6px}
 .t-item.hide{display:none}
-main{flex:1;overflow:auto;padding:16px 24px 50px;min-width:0}
-.toolbar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:14px;position:sticky;top:0;z-index:4;box-shadow:0 2px 8px rgba(30,50,100,.06)}
-.toolbar .line{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.toolbar .line+.line{margin-top:10px}
-.toolbar label{cursor:pointer}
-.bar{height:12px;background:#e5eaf5;border-radius:8px;overflow:hidden;margin-top:10px;display:none}
-.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b63d6,#5b8def);transition:width .4s}
-.status{font-size:13px;color:var(--mute);margin-top:6px;display:none}
-.empty{text-align:center;color:var(--mute);margin-top:80px;font-size:16px}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
-.chips a{background:#fff;border:1px solid var(--line);border-radius:16px;padding:3px 12px;color:var(--pri-d);text-decoration:none;font-size:13px}
-.chips a:hover{background:var(--soft)}
-.topic{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:18px;scroll-margin-top:130px}
-.topic>summary{list-style:none;cursor:pointer;padding:14px 20px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.topic>summary::-webkit-details-marker{display:none}
-.topic>summary h2{margin:0;font-size:18px;color:var(--pri-d)}
-.topic>summary .meta{color:var(--mute);font-size:12.5px}
-.topic .body{padding:0 20px 16px}
-.ov{background:var(--soft);border-left:4px solid #3b63d6;border-radius:8px;padding:10px 18px 12px;margin:4px 0 14px}
-.ov h3{margin:0 0 6px;font-size:15px;color:var(--pri-d)}
-.ov ol{margin:0;padding-left:20px}
-.ov li{margin:7px 0}
-.ov li .s{display:block;color:#3a4256;font-size:13.5px}
-.ov li .m{display:block;margin-top:1px}
-.art{padding:10px 0;border-top:1px solid #edf0f6}
-.art a.t{font-weight:600;color:#14213d;text-decoration:none}
-.art a.t:hover{color:var(--pri);text-decoration:underline}
-.m{font-size:12.5px;color:var(--mute);margin-top:2px}
-.m b{color:#3a4256;font-weight:600}
-.sm{font-size:13.8px;color:#3a4256;margin-top:3px}
-.tag{display:inline-block;font-size:11px;background:#fff3e0;color:var(--warn);border-radius:4px;padding:0 5px;margin-left:5px}
-.warn{color:var(--warn);font-size:12.5px;margin:0 0 8px}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 20px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20;max-width:80vw}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:11px 22px;border-radius:30px;font-size:14px;line-height:22px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60;max-width:80vw;text-align:center}
 .toast.on{opacity:.96;pointer-events:auto}
-.toast a{color:#9db8ff}
+.toast a{color:#fff;border-bottom:1px dotted #aaa}
+@media (max-width:920px){
+  .wrap{display:block;padding-top:24px}
+  main{max-width:none}
+  aside{position:static;max-height:none;margin-bottom:30px;overflow:visible}
+  .topics{max-height:300px;overflow-y:auto}
+  .site-title{font-size:30px;line-height:40px}
+  .post h2{font-size:23px;line-height:32px}
+  .toolbar{top:50px}
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>📰 Bảng tin của tôi</h1>
-  <span class="today" id="prefetch" style="background:rgba(255,255,255,.15);border-radius:12px;padding:2px 12px;display:none"></span>
+<div class="topbar"><div class="in">
+  <span class="brand">📰 Bản tin hàng ngày</span>
+  <span class="sp"></span>
+  <span class="pill" id="prefetch"></span>
   <span class="today" id="today"></span>
-</header>
+</div></div>
 
 <div class="wrap">
-<aside>
-  <div class="side-top">
-    <input type="search" id="q" placeholder="🔍 Tìm nhanh chủ đề…" autocomplete="off">
-    <div class="row">
-      <button id="btnAll">Chọn tất cả</button>
-      <button id="btnNone">Bỏ chọn</button>
-    </div>
-    <div class="row">
-      <button id="btnFavLoad" title="Tick sẵn các chủ đề bạn đã lưu">⭐ Dùng bộ yêu thích</button>
-      <button id="btnFavSave" title="Lưu các chủ đề đang tick làm bộ yêu thích">💾 Lưu bộ yêu thích</button>
-    </div>
-    <div style="font-size:13px;color:var(--mute);margin-top:8px">Đã chọn: <b id="cnt">0</b> / 30 chủ đề</div>
-  </div>
-  <div class="topics" id="topics"></div>
-</aside>
-
 <main id="main">
+  <h1 class="site-title">Bản tin của tôi</h1>
+  <p class="intro">Tick các chủ đề ở thanh bên rồi bấm nút cập nhật. Tin được tổng hợp từ các nguồn báo uy tín, loại tin trùng và dịch sang tiếng Việt ngay trên máy của bạn.</p>
   <div class="toolbar">
     <div class="line">
       <button class="pri" id="btnScan">Cập nhật tin ngày hôm qua</button>
       <span>
-        <label><input type="radio" name="mode" value="yesterday" checked> Hôm qua</label>&nbsp;
-        <label><input type="radio" name="mode" value="24h"> 24 giờ gần nhất</label>&nbsp;
-        <label><input type="radio" name="mode" value="48h"> 48 giờ gần nhất</label>
+        <label><input type="radio" name="mode" value="yesterday" checked> Hôm qua</label>&nbsp;&nbsp;
+        <label><input type="radio" name="mode" value="24h"> 24 giờ</label>&nbsp;&nbsp;
+        <label><input type="radio" name="mode" value="48h"> 48 giờ</label>
       </span>
       <label title="Bỏ qua bộ nhớ tạm, quét lại từ đầu"><input type="checkbox" id="force"> Quét lại từ đầu</label>
     </div>
     <div class="line">
       <label><input type="checkbox" id="orig"> Xem bản gốc (tiếng Anh)</label>
       <span style="flex:1"></span>
-      <button id="btnCopy">📋 Copy tin gọn cho Claude</button>
-      <button id="btnExport">💾 Xuất ra file HTML độc lập</button>
+      <button class="sm" id="btnCopy">📋 Copy tin gọn cho Claude</button>
+      <button class="sm" id="btnExport">💾 Xuất file HTML</button>
     </div>
     <div class="bar" id="bar"><i id="barFill"></i></div>
     <div class="status" id="status"></div>
   </div>
-  <div id="out"><div class="empty">Hãy tick chọn chủ đề ở cột bên trái,<br>rồi bấm <b>“Cập nhật tin”</b> để bắt đầu.</div></div>
+  <div id="out"><div class="empty">Hãy tick chọn chủ đề ở thanh bên,<br>rồi bấm <b>“Cập nhật tin”</b> để bắt đầu.</div></div>
 </main>
+
+<aside>
+  <div class="search"><input type="search" id="q" placeholder="Tìm nhanh chủ đề…" autocomplete="off"></div>
+  <div class="side-row">
+    <button class="sm" id="btnAll">Chọn tất cả</button>
+    <button class="sm" id="btnNone">Bỏ chọn</button>
+  </div>
+  <div class="side-row">
+    <button class="sm" id="btnFavLoad" title="Tick sẵn các chủ đề bạn đã lưu">⭐ Dùng bộ yêu thích</button>
+    <button class="sm" id="btnFavSave" title="Lưu các chủ đề đang tick làm bộ yêu thích">💾 Lưu bộ yêu thích</button>
+  </div>
+  <div class="count">Đã chọn: <b id="cnt">0</b> / 30 chủ đề</div>
+  <div class="topics" id="topics"></div>
+</aside>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -125,7 +154,8 @@ const $ = s => document.querySelector(s);
 const esc = s => (s ?? "").toString().replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MODE_BTN = {yesterday: "Cập nhật tin ngày hôm qua", "24h": "Cập nhật tin 24 giờ gần nhất", "48h": "Cập nhật tin 48 giờ gần nhất"};
 const MODE_LABEL = {yesterday: "Tin ngày hôm qua", "24h": "Tin 24 giờ gần nhất", "48h": "Tin 48 giờ gần nhất"};
-let GROUPS = [], ORDER = [], NAMES = {}, results = {}, curMode = "yesterday", scanning = false;
+const EMPTY = `<div class="empty">Hãy tick chọn chủ đề ở thanh bên,<br>rồi bấm <b>“Cập nhật tin”</b> để bắt đầu.</div>`;
+let GROUPS = [], ORDER = [], NAMES = {}, GNAME = {}, results = {}, curMode = "yesterday", scanning = false;
 
 function toast(html, ms = 3500) {
   const t = $("#toast"); t.innerHTML = html; t.classList.add("on");
@@ -156,7 +186,7 @@ async function init() {
           <input type="checkbox" value="${t.id}"><span>${t.id}. ${esc(t.name)}<span class="badge" id="b${t.id}"></span></span>
         </label>`).join("")}</div>
     </div>`).join("");
-  GROUPS.forEach(g => g.topics.forEach(t => { ORDER.push(t.id); NAMES[t.id] = t.name; }));
+  GROUPS.forEach(g => g.topics.forEach(t => { ORDER.push(t.id); NAMES[t.id] = t.name; GNAME[t.id] = g.name; }));
   box.addEventListener("change", e => {
     if (e.target.classList.contains("gchk")) {
       e.target.closest(".grp").querySelectorAll(".t-item:not(.hide) input").forEach(i => i.checked = e.target.checked);
@@ -219,7 +249,7 @@ $("#orig").addEventListener("change", render);
 $("#btnScan").onclick = async () => {
   if (scanning) return;
   const ids = selected();
-  if (!ids.length) return toast("Bạn chưa tick chủ đề nào ở cột bên trái.");
+  if (!ids.length) return toast("Bạn chưa tick chủ đề nào ở thanh bên.");
   curMode = mode(); results = {};
   render();
   scanning = true; $("#btnScan").disabled = true;
@@ -252,14 +282,14 @@ const hm = iso => { const d = new Date(iso); return d.toLocaleTimeString("vi-VN"
 function render() {
   const ids = ORDER.filter(id => results[id]);
   const out = $("#out");
-  if (!ids.length) { out.innerHTML = scanning ? "" : `<div class="empty">Hãy tick chọn chủ đề ở cột bên trái,<br>rồi bấm <b>“Cập nhật tin”</b> để bắt đầu.</div>`; return; }
+  if (!ids.length) { out.innerHTML = scanning ? "" : EMPTY; return; }
   const orig = $("#orig").checked;
   const T = a => orig ? a.title : a.title_vi, S = a => orig ? a.summary : a.summary_vi;
-  out.innerHTML = `<div class="chips">${ids.map(id => `<a href="#t${id}">${esc(NAMES[id])}</a>`).join("")}</div>` +
+  out.innerHTML = `<ul class="intro-list">${ids.map(id => `<li><a href="#t${id}">${esc(NAMES[id])}</a></li>`).join("")}</ul>` +
     ids.map(id => {
       const d = results[id], A = d.articles || [];
-      const meta = `${A.length} bài · ${d.sources_ok}/${d.sources_total} nguồn` + (d.from_cache ? " · lấy từ bộ nhớ tạm" : "");
-      let h = `<details class="topic" id="t${id}" open><summary><h2>${esc(d.name)}</h2><span class="meta">${meta}</span></summary><div class="body">`;
+      const meta = `${esc(GNAME[id] || "")} · ${A.length} bài · ${d.sources_ok}/${d.sources_total} nguồn` + (d.from_cache ? " · lấy từ bộ nhớ tạm" : "");
+      let h = `<article class="post" id="t${id}"><h2>${esc(d.name)}</h2><p class="meta">${meta}</p>`;
       if (d.error) h += `<p class="warn">Có lỗi khi quét chủ đề này: ${esc(d.error)}</p>`;
       if (d.sources_failed && d.sources_failed.length) h += `<p class="warn">Không kết nối được: ${esc(d.sources_failed.join(", "))}</p>`;
       if (!A.length) h += `<p style="color:var(--mute)">Không có tin nào trong khung giờ này.</p>`;
@@ -275,7 +305,7 @@ function render() {
             ${s ? `<div class="sm">${esc(s)}</div>` : ""}</div>`;
         }).join("");
       }
-      return h + `</div></details>`;
+      return h + `</article>`;
     }).join("");
 }
 
@@ -321,7 +351,7 @@ async function watchPrefetch() {
       const p = await api("/api/prefetch");
       if (p.status === "running") {
         el.style.display = "inline-block";
-        el.textContent = `⏳ Trợ lý đang chuẩn bị sẵn tin: ${p.done}/${p.total} chủ đề` + (p.device ? ` (dịch bằng ${p.device})` : "");
+        el.textContent = `⏳ Đang chuẩn bị sẵn tin: ${p.done}/${p.total} chủ đề` + (p.device ? ` (dịch bằng ${p.device})` : "");
       } else if (p.status === "done") {
         if (el.style.display !== "none") { el.textContent = "✅ Đã chuẩn bị sẵn tin cho cả 30 chủ đề"; refreshBadges(); setTimeout(() => el.style.display = "none", 6000); }
         return;
