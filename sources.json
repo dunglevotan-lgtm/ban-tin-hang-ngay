@@ -1,0 +1,2464 @@
+{
+ "groups": [
+  {
+   "id": "g1",
+   "name": "Chính trị & Pháp luật",
+   "topics": [
+    {
+     "id": 1,
+     "name": "Tình hình chính trị Việt Nam",
+     "sources": [
+      {
+       "name": "Báo Nhân Dân",
+       "domain": "nhandan.vn",
+       "lang": "vi",
+       "rss": "https://nhandan.vn/rss/chinhtri-1171.rss"
+      },
+      {
+       "name": "VietnamPlus",
+       "domain": "vietnamplus.vn",
+       "lang": "vi",
+       "rss": "https://www.vietnamplus.vn/rss/chinhtri.rss"
+      },
+      {
+       "name": "Báo Chính Phủ",
+       "domain": "baochinhphu.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "VnExpress",
+       "domain": "vnexpress.net",
+       "lang": "vi",
+       "rss": "https://vnexpress.net/rss/thoi-su.rss"
+      },
+      {
+       "name": "Tuổi Trẻ",
+       "domain": "tuoitre.vn",
+       "lang": "vi",
+       "rss": "https://tuoitre.vn/rss/thoi-su.rss"
+      },
+      {
+       "name": "Thanh Niên",
+       "domain": "thanhnien.vn",
+       "lang": "vi",
+       "rss": "https://thanhnien.vn/rss/chinh-tri.rss"
+      },
+      {
+       "name": "Lao Động",
+       "domain": "laodong.vn",
+       "lang": "vi",
+       "rss": "https://laodong.vn/rss/thoi-su-1.rss"
+      },
+      {
+       "name": "Tiền Phong",
+       "domain": "tienphong.vn",
+       "lang": "vi",
+       "rss": "https://tienphong.vn/rss/chinh-tri-2.rss"
+      },
+      {
+       "name": "VietnamNet",
+       "domain": "vietnamnet.vn",
+       "lang": "vi",
+       "rss": "https://vietnamnet.vn/rss/chinh-tri.rss"
+      },
+      {
+       "name": "Báo Đại biểu Nhân dân",
+       "domain": "daibieunhandan.vn",
+       "lang": "vi"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "name": "Tình hình chính trị thế giới",
+     "sources": [
+      {
+       "name": "Reuters",
+       "domain": "reuters.com",
+       "lang": "en",
+       "q": [
+        "politics",
+        "government",
+        "election",
+        "diplomatic",
+        "summit",
+        "sanctions",
+        "president",
+        "minister"
+       ]
+      },
+      {
+       "name": "Associated Press",
+       "domain": "apnews.com",
+       "lang": "en",
+       "q": [
+        "politics",
+        "government",
+        "election",
+        "diplomatic",
+        "summit",
+        "sanctions",
+        "president",
+        "minister"
+       ]
+      },
+      {
+       "name": "BBC News",
+       "domain": "bbc.com",
+       "lang": "en",
+       "rss": "https://feeds.bbci.co.uk/news/world/rss.xml"
+      },
+      {
+       "name": "The Guardian",
+       "domain": "theguardian.com/world",
+       "lang": "en",
+       "rss": "https://www.theguardian.com/world/rss"
+      },
+      {
+       "name": "Al Jazeera",
+       "domain": "aljazeera.com",
+       "lang": "en",
+       "rss": "https://www.aljazeera.com/xml/rss/all.xml"
+      },
+      {
+       "name": "Politico",
+       "domain": "politico.com",
+       "lang": "en",
+       "rss": "https://rss.politico.com/politics-news.xml"
+      },
+      {
+       "name": "Foreign Policy",
+       "domain": "foreignpolicy.com",
+       "lang": "en",
+       "rss": "https://foreignpolicy.com/feed/"
+      },
+      {
+       "name": "France 24",
+       "domain": "france24.com",
+       "lang": "en",
+       "rss": "https://www.france24.com/en/rss"
+      },
+      {
+       "name": "Deutsche Welle",
+       "domain": "dw.com",
+       "lang": "en",
+       "rss": "https://rss.dw.com/rdf/rss-en-world"
+      },
+      {
+       "name": "The Economist",
+       "domain": "economist.com",
+       "lang": "en",
+       "rss": "https://www.economist.com/international/rss.xml"
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "name": "Địa chính trị Châu Á – Thái Bình Dương & ASEAN",
+     "sources": [
+      {
+       "name": "Nikkei Asia",
+       "domain": "asia.nikkei.com",
+       "lang": "en",
+       "rss": "https://asia.nikkei.com/rss/feed/nar"
+      },
+      {
+       "name": "South China Morning Post",
+       "domain": "scmp.com",
+       "lang": "en",
+       "rss": "https://www.scmp.com/rss/91/feed"
+      },
+      {
+       "name": "The Diplomat",
+       "domain": "thediplomat.com",
+       "lang": "en",
+       "rss": "https://thediplomat.com/feed/"
+      },
+      {
+       "name": "Channel NewsAsia",
+       "domain": "channelnewsasia.com",
+       "lang": "en",
+       "rss": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511"
+      },
+      {
+       "name": "The Straits Times",
+       "domain": "straitstimes.com",
+       "lang": "en",
+       "rss": "https://www.straitstimes.com/news/asia/rss.xml"
+      },
+      {
+       "name": "Bangkok Post",
+       "domain": "bangkokpost.com",
+       "lang": "en",
+       "rss": "https://www.bangkokpost.com/rss/data/topstories.xml"
+      },
+      {
+       "name": "Kyodo News",
+       "domain": "english.kyodonews.net",
+       "lang": "en",
+       "rss": "https://english.kyodonews.net/rss/news.xml"
+      },
+      {
+       "name": "The Japan Times",
+       "domain": "japantimes.co.jp",
+       "lang": "en",
+       "rss": "https://www.japantimes.co.jp/feed/"
+      },
+      {
+       "name": "The Jakarta Post",
+       "domain": "thejakartapost.com",
+       "lang": "en"
+      },
+      {
+       "name": "ASEAN Briefing",
+       "domain": "aseanbriefing.com",
+       "lang": "en",
+       "rss": "https://www.aseanbriefing.com/news/feed/"
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "name": "Luật pháp & Chính sách mới Việt Nam",
+     "sources": [
+      {
+       "name": "Thư Viện Pháp Luật",
+       "domain": "thuvienphapluat.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "Báo Chính Phủ",
+       "domain": "baochinhphu.vn",
+       "lang": "vi",
+       "q": [
+        "chính sách",
+        "quy định",
+        "nghị định",
+        "thông tư",
+        "luật"
+       ]
+      },
+      {
+       "name": "Báo Pháp Luật TP.HCM",
+       "domain": "plo.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "Báo Pháp Luật Việt Nam",
+       "domain": "baophapluat.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "VnExpress Pháp luật",
+       "domain": "vnexpress.net/phap-luat",
+       "lang": "vi",
+       "rss": "https://vnexpress.net/rss/phap-luat.rss"
+      },
+      {
+       "name": "Tạp chí Dân chủ & Pháp luật",
+       "domain": "tcdcpl.moj.gov.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "VietnamPlus",
+       "domain": "vietnamplus.vn",
+       "lang": "vi",
+       "rss": "https://www.vietnamplus.vn/rss/phapluat.rss"
+      },
+      {
+       "name": "LuatVietnam",
+       "domain": "luatvietnam.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "Kiểm sát Online",
+       "domain": "kiemsat.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "Báo Công Lý",
+       "domain": "congly.vn",
+       "lang": "vi"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "name": "Tài chính, Kinh tế & Đầu tư",
+   "topics": [
+    {
+     "id": 5,
+     "name": "Tài chính & Kinh tế Việt Nam",
+     "sources": [
+      {
+       "name": "CafeF",
+       "domain": "cafef.vn",
+       "lang": "vi",
+       "rss": "https://cafef.vn/kinh-te-vi-mo-dau-tu.rss"
+      },
+      {
+       "name": "VnEconomy",
+       "domain": "vneconomy.vn",
+       "lang": "vi",
+       "rss": "https://vneconomy.vn/tai-chinh.rss"
+      },
+      {
+       "name": "Báo Đầu Tư",
+       "domain": "baodautu.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "Thời báo Tài chính Việt Nam",
+       "domain": "thoibaotaichinhvietnam.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "The Saigon Times",
+       "domain": "thesaigontimes.vn",
+       "lang": "vi",
+       "rss": "https://thesaigontimes.vn/feed/"
+      },
+      {
+       "name": "Vietstock",
+       "domain": "vietstock.vn",
+       "lang": "vi",
+       "rss": "https://vietstock.vn/830/kinh-te/kinh-te-dau-tu.rss"
+      },
+      {
+       "name": "VietnamBiz",
+       "domain": "vietnambiz.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "Thời báo Ngân hàng",
+       "domain": "thoibaonganhang.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "Tuổi Trẻ Kinh doanh",
+       "domain": "tuoitre.vn",
+       "lang": "vi",
+       "rss": "https://tuoitre.vn/rss/kinh-doanh.rss"
+      },
+      {
+       "name": "VnExpress Kinh doanh",
+       "domain": "vnexpress.net/kinh-doanh",
+       "lang": "vi",
+       "rss": "https://vnexpress.net/rss/kinh-doanh.rss"
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "name": "Tài chính & Kinh tế thế giới",
+     "sources": [
+      {
+       "name": "Bloomberg",
+       "domain": "bloomberg.com",
+       "lang": "en",
+       "rss": "https://feeds.bloomberg.com/markets/news.rss"
+      },
+      {
+       "name": "Financial Times",
+       "domain": "ft.com",
+       "lang": "en",
+       "rss": "https://www.ft.com/rss/home"
+      },
+      {
+       "name": "Wall Street Journal",
+       "domain": "wsj.com",
+       "lang": "en",
+       "rss": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews"
+      },
+      {
+       "name": "CNBC",
+       "domain": "cnbc.com",
+       "lang": "en",
+       "rss": "https://www.cnbc.com/id/10000664/device/rss/rss.html"
+      },
+      {
+       "name": "Reuters Business",
+       "domain": "reuters.com",
+       "lang": "en",
+       "q": [
+        "economy",
+        "inflation",
+        "central bank",
+        "GDP",
+        "earnings",
+        "interest rates",
+        "tariffs"
+       ]
+      },
+      {
+       "name": "MarketWatch",
+       "domain": "marketwatch.com",
+       "lang": "en",
+       "rss": "https://feeds.content.dowjones.io/public/rss/mw_topstories"
+      },
+      {
+       "name": "Yahoo Finance",
+       "domain": "finance.yahoo.com",
+       "lang": "en",
+       "rss": "https://finance.yahoo.com/news/rssindex"
+      },
+      {
+       "name": "Investing.com",
+       "domain": "investing.com",
+       "lang": "en",
+       "rss": "https://www.investing.com/rss/news.rss"
+      },
+      {
+       "name": "The Economist",
+       "domain": "economist.com",
+       "lang": "en",
+       "rss": "https://www.economist.com/finance-and-economics/rss.xml"
+      },
+      {
+       "name": "Forbes",
+       "domain": "forbes.com",
+       "lang": "en",
+       "rss": "https://www.forbes.com/business/feed/"
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "name": "Thị trường tiền ảo (Crypto & Web3)",
+     "sources": [
+      {
+       "name": "CoinDesk",
+       "domain": "coindesk.com",
+       "lang": "en",
+       "rss": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+      },
+      {
+       "name": "Cointelegraph",
+       "domain": "cointelegraph.com",
+       "lang": "en",
+       "rss": "https://cointelegraph.com/rss"
+      },
+      {
+       "name": "The Block",
+       "domain": "theblock.co",
+       "lang": "en",
+       "rss": "https://www.theblock.co/rss.xml"
+      },
+      {
+       "name": "Decrypt",
+       "domain": "decrypt.co",
+       "lang": "en",
+       "rss": "https://decrypt.co/feed"
+      },
+      {
+       "name": "Blockworks",
+       "domain": "blockworks.co",
+       "lang": "en",
+       "rss": "https://blockworks.co/feed"
+      },
+      {
+       "name": "CryptoSlate",
+       "domain": "cryptoslate.com",
+       "lang": "en",
+       "rss": "https://cryptoslate.com/feed/"
+      },
+      {
+       "name": "Bitcoin Magazine",
+       "domain": "bitcoinmagazine.com",
+       "lang": "en",
+       "rss": "https://bitcoinmagazine.com/feed"
+      },
+      {
+       "name": "Messari",
+       "domain": "messari.io",
+       "lang": "en"
+      },
+      {
+       "name": "DL News",
+       "domain": "dlnews.com",
+       "lang": "en",
+       "rss": "https://www.dlnews.com/arc/outboundfeeds/rss/"
+      },
+      {
+       "name": "BeInCrypto",
+       "domain": "beincrypto.com",
+       "lang": "en",
+       "rss": "https://beincrypto.com/feed/"
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "name": "Chứng khoán Việt Nam",
+     "sources": [
+      {
+       "name": "Vietstock",
+       "domain": "vietstock.vn",
+       "lang": "vi",
+       "rss": "https://vietstock.vn/830/chung-khoan/co-phieu.rss"
+      },
+      {
+       "name": "CafeF Chứng khoán",
+       "domain": "cafef.vn",
+       "lang": "vi",
+       "rss": "https://cafef.vn/thi-truong-chung-khoan.rss"
+      },
+      {
+       "name": "FireAnt",
+       "domain": "fireant.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "Đầu Tư Chứng Khoán",
+       "domain": "tinnhanhchungkhoan.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "VnEconomy Chứng khoán",
+       "domain": "vneconomy.vn",
+       "lang": "vi",
+       "rss": "https://vneconomy.vn/chung-khoan.rss"
+      },
+      {
+       "name": "24HMoney",
+       "domain": "24hmoney.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "Marketimes",
+       "domain": "markettimes.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "Stockbiz",
+       "domain": "stockbiz.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "Người Quan Sát",
+       "domain": "nguoiquansat.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "Kinh tế Chứng khoán",
+       "domain": "kinhtechungkhoan.vn",
+       "lang": "vi"
+      }
+     ]
+    },
+    {
+     "id": 9,
+     "name": "Chứng khoán Mỹ & Phố Wall",
+     "sources": [
+      {
+       "name": "CNBC Markets",
+       "domain": "cnbc.com",
+       "lang": "en",
+       "rss": "https://www.cnbc.com/id/20910258/device/rss/rss.html"
+      },
+      {
+       "name": "MarketWatch",
+       "domain": "marketwatch.com",
+       "lang": "en",
+       "rss": "https://feeds.content.dowjones.io/public/rss/mw_marketpulse"
+      },
+      {
+       "name": "Seeking Alpha",
+       "domain": "seekingalpha.com",
+       "lang": "en",
+       "rss": "https://seekingalpha.com/market_currents.xml"
+      },
+      {
+       "name": "Barron's",
+       "domain": "barrons.com",
+       "lang": "en",
+       "q": [
+        "stocks",
+        "stock market",
+        "Wall Street",
+        "S&P 500",
+        "Nasdaq",
+        "Dow"
+       ]
+      },
+      {
+       "name": "Yahoo Finance",
+       "domain": "finance.yahoo.com",
+       "lang": "en",
+       "rss": "https://finance.yahoo.com/news/rssindex"
+      },
+      {
+       "name": "Investing.com",
+       "domain": "investing.com",
+       "lang": "en",
+       "rss": "https://www.investing.com/rss/stock.rss"
+      },
+      {
+       "name": "Nasdaq News",
+       "domain": "nasdaq.com",
+       "lang": "en",
+       "rss": "https://www.nasdaq.com/feed/rssoutbound?category=Markets"
+      },
+      {
+       "name": "Benzinga",
+       "domain": "benzinga.com",
+       "lang": "en",
+       "rss": "https://www.benzinga.com/feed"
+      },
+      {
+       "name": "Financial Times Markets",
+       "domain": "ft.com",
+       "lang": "en",
+       "q": [
+        "stocks",
+        "stock market",
+        "Wall Street",
+        "S&P 500",
+        "Nasdaq",
+        "Dow"
+       ]
+      },
+      {
+       "name": "Reuters Markets",
+       "domain": "reuters.com",
+       "lang": "en",
+       "q": [
+        "stocks",
+        "stock market",
+        "Wall Street",
+        "S&P 500",
+        "Nasdaq",
+        "Dow"
+       ]
+      }
+     ]
+    },
+    {
+     "id": 10,
+     "name": "Thị trường Vàng, Dầu mỏ & Hàng hóa",
+     "sources": [
+      {
+       "name": "Kitco News",
+       "domain": "kitco.com",
+       "lang": "en"
+      },
+      {
+       "name": "OilPrice.com",
+       "domain": "oilprice.com",
+       "lang": "en",
+       "rss": "https://oilprice.com/rss/main"
+      },
+      {
+       "name": "Investing.com Commodities",
+       "domain": "investing.com",
+       "lang": "en",
+       "rss": "https://www.investing.com/rss/news_11.rss"
+      },
+      {
+       "name": "Trading Economics",
+       "domain": "tradingeconomics.com",
+       "lang": "en",
+       "q": [
+        "oil",
+        "gold",
+        "copper",
+        "commodity",
+        "commodities",
+        "crude",
+        "silver",
+        "wheat"
+       ]
+      },
+      {
+       "name": "Reuters Commodities",
+       "domain": "reuters.com",
+       "lang": "en",
+       "q": [
+        "oil",
+        "gold",
+        "copper",
+        "commodity",
+        "commodities",
+        "crude",
+        "silver",
+        "wheat"
+       ]
+      },
+      {
+       "name": "Bloomberg Commodities",
+       "domain": "bloomberg.com",
+       "lang": "en",
+       "q": [
+        "oil",
+        "gold",
+        "copper",
+        "commodity",
+        "commodities",
+        "crude",
+        "silver",
+        "wheat"
+       ]
+      },
+      {
+       "name": "World Gold Council",
+       "domain": "gold.org",
+       "lang": "en"
+      },
+      {
+       "name": "S&P Global Commodity Insights",
+       "domain": "spglobal.com",
+       "lang": "en",
+       "q": [
+        "oil",
+        "gold",
+        "copper",
+        "commodity",
+        "commodities",
+        "crude",
+        "silver",
+        "wheat"
+       ]
+      },
+      {
+       "name": "Mining.com",
+       "domain": "mining.com",
+       "lang": "en",
+       "rss": "https://www.mining.com/feed/"
+      },
+      {
+       "name": "Argus Media",
+       "domain": "argusmedia.com",
+       "lang": "en"
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "name": "Thương mại quốc tế, Thuế quan & Chuỗi cung ứng",
+     "sources": [
+      {
+       "name": "Supply Chain Dive",
+       "domain": "supplychaindive.com",
+       "lang": "en",
+       "rss": "https://www.supplychaindive.com/feeds/news/"
+      },
+      {
+       "name": "FreightWaves",
+       "domain": "freightwaves.com",
+       "lang": "en",
+       "rss": "https://www.freightwaves.com/news/feed"
+      },
+      {
+       "name": "The Loadstar",
+       "domain": "theloadstar.com",
+       "lang": "en",
+       "rss": "https://theloadstar.com/feed/"
+      },
+      {
+       "name": "TradeWinds",
+       "domain": "tradewindsnews.com",
+       "lang": "en"
+      },
+      {
+       "name": "Reuters Trade",
+       "domain": "reuters.com",
+       "lang": "en",
+       "q": [
+        "tariff",
+        "tariffs",
+        "trade",
+        "supply chain",
+        "shipping",
+        "export",
+        "import"
+       ]
+      },
+      {
+       "name": "Bloomberg",
+       "domain": "bloomberg.com",
+       "lang": "en",
+       "q": [
+        "tariff",
+        "tariffs",
+        "trade",
+        "supply chain",
+        "shipping",
+        "export",
+        "import"
+       ]
+      },
+      {
+       "name": "WTO News",
+       "domain": "wto.org",
+       "lang": "en",
+       "rss": "https://www.wto.org/library/rss/latest_news_e.xml"
+      },
+      {
+       "name": "Maritime Executive",
+       "domain": "maritime-executive.com",
+       "lang": "en"
+      },
+      {
+       "name": "Lloyd's List",
+       "domain": "lloydslist.com",
+       "lang": "en"
+      },
+      {
+       "name": "Nikkei Asia",
+       "domain": "asia.nikkei.com",
+       "lang": "en",
+       "q": [
+        "tariff",
+        "tariffs",
+        "trade",
+        "supply chain",
+        "shipping",
+        "export",
+        "import"
+       ]
+      }
+     ]
+    },
+    {
+     "id": 12,
+     "name": "Kinh tế Trung Quốc & Đông Á",
+     "sources": [
+      {
+       "name": "Caixin Global",
+       "domain": "caixinglobal.com",
+       "lang": "en"
+      },
+      {
+       "name": "SCMP Economy",
+       "domain": "scmp.com",
+       "lang": "en",
+       "rss": "https://www.scmp.com/rss/92/feed"
+      },
+      {
+       "name": "Nikkei Asia",
+       "domain": "asia.nikkei.com",
+       "lang": "en",
+       "rss": "https://asia.nikkei.com/rss/feed/nar"
+      },
+      {
+       "name": "Bloomberg Asia",
+       "domain": "bloomberg.com",
+       "lang": "en",
+       "q": [
+        "China",
+        "Chinese",
+        "yuan",
+        "Beijing"
+       ]
+      },
+      {
+       "name": "Reuters China",
+       "domain": "reuters.com",
+       "lang": "en",
+       "q": [
+        "China",
+        "Chinese",
+        "yuan",
+        "Beijing"
+       ]
+      },
+      {
+       "name": "Global Times Business",
+       "domain": "globaltimes.cn",
+       "lang": "en",
+       "q": [
+        "economy",
+        "business",
+        "trade",
+        "market",
+        "yuan"
+       ]
+      },
+      {
+       "name": "Yonhap News",
+       "domain": "en.yna.co.kr",
+       "lang": "en",
+       "rss": "https://en.yna.co.kr/RSS/news.xml"
+      },
+      {
+       "name": "The Korea Herald",
+       "domain": "koreaherald.com",
+       "lang": "en"
+      },
+      {
+       "name": "Focus Taiwan",
+       "domain": "focustaiwan.tw",
+       "lang": "en",
+       "rss": "https://focustaiwan.tw/rss/aeco.xml"
+      },
+      {
+       "name": "Yicai Global",
+       "domain": "yicaiglobal.com",
+       "lang": "en"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "name": "Xây dựng, Hạ tầng & Bất động sản",
+   "topics": [
+    {
+     "id": 13,
+     "name": "Tình hình xây dựng & Hạ tầng tại TP.HCM",
+     "sources": [
+      {
+       "name": "Báo Xây Dựng",
+       "domain": "baoxaydung.com.vn",
+       "lang": "vi",
+       "q": [
+        [
+         "TP.HCM",
+         "TPHCM",
+         "TP HCM",
+         "TP. HCM",
+         "Sài Gòn",
+         "TP Hồ Chí Minh",
+         "Thành phố Hồ Chí Minh"
+        ]
+       ]
+      },
+      {
+       "name": "Tuổi Trẻ TP.HCM",
+       "domain": "tuoitre.vn",
+       "lang": "vi",
+       "q": [
+        [
+         "TP.HCM",
+         "TPHCM",
+         "TP HCM",
+         "TP. HCM",
+         "Sài Gòn",
+         "TP Hồ Chí Minh",
+         "Thành phố Hồ Chí Minh"
+        ],
+        [
+         "xây dựng",
+         "hạ tầng",
+         "metro",
+         "cầu vượt",
+         "cây cầu",
+         "cầu đường",
+         "cầu đi bộ",
+         "dự án",
+         "quy hoạch",
+         "giao thông",
+         "cao tốc",
+         "nhà ở",
+         "chung cư"
+        ]
+       ]
+      },
+      {
+       "name": "Báo Sài Gòn Giải Phóng",
+       "domain": "sggp.org.vn",
+       "lang": "vi",
+       "q": [
+        [
+         "xây dựng",
+         "hạ tầng",
+         "metro",
+         "cầu vượt",
+         "cây cầu",
+         "cầu đường",
+         "cầu đi bộ",
+         "dự án",
+         "quy hoạch",
+         "giao thông",
+         "cao tốc",
+         "nhà ở",
+         "chung cư"
+        ]
+       ]
+      },
+      {
+       "name": "VnExpress",
+       "domain": "vnexpress.net",
+       "lang": "vi",
+       "q": [
+        [
+         "TP.HCM",
+         "TPHCM",
+         "TP HCM",
+         "TP. HCM",
+         "Sài Gòn",
+         "TP Hồ Chí Minh",
+         "Thành phố Hồ Chí Minh"
+        ],
+        [
+         "xây dựng",
+         "hạ tầng",
+         "metro",
+         "cầu vượt",
+         "cây cầu",
+         "cầu đường",
+         "cầu đi bộ",
+         "dự án",
+         "quy hoạch",
+         "giao thông",
+         "cao tốc",
+         "nhà ở",
+         "chung cư"
+        ]
+       ]
+      },
+      {
+       "name": "Thanh Niên",
+       "domain": "thanhnien.vn",
+       "lang": "vi",
+       "q": [
+        [
+         "TP.HCM",
+         "TPHCM",
+         "TP HCM",
+         "TP. HCM",
+         "Sài Gòn",
+         "TP Hồ Chí Minh",
+         "Thành phố Hồ Chí Minh"
+        ],
+        [
+         "xây dựng",
+         "hạ tầng",
+         "metro",
+         "cầu vượt",
+         "cây cầu",
+         "cầu đường",
+         "cầu đi bộ",
+         "dự án",
+         "quy hoạch",
+         "giao thông",
+         "cao tốc",
+         "nhà ở",
+         "chung cư"
+        ]
+       ]
+      },
+      {
+       "name": "Báo Giao Thông",
+       "domain": "baogiaothong.vn",
+       "lang": "vi",
+       "q": [
+        [
+         "TP.HCM",
+         "TPHCM",
+         "TP HCM",
+         "TP. HCM",
+         "Sài Gòn",
+         "TP Hồ Chí Minh",
+         "Thành phố Hồ Chí Minh"
+        ]
+       ]
+      },
+      {
+       "name": "Báo Pháp Luật TP.HCM",
+       "domain": "plo.vn",
+       "lang": "vi",
+       "q": [
+        [
+         "xây dựng",
+         "hạ tầng",
+         "metro",
+         "cầu vượt",
+         "cây cầu",
+         "cầu đường",
+         "cầu đi bộ",
+         "dự án",
+         "quy hoạch",
+         "giao thông",
+         "cao tốc",
+         "nhà ở",
+         "chung cư"
+        ]
+       ]
+      },
+      {
+       "name": "Người Lao Động",
+       "domain": "nld.com.vn",
+       "lang": "vi",
+       "q": [
+        [
+         "TP.HCM",
+         "TPHCM",
+         "TP HCM",
+         "TP. HCM",
+         "Sài Gòn",
+         "TP Hồ Chí Minh",
+         "Thành phố Hồ Chí Minh"
+        ],
+        [
+         "xây dựng",
+         "hạ tầng",
+         "metro",
+         "cầu vượt",
+         "cây cầu",
+         "cầu đường",
+         "cầu đi bộ",
+         "dự án",
+         "quy hoạch",
+         "giao thông",
+         "cao tốc",
+         "nhà ở",
+         "chung cư"
+        ]
+       ]
+      },
+      {
+       "name": "Cổng TTĐT TP.HCM",
+       "domain": "hochiminhcity.gov.vn",
+       "lang": "vi",
+       "q": [
+        [
+         "xây dựng",
+         "hạ tầng",
+         "metro",
+         "cầu vượt",
+         "cây cầu",
+         "cầu đường",
+         "cầu đi bộ",
+         "dự án",
+         "quy hoạch",
+         "giao thông",
+         "cao tốc",
+         "nhà ở",
+         "chung cư"
+        ]
+       ]
+      },
+      {
+       "name": "Tạp chí Kiến Trúc",
+       "domain": "tapchikientruc.com.vn",
+       "lang": "vi"
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "name": "Tình hình xây dựng & Hạ tầng tại Việt Nam",
+     "sources": [
+      {
+       "name": "Báo Xây Dựng",
+       "domain": "baoxaydung.com.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "Báo Giao Thông",
+       "domain": "baogiaothong.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "Cổng TTĐT Bộ Xây dựng",
+       "domain": "moc.gov.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "Cổng TTĐT Bộ GTVT",
+       "domain": "mt.gov.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "VnExpress Giao thông",
+       "domain": "vnexpress.net",
+       "lang": "vi",
+       "q": [
+        [
+         "xây dựng",
+         "hạ tầng",
+         "metro",
+         "cầu vượt",
+         "cây cầu",
+         "cầu đường",
+         "cầu đi bộ",
+         "dự án",
+         "quy hoạch",
+         "giao thông",
+         "cao tốc",
+         "nhà ở",
+         "chung cư"
+        ]
+       ]
+      },
+      {
+       "name": "Báo Đấu Thầu",
+       "domain": "baodauthau.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "VnEconomy",
+       "domain": "vneconomy.vn",
+       "lang": "vi",
+       "q": [
+        [
+         "xây dựng",
+         "hạ tầng",
+         "metro",
+         "cầu vượt",
+         "cây cầu",
+         "cầu đường",
+         "cầu đi bộ",
+         "dự án",
+         "quy hoạch",
+         "giao thông",
+         "cao tốc",
+         "nhà ở",
+         "chung cư"
+        ]
+       ]
+      },
+      {
+       "name": "CafeF Bất động sản",
+       "domain": "cafef.vn",
+       "lang": "vi",
+       "rss": "https://cafef.vn/bat-dong-san.rss",
+       "q": [
+        [
+         "xây dựng",
+         "hạ tầng",
+         "metro",
+         "cầu vượt",
+         "cây cầu",
+         "cầu đường",
+         "cầu đi bộ",
+         "dự án",
+         "quy hoạch",
+         "giao thông",
+         "cao tốc",
+         "nhà ở",
+         "chung cư"
+        ]
+       ]
+      },
+      {
+       "name": "Tạp chí Xây Dựng",
+       "domain": "tapchixaydung.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "VietnamPlus",
+       "domain": "vietnamplus.vn",
+       "lang": "vi",
+       "q": [
+        [
+         "xây dựng",
+         "hạ tầng",
+         "metro",
+         "cầu vượt",
+         "cây cầu",
+         "cầu đường",
+         "cầu đi bộ",
+         "dự án",
+         "quy hoạch",
+         "giao thông",
+         "cao tốc",
+         "nhà ở",
+         "chung cư"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "name": "Công nghệ xây dựng mới trên thế giới (ConTech & BIM)",
+     "sources": [
+      {
+       "name": "Engineering News-Record",
+       "domain": "enr.com",
+       "lang": "en"
+      },
+      {
+       "name": "Construction Dive",
+       "domain": "constructiondive.com",
+       "lang": "en",
+       "rss": "https://www.constructiondive.com/feeds/news/"
+      },
+      {
+       "name": "New Civil Engineer",
+       "domain": "newcivilengineer.com",
+       "lang": "en"
+      },
+      {
+       "name": "AEC Magazine",
+       "domain": "aecmag.com",
+       "lang": "en",
+       "rss": "https://aecmag.com/feed/"
+      },
+      {
+       "name": "BIM+",
+       "domain": "bimplus.co.uk",
+       "lang": "en",
+       "rss": "https://www.bimplus.co.uk/feed/"
+      },
+      {
+       "name": "Global Construction Review",
+       "domain": "globalconstructionreview.com",
+       "lang": "en",
+       "rss": "https://www.globalconstructionreview.com/feed/"
+      },
+      {
+       "name": "BuiltWorlds",
+       "domain": "builtworlds.com",
+       "lang": "en",
+       "rss": "https://builtworlds.com/feed/"
+      },
+      {
+       "name": "Construction Briefing",
+       "domain": "constructionbriefing.com",
+       "lang": "en"
+      },
+      {
+       "name": "ArchDaily",
+       "domain": "archdaily.com",
+       "lang": "en",
+       "rss": "https://feeds.feedburner.com/Archdaily"
+      },
+      {
+       "name": "World Construction Network",
+       "domain": "worldconstructionnetwork.com",
+       "lang": "en"
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "name": "Đường sắt, Metro & Giao thông đô thị thế giới",
+     "sources": [
+      {
+       "name": "Railway Gazette International",
+       "domain": "railwaygazette.com",
+       "lang": "en"
+      },
+      {
+       "name": "International Railway Journal",
+       "domain": "railjournal.com",
+       "lang": "en",
+       "rss": "https://www.railjournal.com/feed/"
+      },
+      {
+       "name": "Railway-News",
+       "domain": "railway-news.com",
+       "lang": "en",
+       "rss": "https://www.railway-news.com/feed/"
+      },
+      {
+       "name": "Metro Report International",
+       "domain": "metro-report.com",
+       "lang": "en"
+      },
+      {
+       "name": "Railway Technology",
+       "domain": "railway-technology.com",
+       "lang": "en",
+       "rss": "https://www.railway-technology.com/feed/"
+      },
+      {
+       "name": "RailTech.com",
+       "domain": "railtech.com",
+       "lang": "en",
+       "rss": "https://www.railtech.com/feed/"
+      },
+      {
+       "name": "Mass Transit Magazine",
+       "domain": "masstransitmag.com",
+       "lang": "en"
+      },
+      {
+       "name": "Urban Transport Magazine",
+       "domain": "urbantransportmagazine.com",
+       "lang": "en",
+       "rss": "https://www.urbantransportmagazine.com/feed/"
+      },
+      {
+       "name": "Global Railway Review",
+       "domain": "globalrailwayreview.com",
+       "lang": "en",
+       "rss": "https://www.globalrailwayreview.com/feed/"
+      },
+      {
+       "name": "Trains.com",
+       "domain": "trains.com",
+       "lang": "en",
+       "rss": "https://www.trains.com/feed/"
+      }
+     ]
+    },
+    {
+     "id": 17,
+     "name": "Bất động sản Việt Nam",
+     "sources": [
+      {
+       "name": "Batdongsan.com.vn",
+       "domain": "batdongsan.com.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "CafeLand",
+       "domain": "cafeland.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "Reatimes",
+       "domain": "reatimes.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "CafeF Bất động sản",
+       "domain": "cafef.vn",
+       "lang": "vi",
+       "rss": "https://cafef.vn/bat-dong-san.rss"
+      },
+      {
+       "name": "VnEconomy Địa ốc",
+       "domain": "vneconomy.vn",
+       "lang": "vi",
+       "rss": "https://vneconomy.vn/dia-oc.rss"
+      },
+      {
+       "name": "Báo Đầu Tư BĐS",
+       "domain": "baodautu.vn",
+       "lang": "vi",
+       "q": [
+        "bất động sản",
+        "nhà đất",
+        "căn hộ",
+        "chung cư",
+        "địa ốc",
+        "đất nền",
+        "dự án"
+       ]
+      },
+      {
+       "name": "Nhịp Sống Thị Trường",
+       "domain": "nhipsongthitruong.vn",
+       "lang": "vi",
+       "q": [
+        "bất động sản",
+        "nhà đất",
+        "căn hộ",
+        "chung cư",
+        "địa ốc",
+        "đất nền",
+        "dự án"
+       ]
+      },
+      {
+       "name": "VietnamFinance",
+       "domain": "vietnamfinance.vn",
+       "lang": "vi",
+       "q": [
+        "bất động sản",
+        "nhà đất",
+        "căn hộ",
+        "chung cư",
+        "địa ốc",
+        "đất nền",
+        "dự án"
+       ]
+      },
+      {
+       "name": "Tạp chí Nhà Đầu Tư",
+       "domain": "nhadautu.vn",
+       "lang": "vi",
+       "q": [
+        "bất động sản",
+        "nhà đất",
+        "căn hộ",
+        "chung cư",
+        "địa ốc",
+        "đất nền",
+        "dự án"
+       ]
+      },
+      {
+       "name": "Người Đưa Tin",
+       "domain": "nguoiduatin.vn",
+       "lang": "vi",
+       "q": [
+        "bất động sản",
+        "nhà đất",
+        "căn hộ",
+        "chung cư",
+        "địa ốc",
+        "đất nền",
+        "dự án"
+       ]
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "name": "Quy hoạch đô thị & Thành phố thông minh",
+     "sources": [
+      {
+       "name": "Bloomberg CityLab",
+       "domain": "bloomberg.com/citylab",
+       "lang": "en"
+      },
+      {
+       "name": "Smart Cities Dive",
+       "domain": "smartcitiesdive.com",
+       "lang": "en",
+       "rss": "https://www.smartcitiesdive.com/feeds/news/"
+      },
+      {
+       "name": "SmartCitiesWorld",
+       "domain": "smartcitiesworld.net",
+       "lang": "en"
+      },
+      {
+       "name": "Dezeen",
+       "domain": "dezeen.com",
+       "lang": "en",
+       "rss": "https://www.dezeen.com/feed/",
+       "q": [
+        "city",
+        "cities",
+        "urban",
+        "planning",
+        "public space",
+        "smart city"
+       ]
+      },
+      {
+       "name": "ArchDaily",
+       "domain": "archdaily.com",
+       "lang": "en",
+       "rss": "https://feeds.feedburner.com/Archdaily",
+       "filter": [
+        [
+         "urban",
+         "city",
+         "cities",
+         "planning",
+         "public space",
+         "master plan"
+        ]
+       ]
+      },
+      {
+       "name": "Planetizen",
+       "domain": "planetizen.com",
+       "lang": "en"
+      },
+      {
+       "name": "Urban Land Magazine",
+       "domain": "urbanland.uli.org",
+       "lang": "en"
+      },
+      {
+       "name": "World Economic Forum",
+       "domain": "weforum.org",
+       "lang": "en",
+       "q": [
+        "city",
+        "cities",
+        "urban",
+        "planning",
+        "public space",
+        "smart city"
+       ]
+      },
+      {
+       "name": "Next City",
+       "domain": "nextcity.org",
+       "lang": "en",
+       "rss": "https://nextcity.org/feed"
+      },
+      {
+       "name": "Cities Today",
+       "domain": "cities-today.com",
+       "lang": "en",
+       "rss": "https://cities-today.com/feed/"
+      }
+     ]
+    },
+    {
+     "id": 19,
+     "name": "Vật liệu xây dựng & Giá thép, xi măng",
+     "sources": [
+      {
+       "name": "Fastmarkets",
+       "domain": "fastmarkets.com",
+       "lang": "en"
+      },
+      {
+       "name": "SteelOrbis",
+       "domain": "steelorbis.com",
+       "lang": "en"
+      },
+      {
+       "name": "World Cement",
+       "domain": "worldcement.com",
+       "lang": "en"
+      },
+      {
+       "name": "Global Cement",
+       "domain": "globalcement.com",
+       "lang": "en"
+      },
+      {
+       "name": "Global Gypsum",
+       "domain": "globalgypsum.com",
+       "lang": "en"
+      },
+      {
+       "name": "Concrete Construction",
+       "domain": "concreteconstruction.net",
+       "lang": "en"
+      },
+      {
+       "name": "Báo Xây Dựng",
+       "domain": "baoxaydung.com.vn",
+       "lang": "vi",
+       "q": [
+        "vật liệu",
+        "thép",
+        "xi măng",
+        "cát",
+        "đá",
+        "bê tông"
+       ]
+      },
+      {
+       "name": "Hiệp hội Thép Việt Nam",
+       "domain": "vsa.com.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "VLXD.org",
+       "domain": "vlxd.org",
+       "lang": "vi"
+      },
+      {
+       "name": "Aggregates Business",
+       "domain": "aggbusiness.com",
+       "lang": "en"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "name": "Công nghệ, AI & Khoa học",
+   "topics": [
+    {
+     "id": 20,
+     "name": "Tin tức mới nhất về AI",
+     "sources": [
+      {
+       "name": "TechCrunch AI",
+       "domain": "techcrunch.com",
+       "lang": "en",
+       "rss": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      },
+      {
+       "name": "The Verge AI",
+       "domain": "theverge.com",
+       "lang": "en",
+       "rss": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+      },
+      {
+       "name": "VentureBeat AI",
+       "domain": "venturebeat.com",
+       "lang": "en",
+       "rss": "https://venturebeat.com/category/ai/feed/"
+      },
+      {
+       "name": "MIT Technology Review",
+       "domain": "technologyreview.com",
+       "lang": "en",
+       "rss": "https://www.technologyreview.com/feed/"
+      },
+      {
+       "name": "Ars Technica",
+       "domain": "arstechnica.com",
+       "lang": "en",
+       "rss": "https://arstechnica.com/ai/feed/"
+      },
+      {
+       "name": "Wired AI",
+       "domain": "wired.com",
+       "lang": "en",
+       "rss": "https://www.wired.com/feed/tag/ai/latest/rss"
+      },
+      {
+       "name": "The Decoder",
+       "domain": "the-decoder.com",
+       "lang": "en",
+       "rss": "https://the-decoder.com/feed/"
+      },
+      {
+       "name": "AI News",
+       "domain": "artificialintelligence-news.com",
+       "lang": "en",
+       "rss": "https://www.artificialintelligence-news.com/feed/"
+      },
+      {
+       "name": "MarkTechPost",
+       "domain": "marktechpost.com",
+       "lang": "en",
+       "rss": "https://www.marktechpost.com/feed/"
+      },
+      {
+       "name": "Reuters AI",
+       "domain": "reuters.com",
+       "lang": "en",
+       "q": [
+        "artificial intelligence",
+        "AI",
+        "OpenAI",
+        "Anthropic",
+        "Nvidia",
+        "chatbot",
+        "machine learning"
+       ]
+      }
+     ]
+    },
+    {
+     "id": 21,
+     "name": "Công nghệ thế giới & Thiết bị số",
+     "sources": [
+      {
+       "name": "The Verge",
+       "domain": "theverge.com",
+       "lang": "en",
+       "rss": "https://www.theverge.com/rss/index.xml"
+      },
+      {
+       "name": "TechCrunch",
+       "domain": "techcrunch.com",
+       "lang": "en",
+       "rss": "https://techcrunch.com/feed/"
+      },
+      {
+       "name": "Wired",
+       "domain": "wired.com",
+       "lang": "en",
+       "rss": "https://www.wired.com/feed/rss"
+      },
+      {
+       "name": "Ars Technica",
+       "domain": "arstechnica.com",
+       "lang": "en",
+       "rss": "https://feeds.arstechnica.com/arstechnica/index"
+      },
+      {
+       "name": "Engadget",
+       "domain": "engadget.com",
+       "lang": "en",
+       "rss": "https://www.engadget.com/rss.xml"
+      },
+      {
+       "name": "CNET",
+       "domain": "cnet.com",
+       "lang": "en",
+       "rss": "https://www.cnet.com/rss/news/"
+      },
+      {
+       "name": "Mashable",
+       "domain": "mashable.com",
+       "lang": "en",
+       "rss": "https://mashable.com/feeds/rss/all"
+      },
+      {
+       "name": "Gizmodo",
+       "domain": "gizmodo.com",
+       "lang": "en",
+       "rss": "https://gizmodo.com/feed"
+      },
+      {
+       "name": "Tom's Hardware",
+       "domain": "tomshardware.com",
+       "lang": "en",
+       "rss": "https://www.tomshardware.com/feeds/all"
+      },
+      {
+       "name": "GSMArena",
+       "domain": "gsmarena.com",
+       "lang": "en",
+       "rss": "https://www.gsmarena.com/rss-news-reviews.php3"
+      }
+     ]
+    },
+    {
+     "id": 22,
+     "name": "Công nghệ bán dẫn, Chip & Phần cứng",
+     "sources": [
+      {
+       "name": "Semiconductor Engineering",
+       "domain": "semiengineering.com",
+       "lang": "en",
+       "rss": "https://semiengineering.com/feed/"
+      },
+      {
+       "name": "Tom's Hardware",
+       "domain": "tomshardware.com",
+       "lang": "en",
+       "rss": "https://www.tomshardware.com/feeds/all",
+       "filter": [
+        [
+         "chip",
+         "cpu",
+         "gpu",
+         "semiconductor",
+         "nvidia",
+         "amd",
+         "intel",
+         "tsmc",
+         "dram",
+         "memory",
+         "processor",
+         "wafer",
+         "foundry"
+        ]
+       ]
+      },
+      {
+       "name": "Chips and Cheese",
+       "domain": "chipsandcheese.com",
+       "lang": "en",
+       "rss": "https://chipsandcheese.com/feed/"
+      },
+      {
+       "name": "EE Times",
+       "domain": "eetimes.com",
+       "lang": "en",
+       "rss": "https://www.eetimes.com/feed/"
+      },
+      {
+       "name": "TrendForce",
+       "domain": "trendforce.com",
+       "lang": "en"
+      },
+      {
+       "name": "DigiTimes Asia",
+       "domain": "digitimes.com",
+       "lang": "en"
+      },
+      {
+       "name": "SemiAnalysis",
+       "domain": "semianalysis.com",
+       "lang": "en",
+       "rss": "https://www.semianalysis.com/feed"
+      },
+      {
+       "name": "IEEE Spectrum",
+       "domain": "spectrum.ieee.org",
+       "lang": "en",
+       "rss": "https://spectrum.ieee.org/feeds/feed.rss"
+      },
+      {
+       "name": "Wccftech",
+       "domain": "wccftech.com",
+       "lang": "en",
+       "rss": "https://wccftech.com/feed/"
+      },
+      {
+       "name": "Reuters Tech",
+       "domain": "reuters.com",
+       "lang": "en",
+       "q": [
+        "semiconductor",
+        "chip",
+        "chips",
+        "TSMC",
+        "Nvidia",
+        "Intel",
+        "memory"
+       ]
+      }
+     ]
+    },
+    {
+     "id": 23,
+     "name": "An ninh mạng & Bảo mật dữ liệu",
+     "sources": [
+      {
+       "name": "BleepingComputer",
+       "domain": "bleepingcomputer.com",
+       "lang": "en",
+       "rss": "https://www.bleepingcomputer.com/feed/"
+      },
+      {
+       "name": "The Hacker News",
+       "domain": "thehackernews.com",
+       "lang": "en",
+       "rss": "https://feeds.feedburner.com/TheHackersNews"
+      },
+      {
+       "name": "Krebs on Security",
+       "domain": "krebsonsecurity.com",
+       "lang": "en",
+       "rss": "https://krebsonsecurity.com/feed/"
+      },
+      {
+       "name": "Dark Reading",
+       "domain": "darkreading.com",
+       "lang": "en",
+       "rss": "https://www.darkreading.com/rss.xml"
+      },
+      {
+       "name": "SecurityWeek",
+       "domain": "securityweek.com",
+       "lang": "en",
+       "rss": "https://feeds.feedburner.com/securityweek"
+      },
+      {
+       "name": "CyberScoop",
+       "domain": "cyberscoop.com",
+       "lang": "en",
+       "rss": "https://cyberscoop.com/feed/"
+      },
+      {
+       "name": "Wired Security",
+       "domain": "wired.com",
+       "lang": "en",
+       "rss": "https://www.wired.com/feed/category/security/latest/rss"
+      },
+      {
+       "name": "Ars Technica Security",
+       "domain": "arstechnica.com",
+       "lang": "en",
+       "rss": "https://arstechnica.com/security/feed/"
+      },
+      {
+       "name": "CISA Advisories",
+       "domain": "cisa.gov",
+       "lang": "en",
+       "rss": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+      },
+      {
+       "name": "CSO Online",
+       "domain": "csoonline.com",
+       "lang": "en",
+       "rss": "https://www.csoonline.com/feed/"
+      }
+     ]
+    },
+    {
+     "id": 24,
+     "name": "Phần mềm, Tự động hóa & Công cụ làm việc",
+     "sources": [
+      {
+       "name": "Product Hunt",
+       "domain": "producthunt.com",
+       "lang": "en",
+       "rss": "https://www.producthunt.com/feed"
+      },
+      {
+       "name": "Hacker News",
+       "domain": "news.ycombinator.com",
+       "lang": "en",
+       "rss": "https://hnrss.org/frontpage"
+      },
+      {
+       "name": "TechRadar Pro",
+       "domain": "techradar.com",
+       "lang": "en",
+       "rss": "https://www.techradar.com/rss"
+      },
+      {
+       "name": "ZDNET",
+       "domain": "zdnet.com",
+       "lang": "en",
+       "rss": "https://www.zdnet.com/news/rss.xml"
+      },
+      {
+       "name": "InfoWorld",
+       "domain": "infoworld.com",
+       "lang": "en",
+       "rss": "https://www.infoworld.com/index.rss"
+      },
+      {
+       "name": "DevOps.com",
+       "domain": "devops.com",
+       "lang": "en",
+       "rss": "https://devops.com/feed/"
+      },
+      {
+       "name": "Zapier Blog",
+       "domain": "zapier.com/blog",
+       "lang": "en",
+       "rss": "https://zapier.com/blog/feeds/latest/"
+      },
+      {
+       "name": "n8n Blog",
+       "domain": "blog.n8n.io",
+       "lang": "en",
+       "rss": "https://blog.n8n.io/rss/"
+      },
+      {
+       "name": "Lifehacker",
+       "domain": "lifehacker.com",
+       "lang": "en",
+       "rss": "https://lifehacker.com/feed/rss"
+      },
+      {
+       "name": "Make Blog",
+       "domain": "make.com/en/blog",
+       "lang": "en"
+      }
+     ]
+    },
+    {
+     "id": 25,
+     "name": "Startup & Công nghệ tại Việt Nam",
+     "sources": [
+      {
+       "name": "VnExpress Số Hóa",
+       "domain": "vnexpress.net",
+       "lang": "vi",
+       "rss": "https://vnexpress.net/rss/so-hoa.rss"
+      },
+      {
+       "name": "GenK",
+       "domain": "genk.vn",
+       "lang": "vi",
+       "rss": "https://genk.vn/rss/home.rss"
+      },
+      {
+       "name": "VietnamNet Công nghệ",
+       "domain": "vietnamnet.vn",
+       "lang": "vi",
+       "rss": "https://vietnamnet.vn/rss/cong-nghe.rss"
+      },
+      {
+       "name": "Tinh Tế",
+       "domain": "tinhte.vn",
+       "lang": "vi",
+       "rss": "https://tinhte.vn/rss"
+      },
+      {
+       "name": "Tech in Asia",
+       "domain": "techinasia.com",
+       "lang": "en",
+       "rss": "https://www.techinasia.com/feed",
+       "q": [
+        "Vietnam",
+        "Vietnamese",
+        "Hanoi",
+        "Ho Chi Minh"
+       ]
+      },
+      {
+       "name": "DealStreetAsia",
+       "domain": "dealstreetasia.com",
+       "lang": "en",
+       "q": [
+        "Vietnam",
+        "Vietnamese",
+        "Hanoi",
+        "Ho Chi Minh"
+       ]
+      },
+      {
+       "name": "CafeBiz",
+       "domain": "cafebiz.vn",
+       "lang": "vi",
+       "rss": "https://cafebiz.vn/cong-nghe.rss"
+      },
+      {
+       "name": "VnEconomy Công nghệ",
+       "domain": "vneconomy.vn",
+       "lang": "vi",
+       "rss": "https://vneconomy.vn/cong-nghe.rss"
+      },
+      {
+       "name": "Doanh Nhân Sài Gòn",
+       "domain": "doanhnhansaigon.vn",
+       "lang": "vi",
+       "q": [
+        "công nghệ",
+        "startup",
+        "khởi nghiệp",
+        "AI",
+        "chuyển đổi số"
+       ]
+      },
+      {
+       "name": "Vietcetera",
+       "domain": "vietcetera.com",
+       "lang": "vi",
+       "q": [
+        "startup",
+        "khởi nghiệp"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "name": "Năng lượng, Giao thông xanh & Đời sống",
+   "topics": [
+    {
+     "id": 26,
+     "name": "Năng lượng, Điện lực & Năng lượng tái tạo",
+     "sources": [
+      {
+       "name": "Electrek",
+       "domain": "electrek.co",
+       "lang": "en",
+       "rss": "https://electrek.co/feed/"
+      },
+      {
+       "name": "CleanTechnica",
+       "domain": "cleantechnica.com",
+       "lang": "en",
+       "rss": "https://cleantechnica.com/feed/"
+      },
+      {
+       "name": "PV Magazine",
+       "domain": "pv-magazine.com",
+       "lang": "en",
+       "rss": "https://www.pv-magazine.com/feed/"
+      },
+      {
+       "name": "Canary Media",
+       "domain": "canarymedia.com",
+       "lang": "en",
+       "rss": "https://www.canarymedia.com/rss.rss"
+      },
+      {
+       "name": "Recharge News",
+       "domain": "rechargenews.com",
+       "lang": "en"
+      },
+      {
+       "name": "Power Magazine",
+       "domain": "powermag.com",
+       "lang": "en",
+       "rss": "https://www.powermag.com/feed/"
+      },
+      {
+       "name": "Utility Dive",
+       "domain": "utilitydive.com",
+       "lang": "en",
+       "rss": "https://www.utilitydive.com/feeds/news/"
+      },
+      {
+       "name": "IEA News",
+       "domain": "iea.org",
+       "lang": "en"
+      },
+      {
+       "name": "Tạp chí Năng lượng Việt Nam",
+       "domain": "nangluongvietnam.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "EVN News",
+       "domain": "evn.com.vn",
+       "lang": "vi"
+      }
+     ]
+    },
+    {
+     "id": 27,
+     "name": "Xe điện, Ô tô & Giao thông xanh",
+     "sources": [
+      {
+       "name": "Electrek",
+       "domain": "electrek.co",
+       "lang": "en",
+       "rss": "https://electrek.co/feed/",
+       "filter": [
+        [
+         "ev",
+         "electric",
+         "tesla",
+         "battery",
+         "charging",
+         "byd",
+         "rivian"
+        ]
+       ]
+      },
+      {
+       "name": "InsideEVs",
+       "domain": "insideevs.com",
+       "lang": "en",
+       "rss": "https://insideevs.com/rss/news/all/"
+      },
+      {
+       "name": "Car and Driver",
+       "domain": "caranddriver.com",
+       "lang": "en",
+       "rss": "https://www.caranddriver.com/rss/all.xml/"
+      },
+      {
+       "name": "MotorTrend",
+       "domain": "motortrend.com",
+       "lang": "en",
+       "rss": "https://www.motortrend.com/feed/"
+      },
+      {
+       "name": "Automotive News",
+       "domain": "autonews.com",
+       "lang": "en"
+      },
+      {
+       "name": "Autocar",
+       "domain": "autocar.co.uk",
+       "lang": "en",
+       "rss": "https://www.autocar.co.uk/rss"
+      },
+      {
+       "name": "Top Gear",
+       "domain": "topgear.com",
+       "lang": "en"
+      },
+      {
+       "name": "Green Car Reports",
+       "domain": "greencarreports.com",
+       "lang": "en"
+      },
+      {
+       "name": "VnExpress Xe",
+       "domain": "vnexpress.net",
+       "lang": "vi",
+       "rss": "https://vnexpress.net/rss/oto-xe-may.rss"
+      },
+      {
+       "name": "AutoPro",
+       "domain": "autopro.com.vn",
+       "lang": "vi"
+      }
+     ]
+    },
+    {
+     "id": 28,
+     "name": "Môi trường, Khí hậu & Phát triển bền vững (ESG)",
+     "sources": [
+      {
+       "name": "Carbon Brief",
+       "domain": "carbonbrief.org",
+       "lang": "en",
+       "rss": "https://www.carbonbrief.org/feed/"
+      },
+      {
+       "name": "Mongabay",
+       "domain": "mongabay.com",
+       "lang": "en",
+       "rss": "https://news.mongabay.com/feed/"
+      },
+      {
+       "name": "Grist",
+       "domain": "grist.org",
+       "lang": "en",
+       "rss": "https://grist.org/feed/"
+      },
+      {
+       "name": "Inside Climate News",
+       "domain": "insideclimatenews.org",
+       "lang": "en",
+       "rss": "https://insideclimatenews.org/feed/"
+      },
+      {
+       "name": "The Guardian Environment",
+       "domain": "theguardian.com/environment",
+       "lang": "en",
+       "rss": "https://www.theguardian.com/environment/rss"
+      },
+      {
+       "name": "Yale Environment 360",
+       "domain": "e360.yale.edu",
+       "lang": "en",
+       "rss": "https://e360.yale.edu/feed.xml"
+      },
+      {
+       "name": "ESG Today",
+       "domain": "esgtoday.com",
+       "lang": "en",
+       "rss": "https://www.esgtoday.com/feed/"
+      },
+      {
+       "name": "Reuters Sustainability",
+       "domain": "reuters.com",
+       "lang": "en",
+       "q": [
+        "climate",
+        "sustainability",
+        "ESG",
+        "emissions",
+        "carbon",
+        "renewable"
+       ]
+      },
+      {
+       "name": "Báo Tài nguyên & Môi trường",
+       "domain": "baotainguyenmoitruong.vn",
+       "lang": "vi"
+      },
+      {
+       "name": "VnExpress Khoa học",
+       "domain": "vnexpress.net",
+       "lang": "vi",
+       "rss": "https://vnexpress.net/rss/khoa-hoc.rss"
+      }
+     ]
+    },
+    {
+     "id": 29,
+     "name": "Khoa học, Không gian & Công nghệ tương lai",
+     "sources": [
+      {
+       "name": "Nature News",
+       "domain": "nature.com",
+       "lang": "en",
+       "rss": "https://www.nature.com/nature.rss"
+      },
+      {
+       "name": "ScienceDaily",
+       "domain": "sciencedaily.com",
+       "lang": "en",
+       "rss": "https://www.sciencedaily.com/rss/all.xml"
+      },
+      {
+       "name": "Scientific American",
+       "domain": "scientificamerican.com",
+       "lang": "en",
+       "rss": "http://rss.sciam.com/ScientificAmerican-Global"
+      },
+      {
+       "name": "New Scientist",
+       "domain": "newscientist.com",
+       "lang": "en",
+       "rss": "https://www.newscientist.com/feed/home/"
+      },
+      {
+       "name": "Phys.org",
+       "domain": "phys.org",
+       "lang": "en",
+       "rss": "https://phys.org/rss-feed/"
+      },
+      {
+       "name": "Space.com",
+       "domain": "space.com",
+       "lang": "en",
+       "rss": "https://www.space.com/feeds/all"
+      },
+      {
+       "name": "NASA News",
+       "domain": "nasa.gov",
+       "lang": "en",
+       "rss": "https://www.nasa.gov/news-release/feed/"
+      },
+      {
+       "name": "Live Science",
+       "domain": "livescience.com",
+       "lang": "en",
+       "rss": "https://www.livescience.com/feeds/all"
+      },
+      {
+       "name": "Popular Mechanics",
+       "domain": "popularmechanics.com",
+       "lang": "en",
+       "rss": "https://www.popularmechanics.com/rss/all.xml/"
+      },
+      {
+       "name": "Quanta Magazine",
+       "domain": "quantamagazine.org",
+       "lang": "en",
+       "rss": "https://www.quantamagazine.org/feed/"
+      }
+     ]
+    },
+    {
+     "id": 30,
+     "name": "Thị trường lao động, Sự nghiệp & Xu hướng quản trị",
+     "sources": [
+      {
+       "name": "Harvard Business Review",
+       "domain": "hbr.org",
+       "lang": "en",
+       "rss": "https://feeds.hbr.org/harvardbusiness"
+      },
+      {
+       "name": "McKinsey Insights",
+       "domain": "mckinsey.com",
+       "lang": "en"
+      },
+      {
+       "name": "Fast Company",
+       "domain": "fastcompany.com",
+       "lang": "en",
+       "rss": "https://www.fastcompany.com/latest/rss"
+      },
+      {
+       "name": "Inc.com",
+       "domain": "inc.com",
+       "lang": "en",
+       "rss": "https://www.inc.com/rss"
+      },
+      {
+       "name": "Forbes Leadership",
+       "domain": "forbes.com",
+       "lang": "en",
+       "rss": "https://www.forbes.com/leadership/feed/"
+      },
+      {
+       "name": "World Economic Forum",
+       "domain": "weforum.org",
+       "lang": "en",
+       "q": [
+        "jobs",
+        "work",
+        "workforce",
+        "employment",
+        "skills",
+        "leadership",
+        "careers"
+       ]
+      },
+      {
+       "name": "CNBC Work",
+       "domain": "cnbc.com",
+       "lang": "en",
+       "rss": "https://www.cnbc.com/id/10000113/device/rss/rss.html"
+      },
+      {
+       "name": "CafeBiz Nghề nghiệp",
+       "domain": "cafebiz.vn",
+       "lang": "vi",
+       "q": [
+        "nghề nghiệp",
+        "lao động",
+        "việc làm",
+        "nhân sự",
+        "tuyển dụng",
+        "lương"
+       ]
+      },
+      {
+       "name": "Vietcetera",
+       "domain": "vietcetera.com",
+       "lang": "vi",
+       "q": [
+        "sự nghiệp",
+        "công việc",
+        "việc làm",
+        "nghề"
+       ]
+      },
+      {
+       "name": "Anphabe",
+       "domain": "anphabe.com",
+       "lang": "vi"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

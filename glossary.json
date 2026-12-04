@@ -1,0 +1,10 @@
+{
+  "_ghi_chu": "Bảng sửa từ sau khi dịch. Thêm dòng dạng \"cụm dịch sai\": \"cụm đúng\" vào mục replace. Lưu file rồi khởi động lại bảng tin (bản dịch đã lưu sẽ không đổi, cần bấm 'Quét lại từ đầu').",
+  "replace": {
+    "OPEC +": "OPEC+",
+    "Phố tường": "Phố Wall",
+    "phố tường": "Phố Wall",
+    "Tòa nhà Trắng": "Nhà Trắng",
+    "Nhà trắng": "Nhà Trắng"
+  }
+}

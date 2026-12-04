@@ -1,0 +1,8 @@
+flask
+feedparser
+requests
+deep-translator
+beautifulsoup4
+ctranslate2
+sentencepiece
+huggingface_hub

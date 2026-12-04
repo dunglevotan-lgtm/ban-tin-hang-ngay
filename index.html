@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng tin của tôi</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--line:#dde3ee;--ink:#1d2433;--mute:#6b7385;--pri:#2748b8;--pri-d:#1f3a8a;--soft:#eef3ff;--ok:#1f8a4c;--warn:#b45309}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.55 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column}
+header{background:var(--pri-d);color:#fff;padding:12px 22px;display:flex;align-items:center;gap:14px;flex-shrink:0}
+header h1{margin:0;font-size:19px;font-weight:600;flex:1}
+header .today{opacity:.85;font-size:13.5px}
+.wrap{flex:1;display:flex;min-height:0}
+aside{width:350px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.side-top{padding:12px 14px;border-bottom:1px solid var(--line)}
+.side-top input[type=search]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:6px 11px}
+button:hover{background:var(--soft);border-color:#bcc8e6}
+button.pri{background:var(--pri);color:#fff;border-color:var(--pri);font-weight:600}
+button.pri:hover{background:var(--pri-d)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.topics{flex:1;overflow:auto;padding:6px 8px 20px}
+.grp{margin:8px 0}
+.grp-h{display:flex;align-items:center;gap:8px;padding:7px 8px;font-weight:600;color:var(--pri-d);background:var(--soft);border-radius:8px;cursor:pointer;user-select:none}
+.grp-h .arrow{width:14px;transition:transform .15s}
+.grp.closed .arrow{transform:rotate(-90deg)}
+.grp.closed .grp-list{display:none}
+.grp-list{padding:2px 0 2px 6px}
+.t-item{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border-radius:6px;cursor:pointer}
+.t-item:hover{background:#f6f8fd}
+.t-item input{margin-top:4px;flex-shrink:0}
+.t-item .badge{font-size:11px;color:var(--ok);margin-left:6px}
+.t-item.hide{display:none}
+main{flex:1;overflow:auto;padding:16px 24px 50px;min-width:0}
+.toolbar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:14px;position:sticky;top:0;z-index:4;box-shadow:0 2px 8px rgba(30,50,100,.06)}
+.toolbar .line{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.toolbar .line+.line{margin-top:10px}
+.toolbar label{cursor:pointer}
+.bar{height:12px;background:#e5eaf5;border-radius:8px;overflow:hidden;margin-top:10px;display:none}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b63d6,#5b8def);transition:width .4s}
+.status{font-size:13px;color:var(--mute);margin-top:6px;display:none}
+.empty{text-align:center;color:var(--mute);margin-top:80px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.chips a{background:#fff;border:1px solid var(--line);border-radius:16px;padding:3px 12px;color:var(--pri-d);text-decoration:none;font-size:13px}
+.chips a:hover{background:var(--soft)}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:18px;scroll-margin-top:130px}
+.topic>summary{list-style:none;cursor:pointer;padding:14px 20px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.topic>summary::-webkit-details-marker{display:none}
+.topic>summary h2{margin:0;font-size:18px;color:var(--pri-d)}
+.topic>summary .meta{color:var(--mute);font-size:12.5px}
+.topic .body{padding:0 20px 16px}
+.ov{background:var(--soft);border-left:4px solid #3b63d6;border-radius:8px;padding:10px 18px 12px;margin:4px 0 14px}
+.ov h3{margin:0 0 6px;font-size:15px;color:var(--pri-d)}
+.ov ol{margin:0;padding-left:20px}
+.ov li{margin:7px 0}
+.ov li .s{display:block;color:#3a4256;font-size:13.5px}
+.ov li .m{display:block;margin-top:1px}
+.art{padding:10px 0;border-top:1px solid #edf0f6}
+.art a.t{font-weight:600;color:#14213d;text-decoration:none}
+.art a.t:hover{color:var(--pri);text-decoration:underline}
+.m{font-size:12.5px;color:var(--mute);margin-top:2px}
+.m b{color:#3a4256;font-weight:600}
+.sm{font-size:13.8px;color:#3a4256;margin-top:3px}
+.tag{display:inline-block;font-size:11px;background:#fff3e0;color:var(--warn);border-radius:4px;padding:0 5px;margin-left:5px}
+.warn{color:var(--warn);font-size:12.5px;margin:0 0 8px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 20px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20;max-width:80vw}
+.toast.on{opacity:.96;pointer-events:auto}
+.toast a{color:#9db8ff}
+</style>
+</head>
+<body>
+<header>
+  <h1>📰 Bảng tin của tôi</h1>
+  <span class="today" id="prefetch" style="background:rgba(255,255,255,.15);border-radius:12px;padding:2px 12px;display:none"></span>
+  <span class="today" id="today"></span>
+</header>
+
+<div class="wrap">
+<aside>
+  <div class="side-top">
+    <input type="search" id="q" placeholder="🔍 Tìm nhanh chủ đề…" autocomplete="off">
+    <div class="row">
+      <button id="btnAll">Chọn tất cả</button>
+      <button id="btnNone">Bỏ chọn</button>
+    </div>
+    <div class="row">
+      <button id="btnFavLoad" title="Tick sẵn các chủ đề bạn đã lưu">⭐ Dùng bộ yêu thích</button>
+      <button id="btnFavSave" title="Lưu các chủ đề đang tick làm bộ yêu thích">💾 Lưu bộ yêu thích</button>
+    </div>
+    <div style="font-size:13px;color:var(--mute);margin-top:8px">Đã chọn: <b id="cnt">0</b> / 30 chủ đề</div>
+  </div>
+  <div class="topics" id="topics"></div>
+</aside>
+
+<main id="main">
+  <div class="toolbar">
+    <div class="line">
+      <button class="pri" id="btnScan">Cập nhật tin ngày hôm qua</button>
+      <span>
+        <label><input type="radio" name="mode" value="yesterday" checked> Hôm qua</label>&nbsp;
+        <label><input type="radio" name="mode" value="24h"> 24 giờ gần nhất</label>&nbsp;
+        <label><input type="radio" name="mode" value="48h"> 48 giờ gần nhất</label>
+      </span>
+      <label title="Bỏ qua bộ nhớ tạm, quét lại từ đầu"><input type="checkbox" id="force"> Quét lại từ đầu</label>
+    </div>
+    <div class="line">
+      <label><input type="checkbox" id="orig"> Xem bản gốc (tiếng Anh)</label>
+      <span style="flex:1"></span>
+      <button id="btnCopy">📋 Copy tin gọn cho Claude</button>
+      <button id="btnExport">💾 Xuất ra file HTML độc lập</button>
+    </div>
+    <div class="bar" id="bar"><i id="barFill"></i></div>
+    <div class="status" id="status"></div>
+  </div>
+  <div id="out"><div class="empty">Hãy tick chọn chủ đề ở cột bên trái,<br>rồi bấm <b>“Cập nhật tin”</b> để bắt đầu.</div></div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => (s ?? "").toString().replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MODE_BTN = {yesterday: "Cập nhật tin ngày hôm qua", "24h": "Cập nhật tin 24 giờ gần nhất", "48h": "Cập nhật tin 48 giờ gần nhất"};
+const MODE_LABEL = {yesterday: "Tin ngày hôm qua", "24h": "Tin 24 giờ gần nhất", "48h": "Tin 48 giờ gần nhất"};
+let GROUPS = [], ORDER = [], NAMES = {}, results = {}, curMode = "yesterday", scanning = false;
+
+function toast(html, ms = 3500) {
+  const t = $("#toast"); t.innerHTML = html; t.classList.add("on");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), ms);
+}
+const mode = () => document.querySelector("input[name=mode]:checked").value;
+const selected = () => [...document.querySelectorAll(".t-item input:checked")].map(i => +i.value);
+const stripVi = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+
+async function api(url, opt) {
+  const r = await fetch(url, opt);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || ("Lỗi " + r.status));
+  return j;
+}
+const post = (url, body) => api(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body || {})});
+
+// ---------- danh sách chủ đề ----------
+async function init() {
+  const d = await api("/api/topics");
+  GROUPS = d.groups; $("#today").textContent = "Hôm nay: " + d.today;
+  const box = $("#topics");
+  box.innerHTML = GROUPS.map((g, gi) => `
+    <div class="grp" data-g="${gi}">
+      <div class="grp-h"><span class="arrow">▼</span><input type="checkbox" class="gchk" title="Chọn cả nhóm"><span style="flex:1">${esc(g.name)}</span></div>
+      <div class="grp-list">${g.topics.map(t => `
+        <label class="t-item" data-name="${esc(stripVi(t.name))}">
+          <input type="checkbox" value="${t.id}"><span>${t.id}. ${esc(t.name)}<span class="badge" id="b${t.id}"></span></span>
+        </label>`).join("")}</div>
+    </div>`).join("");
+  GROUPS.forEach(g => g.topics.forEach(t => { ORDER.push(t.id); NAMES[t.id] = t.name; }));
+  box.addEventListener("change", e => {
+    if (e.target.classList.contains("gchk")) {
+      e.target.closest(".grp").querySelectorAll(".t-item:not(.hide) input").forEach(i => i.checked = e.target.checked);
+    }
+    syncCount();
+  });
+  box.addEventListener("click", e => {
+    const h = e.target.closest(".grp-h");
+    if (h && !e.target.classList.contains("gchk")) h.parentElement.classList.toggle("closed");
+  });
+  // tự tick bộ yêu thích
+  try { const f = await api("/api/favorites"); setSelected(f.topics || []); } catch (e) {}
+  refreshBadges();
+}
+function setSelected(ids) {
+  const set = new Set(ids);
+  document.querySelectorAll(".t-item input").forEach(i => i.checked = set.has(+i.value));
+  syncCount();
+}
+function syncCount() {
+  $("#cnt").textContent = selected().length;
+  document.querySelectorAll(".grp").forEach(g => {
+    const all = [...g.querySelectorAll(".t-item input")];
+    g.querySelector(".gchk").checked = all.length && all.every(i => i.checked);
+  });
+}
+async function refreshBadges() {
+  try {
+    const ids = await api("/api/cached?mode=" + mode());
+    document.querySelectorAll(".badge").forEach(b => b.textContent = "");
+    ids.forEach(id => { const b = $("#b" + id); if (b) b.textContent = "✓ có sẵn"; });
+  } catch (e) {}
+}
+$("#q").addEventListener("input", e => {
+  const k = stripVi(e.target.value.trim());
+  document.querySelectorAll(".t-item").forEach(i => i.classList.toggle("hide", k && !i.dataset.name.includes(k)));
+  if (k) document.querySelectorAll(".grp").forEach(g => g.classList.remove("closed"));
+});
+$("#btnAll").onclick = () => { document.querySelectorAll(".t-item:not(.hide) input").forEach(i => i.checked = true); syncCount(); };
+$("#btnNone").onclick = () => { document.querySelectorAll(".t-item input").forEach(i => i.checked = false); syncCount(); };
+$("#btnFavLoad").onclick = async () => {
+  const f = await api("/api/favorites");
+  if (!f.topics || !f.topics.length) return toast("Bạn chưa lưu bộ yêu thích nào.");
+  setSelected(f.topics); toast("Đã tick sẵn " + f.topics.length + " chủ đề yêu thích.");
+};
+$("#btnFavSave").onclick = async () => {
+  const ids = selected();
+  if (!ids.length) return toast("Hãy tick ít nhất 1 chủ đề rồi mới lưu.");
+  const old = await api("/api/favorites");
+  if (old.topics && old.topics.length && !confirm("Bạn đã có một bộ yêu thích (" + old.topics.length + " chủ đề).\nGhi đè bằng bộ mới (" + ids.length + " chủ đề) nhé?")) return;
+  await post("/api/favorites", {topics: ids});
+  toast("✅ Đã lưu bộ yêu thích (" + ids.length + " chủ đề). Lần sau mở lên sẽ tự tick sẵn.");
+};
+document.querySelectorAll("input[name=mode]").forEach(r => r.addEventListener("change", () => {
+  $("#btnScan").textContent = MODE_BTN[mode()]; refreshBadges();
+}));
+$("#orig").addEventListener("change", render);
+
+// ---------- quét tin ----------
+$("#btnScan").onclick = async () => {
+  if (scanning) return;
+  const ids = selected();
+  if (!ids.length) return toast("Bạn chưa tick chủ đề nào ở cột bên trái.");
+  curMode = mode(); results = {};
+  render();
+  scanning = true; $("#btnScan").disabled = true;
+  $("#bar").style.display = "block"; $("#status").style.display = "block";
+  $("#barFill").style.width = "2%"; $("#status").textContent = "Đang bắt đầu…";
+  let job;
+  try { job = (await post("/api/scan", {topics: ids, mode: curMode, force: $("#force").checked})).job; }
+  catch (e) { scanning = false; $("#btnScan").disabled = false; return toast("Lỗi: " + esc(e.message)); }
+  let have = 0;
+  while (true) {
+    await new Promise(r => setTimeout(r, 700));
+    let j;
+    try { j = await api(`/api/job/${job}?have=${have}`); } catch (e) { toast("Mất kết nối với bảng tin. Cửa sổ đen còn mở không?"); break; }
+    j.new.forEach(d => { results[d.id] = d; }); have += j.new.length;
+    if (j.new.length) render();
+    const pct = Math.min(100, Math.round((j.done / j.total) * 100));
+    $("#barFill").style.width = Math.max(pct, 3) + "%";
+    $("#status").textContent = j.status === "done"
+      ? `Xong! Đã tổng hợp ${j.total} chủ đề.`
+      : `Đã xong ${j.done}/${j.total} chủ đề — bạn cứ đọc các chủ đề đã hiện ra, phần còn lại đang quét: ${j.current}`;
+    if (j.status === "done") break;
+  }
+  scanning = false; $("#btnScan").disabled = false;
+  setTimeout(() => { $("#bar").style.display = "none"; }, 1500);
+  refreshBadges();
+};
+
+// ---------- hiển thị ----------
+const hm = iso => { const d = new Date(iso); return d.toLocaleTimeString("vi-VN", {hour: "2-digit", minute: "2-digit"}) + " " + d.toLocaleDateString("vi-VN", {day: "2-digit", month: "2-digit"}); };
+function render() {
+  const ids = ORDER.filter(id => results[id]);
+  const out = $("#out");
+  if (!ids.length) { out.innerHTML = scanning ? "" : `<div class="empty">Hãy tick chọn chủ đề ở cột bên trái,<br>rồi bấm <b>“Cập nhật tin”</b> để bắt đầu.</div>`; return; }
+  const orig = $("#orig").checked;
+  const T = a => orig ? a.title : a.title_vi, S = a => orig ? a.summary : a.summary_vi;
+  out.innerHTML = `<div class="chips">${ids.map(id => `<a href="#t${id}">${esc(NAMES[id])}</a>`).join("")}</div>` +
+    ids.map(id => {
+      const d = results[id], A = d.articles || [];
+      const meta = `${A.length} bài · ${d.sources_ok}/${d.sources_total} nguồn` + (d.from_cache ? " · lấy từ bộ nhớ tạm" : "");
+      let h = `<details class="topic" id="t${id}" open><summary><h2>${esc(d.name)}</h2><span class="meta">${meta}</span></summary><div class="body">`;
+      if (d.error) h += `<p class="warn">Có lỗi khi quét chủ đề này: ${esc(d.error)}</p>`;
+      if (d.sources_failed && d.sources_failed.length) h += `<p class="warn">Không kết nối được: ${esc(d.sources_failed.join(", "))}</p>`;
+      if (!A.length) h += `<p style="color:var(--mute)">Không có tin nào trong khung giờ này.</p>`;
+      else {
+        h += `<div class="ov"><h3>Tóm tắt tổng quan nhanh</h3><ol>` + d.overview.map(i => {
+          const a = A[i], s = S(a);
+          return `<li><b>${esc(T(a))}</b>${s ? `<span class="s">${esc(s)}</span>` : ""}<span class="m"><b>${esc(a.source)}</b>${a.also.length ? ` · +${a.also.length} báo khác cũng đưa tin` : ""}</span></li>`;
+        }).join("") + `</ol></div>`;
+        h += A.map(a => {
+          const s = S(a);
+          return `<div class="art"><a class="t" href="${esc(a.link)}" target="_blank" rel="noopener noreferrer">${esc(T(a))}</a>
+            <div class="m"><b>${esc(a.source)}</b> · ${hm(a.time)}${a.lang !== "vi" ? `<span class="tag">${orig ? "bản gốc" : (a.translated ? "đã dịch" : "chưa dịch được")}</span>` : ""}${a.also.length ? ` · cũng đưa tin: ${esc(a.also.map(x => x.source).join(", "))}` : ""}</div>
+            ${s ? `<div class="sm">${esc(s)}</div>` : ""}</div>`;
+        }).join("");
+      }
+      return h + `</div></details>`;
+    }).join("");
+}
+
+// ---------- copy gọn cho Claude ----------
+const clip = (s, n) => s && s.length > n ? s.slice(0, n).replace(/\s+\S*$/, "") + "…" : (s || "");
+function buildCompact() {
+  const ids = ORDER.filter(id => results[id] && results[id].articles.length);
+  if (!ids.length) return "";
+  let t = `TIN TỔNG HỢP (${MODE_LABEL[curMode].toLowerCase()}) — lấy ngày ${new Date().toLocaleDateString("vi-VN")}\n`;
+  ids.forEach(id => {
+    const d = results[id], A = d.articles, ov = new Set(d.overview);
+    t += `\n## ${d.name}\nNổi bật:\n`;
+    d.overview.forEach(i => { const a = A[i]; t += `- ${a.title_vi} (${a.source}${a.also.length ? " +" + a.also.length : ""})${a.summary_vi ? ": " + clip(a.summary_vi, 140) : ""}\n`; });
+    const rest = A.map((a, i) => [a, i]).filter(x => !ov.has(x[1])).slice(0, 15);
+    if (rest.length) { t += "Tin khác:\n"; rest.forEach(([a]) => t += `- ${a.title_vi} (${a.source})\n`); }
+  });
+  return t.trim();
+}
+$("#btnCopy").onclick = async () => {
+  const text = buildCompact();
+  if (!text) return toast("Chưa có tin nào để copy. Hãy bấm cập nhật tin trước.");
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  toast(`✅ Đã copy bản tin gọn (~${text.length.toLocaleString("vi-VN")} ký tự). Giờ bạn dán (Ctrl+V) vào Claude.`);
+};
+
+// ---------- xuất file ----------
+$("#btnExport").onclick = async () => {
+  const ids = ORDER.filter(id => results[id]);
+  if (!ids.length) return toast("Chưa có tin nào để xuất. Hãy bấm cập nhật tin trước.");
+  try {
+    const r = await post("/api/export", {topics: ids, mode: curMode});
+    toast(`✅ Đã lưu: <b>${esc(r.name)}</b><br>trong thư mục exports. <a href="${r.url}" target="_blank">Mở file này</a> · <a href="#" id="openDir">Mở thư mục</a>`, 9000);
+    const a = $("#openDir"); if (a) a.onclick = ev => { ev.preventDefault(); post("/api/open_exports"); };
+  } catch (e) { toast("Lỗi: " + esc(e.message)); }
+};
+
+// ---------- trợ lý chạy ngầm: tự chuẩn bị sẵn tin cho 30 chủ đề ----------
+async function watchPrefetch() {
+  const el = $("#prefetch");
+  while (true) {
+    try {
+      const p = await api("/api/prefetch");
+      if (p.status === "running") {
+        el.style.display = "inline-block";
+        el.textContent = `⏳ Trợ lý đang chuẩn bị sẵn tin: ${p.done}/${p.total} chủ đề` + (p.device ? ` (dịch bằng ${p.device})` : "");
+      } else if (p.status === "done") {
+        if (el.style.display !== "none") { el.textContent = "✅ Đã chuẩn bị sẵn tin cho cả 30 chủ đề"; refreshBadges(); setTimeout(() => el.style.display = "none", 6000); }
+        return;
+      } else return;
+    } catch (e) { return; }
+    if (!scanning) refreshBadges();
+    await new Promise(r => setTimeout(r, 4000));
+  }
+}
+init().then(watchPrefetch).catch(e => toast("Lỗi tải danh sách chủ đề: " + esc(e.message)));
+</script>
+</body>
+</html>
