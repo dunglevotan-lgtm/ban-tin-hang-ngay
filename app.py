@@ -22,6 +22,7 @@ from urllib.parse import quote_plus
 import requests
 import feedparser
 import local_mt
+import highlights
 from bs4 import BeautifulSoup
 from deep_translator import GoogleTranslator
 from flask import Flask, jsonify, request, render_template, render_template_string, send_from_directory, abort
@@ -212,6 +213,7 @@ def parse_feed(url, src, google=False):
             "lang": src.get("lang", "en"),
             "time": when,
             "via_google": google,
+            "image": "" if google else highlights.good_image(highlights.rss_image(e)),
         })
     return items
 
@@ -411,6 +413,8 @@ def dedupe(items, title_key):
             it.setdefault("also", [])
             kept.append(it)
         else:
+            if not dup.get("image") and it.get("image"):
+                dup["image"] = it["image"]
             if it["source"] != dup["source"] and it["source"] not in [a["source"] for a in dup["also"]]:
                 dup["also"].append({"source": it["source"], "link": it["link"]})
             for a in it.get("also", []):
@@ -496,6 +500,7 @@ def scan_topic(tid, mode, progress_cb=None):
             "link": it["link"],
             "also": it.get("also", []),
             "translated": it["translated"],
+            "image": it.get("image", ""),
         })
 
     # Tóm tắt tổng quan: ưu tiên tin được nhiều báo cùng đưa, rồi đến tin mới nhất
@@ -732,13 +737,23 @@ def load_topics_for_page(mode, ids=None):
 
 def render_ban_tin(topics, mode, archive=None):
     """Dựng trang bản tin (giao diện kiểu blog: nền trắng, chữ có chân, cột nội dung + thanh bên)."""
-    groups = []
+    groups, gid_of = [], {}
     for gi, g in enumerate(SOURCES["groups"]):
         present = [t for t in topics if t["group"] == g["name"]]
         if present:
             emoji, short = GROUP_STYLE[gi] if gi < len(GROUP_STYLE) else ("", g["name"])
-            groups.append({"name": g["name"], "emoji": emoji, "short": short,
+            gid_of[g["name"]] = gi + 1
+            groups.append({"id": gi + 1, "name": g["name"], "emoji": emoji, "short": short,
+                           "n_articles": sum(len(t["articles"]) for t in present),
                            "topics": [{"id": t["id"], "name": t["name"], "n": len(t["articles"])} for t in present]})
+    try:
+        hero, hl = highlights.build_highlights(topics, [g["name"] for g in groups], UA,
+                                               os.path.join(CACHE_DIR, "_anh.json"))
+    except Exception as ex:                      # lỗi chọn tin nổi bật thì vẫn dựng trang bình thường
+        print(" Không chọn được tin nổi bật:", ex)
+        hero, hl = None, {}
+    for g in groups:
+        g["highlights"] = hl.get(g["name"], [])
     news_date = f"{now_vn():%d/%m/%Y}"
     try:
         if mode == "yesterday":
@@ -746,7 +761,7 @@ def render_ban_tin(topics, mode, archive=None):
     except Exception:
         pass
     n_sources = len({s["name"] for t in topics for s in TOPICS[t["id"]]["sources"]})
-    return render_template("ban_tin.html", topics=topics, groups=groups, news_date=news_date,
+    return render_template("ban_tin.html", topics=topics, groups=groups, news_date=news_date, hero=hero, gid_of=gid_of,
                            n_sources=n_sources, archive=archive, generated=f"{now_vn():%H:%M %d/%m/%Y}")
 
 
