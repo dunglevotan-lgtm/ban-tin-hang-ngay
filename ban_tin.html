@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản tin hàng ngày · {{ news_date }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#222;--mute:#666;--line:#eee;--dot:#ccc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:15px/27px "Noto Serif","Helvetica Neue",Georgia,"Times New Roman",serif}
+a{color:#000;text-decoration:none}
+/* ---- thanh menu trên cùng (giống blog: nền trắng, đường kẻ mảnh) ---- */
+.topbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1023px;margin:0 auto;padding:0 15px;display:flex;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.topbar .in::-webkit-scrollbar{display:none}
+.topbar a{display:block;padding:16px 10px 13px;font-size:14px;line-height:20px}
+.topbar a:first-child{margin-left:-10px}
+.topbar a:hover{color:#888}
+.topbar .sp{flex:1;min-width:12px}
+.topbar label{font-size:13px;color:var(--mute);cursor:pointer;padding:0 0 0 10px;display:flex;align-items:center;gap:6px}
+/* ---- khung 2 cột: nội dung 672px + thanh bên 266px ---- */
+.wrap{max-width:1023px;margin:0 auto;padding:50px 15px 70px;display:flex;gap:85px;align-items:flex-start}
+main{flex:0 0 672px;max-width:672px;min-width:0}
+aside{flex:1;min-width:0;position:sticky;top:78px;max-height:calc(100vh - 98px);overflow-y:auto;scrollbar-width:thin}
+.site-title{font-size:36px;line-height:46px;font-weight:800;margin:0 0 16px;color:var(--ink)}
+.intro{margin:0 0 20px}
+.intro-list{margin:0 0 30px;padding-left:20px}
+.intro-list li{margin:8px 0}
+.intro-list a{font-weight:700;border-bottom:2px solid #222}
+.intro-list a:hover{color:#888;border-color:#888}
+/* ---- mỗi chủ đề = một "bài viết" ---- */
+.post{padding:34px 0 38px;border-top:1px solid var(--line)}
+.post h2{font-size:26px;line-height:36px;font-weight:700;margin:0 0 4px;color:#000}
+.post h2 a:hover{color:#888}
+.meta{font-size:14px;color:var(--mute);line-height:22px;margin:0 0 18px}
+.meta .cat{color:var(--ink);border-bottom:1px dotted var(--dot);padding-bottom:1px}
+.meta .sep{margin-left:14px}
+.ov{background:#fafafa;border-radius:10px;padding:16px 22px 14px;margin:0 0 20px}
+.ov h3{font-size:15px;font-weight:700;margin:0 0 6px}
+.ov ol{margin:0;padding-left:20px}
+.ov li{margin:10px 0}
+.ov li b{font-weight:700;color:#000}
+.ov .s{display:block;font-size:14px;color:#444;line-height:24px;margin-top:1px}
+.ov .src{font-size:13px;color:var(--mute)}
+.art{padding:11px 0;border-top:1px dotted #e4e4e4}
+.list:not(.more) .art:first-child{border-top:0}
+.art a.t{font-weight:700;color:#000;line-height:25px}
+.art a.t:hover{color:#888}
+.art .m{font-size:13px;color:var(--mute);line-height:21px;margin-top:1px}
+.art .sm{font-size:14px;color:#444;line-height:24px;margin-top:2px}
+.more{display:none}
+.post.open .more{display:block}
+.btn{display:inline-block;margin-top:18px;height:38px;line-height:36px;padding:0 22px;border:.8px solid #000;border-radius:30px;background:transparent;color:var(--ink);font:15px/36px "Noto Serif","Helvetica Neue",Georgia,serif;cursor:pointer}
+.btn:hover{background:#000;color:#fff}
+.nores{color:var(--mute)}
+/* ---- thanh bên ---- */
+.search{position:relative;margin:0 0 26px}
+.search input{width:100%;border:1px solid #ecedec;background:#fff;padding:12px 40px 12px 12px;font:15px/20px "Noto Serif","Helvetica Neue",Georgia,serif;color:var(--ink);outline:none;border-radius:0}
+.search input:focus{border-color:#bbb}
+.search svg{position:absolute;right:14px;top:15px;width:14px;height:14px;fill:#555}
+.side-h{font-size:15px;color:var(--mute);margin:22px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.side-h:first-of-type{margin-top:0}
+.side ul{list-style:disc;margin:0;padding-left:26px;color:#444}
+.side li{border-bottom:1px solid #f3f3f3;font-size:13px;line-height:20px}
+.side li a{display:block;padding:7px 8px 7px 0;color:#444}
+.side li a:hover{color:#000}
+.side li.hide{display:none}
+.side .n{color:#999;font-size:12px;margin-left:4px}
+.foot{margin-top:28px;font-size:12.5px;color:#888;line-height:21px}
+.foot a{border-bottom:1px dotted var(--dot)}
+body.show-orig .vi{display:none}
+body:not(.show-orig) .orig{display:none}
+/* ---- điện thoại / màn hình hẹp: 1 cột, thanh bên xuống dưới (như blog) ---- */
+@media (max-width:920px){
+  .wrap{display:block;padding-top:30px}
+  main{max-width:none}
+  aside{position:static;max-height:none;margin-top:40px;overflow:visible}
+  .site-title{font-size:30px;line-height:40px}
+  .post h2{font-size:23px;line-height:32px}
+}
+@media (max-width:420px){body{font-size:15px}.ov{padding:14px 16px 12px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <a href="#top">Trang chủ</a>
+  {% for g in groups %}<a href="#t{{ g.topics[0].id }}">{{ g.emoji }} {{ g.short }}</a>{% endfor %}
+  {% if archive %}<a href="luu-tru.html">Lưu trữ</a>{% endif %}
+  <span class="sp"></span>
+  <label><input type="checkbox" id="orig"> Bản gốc</label>
+</div></div>
+
+<div class="wrap" id="top">
+<main>
+  <h1 class="site-title">Bản tin hàng ngày</h1>
+  <p class="intro">Tin tức của <b>{{ news_date }}</b> từ {{ n_sources }} nguồn báo uy tín trong và ngoài nước, tự động tổng hợp, loại tin trùng và dịch sang tiếng Việt. Bạn có thể xem theo từng chủ đề trong danh sách bên dưới, hoặc dùng thanh menu phía trên:</p>
+  <ul class="intro-list">
+    {% for g in groups %}<li><a href="#t{{ g.topics[0].id }}">{{ g.name }}</a></li>{% endfor %}
+  </ul>
+
+  {% for t in topics %}
+  <article class="post" id="t{{ t.id }}" data-n="{{ t.name }}">
+    <h2><a href="#t{{ t.id }}">{{ t.name }}</a></h2>
+    <div class="meta"><span class="cat">{{ t.group }}</span><span class="sep">{{ t.articles|length }} bài</span><span class="sep">{{ t.sources_ok }}/{{ t.sources_total }} nguồn</span></div>
+    {% if t.articles %}
+    <div class="ov"><h3>Tóm tắt tổng quan nhanh</h3><ol>
+    {% for i in t.overview %}{% set a = t.articles[i] %}<li><b><span class="vi">{{ a.title_vi }}</span><span class="orig">{{ a.title }}</span></b>
+      {% if a.summary_vi %}<span class="s"><span class="vi">{{ a.summary_vi }}</span><span class="orig">{{ a.summary }}</span></span>{% endif %}
+      <span class="src">{{ a.source }}{% if a.also %} · +{{ a.also|length }} báo khác cũng đưa tin{% endif %}</span></li>{% endfor %}
+    </ol></div>
+    <div class="list">
+    {% for a in t.articles %}{% if loop.index == 9 %}</div><div class="more list">{% endif %}
+      <div class="art"><a class="t" href="{{ a.link }}" target="_blank" rel="noopener"><span class="vi">{{ a.title_vi }}</span><span class="orig">{{ a.title }}</span></a>
+        <div class="m">{{ a.source }} · {{ a.hm }}{% if a.also %} · cũng đưa tin: {{ a.also|map(attribute='source')|join(', ') }}{% endif %}</div>
+        {% if a.summary_vi %}<div class="sm"><span class="vi">{{ a.summary_vi }}</span><span class="orig">{{ a.summary }}</span></div>{% endif %}</div>
+    {% endfor %}</div>
+    {% if t.articles|length > 8 %}<button class="btn" type="button" data-more="{{ t.articles|length - 8 }}">Đọc tiếp ({{ t.articles|length - 8 }} bài)</button>{% endif %}
+    {% else %}<p class="nores">Không có tin nào trong khung giờ này.</p>{% endif %}
+  </article>
+  {% endfor %}
+</main>
+
+<aside class="side">
+  <div class="search">
+    <input type="search" id="q" placeholder="Tìm kiếm ..." autocomplete="off">
+    <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
+  </div>
+  <div class="side-h">Trang chủ</div>
+  {% for g in groups %}
+  <div class="side-h">{{ g.emoji }} {{ g.short }}</div>
+  <ul>{% for t in g.topics %}<li data-n="{{ t.name }}"><a href="#t{{ t.id }}">{{ t.name }}<span class="n">{{ t.n }}</span></a></li>{% endfor %}</ul>
+  {% endfor %}
+  {% if archive %}
+  <div class="side-h">Lưu trữ</div>
+  <ul>{% for d in archive %}<li><a href="{{ d }}.html">{{ d }}</a></li>{% endfor %}<li><a href="luu-tru.html">Tất cả các ngày</a></li></ul>
+  {% endif %}
+  <div class="foot">Cập nhật lúc {{ generated }}. Tin được dịch tự động bằng máy nên có thể chưa hoàn hảo; bấm “Bản gốc” để xem nguyên văn.</div>
+</aside>
+</div>
+
+<script>
+(function () {
+  var norm = function (s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d"); };
+  document.getElementById("orig").addEventListener("change", function (e) { document.body.classList.toggle("show-orig", e.target.checked); });
+  document.querySelectorAll(".btn[data-more]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var post = b.closest(".post"), open = post.classList.toggle("open");
+      b.textContent = open ? "Thu gọn" : "Đọc tiếp (" + b.getAttribute("data-more") + " bài)";
+    });
+  });
+  var q = document.getElementById("q");
+  q.addEventListener("input", function () {
+    var k = norm(q.value.trim());
+    document.querySelectorAll(".side li[data-n]").forEach(function (li) { li.classList.toggle("hide", !!k && norm(li.dataset.n).indexOf(k) < 0); });
+    document.querySelectorAll(".post").forEach(function (p) {
+      var nameHit = !k || norm(p.dataset.n).indexOf(k) >= 0, any = nameHit;
+      p.querySelectorAll(".art").forEach(function (a) {
+        var hit = !k || nameHit || norm(a.textContent).indexOf(k) >= 0;
+        a.style.display = hit ? "" : "none"; if (hit && k && !nameHit) any = true;
+      });
+      p.style.display = any ? "" : "none";
+      var more = p.querySelector(".more"), btn = p.querySelector(".btn");
+      if (more) more.style.display = k ? "block" : "";
+      if (btn) btn.style.display = k ? "none" : "";
+    });
+  });
+})();
+</script>
+</body>
+</html>

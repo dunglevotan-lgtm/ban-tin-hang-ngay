@@ -709,50 +709,16 @@ def api_favorites():
     return jsonify({"topics": []})
 
 
-EXPORT_TEMPLATE = """<!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bản tin {{ date }} - {{ mode_label }}</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#1d2433;font:15px/1.55 "Segoe UI",system-ui,sans-serif}
-header{background:#1f3a8a;color:#fff;padding:18px 28px;position:sticky;top:0;z-index:5;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-header h1{font-size:19px;margin:0;flex:1}header label{font-size:14px;cursor:pointer}
-main{max-width:980px;margin:0 auto;padding:20px}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}nav a{background:#fff;border:1px solid #d5dbe8;border-radius:16px;padding:4px 12px;color:#1f3a8a;text-decoration:none;font-size:13px}
-section{background:#fff;border:1px solid #dde3ee;border-radius:12px;padding:18px 22px;margin-bottom:22px}
-h2{margin:0 0 4px;font-size:19px;color:#1f3a8a}.sub{color:#6b7385;font-size:13px;margin-bottom:12px}
-.ov{background:#eef3ff;border-left:4px solid #3b63d6;border-radius:8px;padding:10px 16px;margin:10px 0 16px}
-.ov h3{margin:0 0 6px;font-size:15px}.ov ol{margin:0;padding-left:20px}.ov li{margin:6px 0}
-.art{padding:10px 0;border-top:1px solid #edf0f6}.art a.t{font-weight:600;color:#14213d;text-decoration:none}.art a.t:hover{color:#2748b8;text-decoration:underline}
-.meta{font-size:12.5px;color:#6b7385;margin-top:2px}.sm{font-size:14px;color:#3a4256;margin-top:3px}
-body.show-orig .vi{display:none}body:not(.show-orig) .orig{display:none}
-</style></head><body>
-<header><h1>Bản tin {{ date }} &middot; {{ mode_label }}</h1>
-<label><input type="checkbox" onchange="document.body.classList.toggle('show-orig',this.checked)"> Xem bản gốc (tiếng Anh)</label></header>
-<main>
-<nav>{% for t in topics %}<a href="#t{{ t.id }}">{{ t.name }}</a>{% endfor %}</nav>
-{% for t in topics %}
-<section id="t{{ t.id }}"><h2>{{ t.name }}</h2>
-<div class="sub">{{ t.group }} &middot; {{ t.articles|length }} bài &middot; {{ t.sources_ok }}/{{ t.sources_total }} nguồn</div>
-{% if t.articles %}
-<div class="ov"><h3>Tóm tắt tổng quan nhanh</h3><ol>
-{% for i in t.overview %}{% set a = t.articles[i] %}<li><b><span class="vi">{{ a.title_vi }}</span><span class="orig">{{ a.title }}</span></b>
-{% if a.summary_vi %}<br><span class="vi">{{ a.summary_vi }}</span><span class="orig">{{ a.summary }}</span>{% endif %}
-<span class="meta"> — {{ a.source }}{% if a.also %} (+{{ a.also|length }} báo khác){% endif %}</span></li>{% endfor %}
-</ol></div>
-{% for a in t.articles %}<div class="art"><a class="t" href="{{ a.link }}" target="_blank" rel="noopener"><span class="vi">{{ a.title_vi }}</span><span class="orig">{{ a.title }}</span></a>
-<div class="meta">{{ a.source }} &middot; {{ a.hm }}{% if a.also %} &middot; cũng đưa tin: {{ a.also|map(attribute='source')|join(', ') }}{% endif %}</div>
-{% if a.summary_vi %}<div class="sm"><span class="vi">{{ a.summary_vi }}</span><span class="orig">{{ a.summary }}</span></div>{% endif %}</div>{% endfor %}
-{% else %}<p>Không có tin nào trong khung giờ này.</p>{% endif %}
-</section>
-{% endfor %}
-</main></body></html>"""
+GROUP_STYLE = [("🏛️", "Chính trị & Pháp luật"), ("💹", "Tài chính & Đầu tư"), ("🏗️", "Xây dựng & BĐS"),
+               ("💻", "Công nghệ & AI"), ("⚡", "Năng lượng & Đời sống")]
 
 
-def build_site(out_dir, mode="yesterday"):
-    """Dựng trang web tĩnh (dùng cho bot GitHub): site/index.html = bản tin mới nhất, site/YYYY-MM-DD.html = lưu trữ theo ngày."""
-    os.makedirs(out_dir, exist_ok=True)
+def load_topics_for_page(mode, ids=None):
+    """Đọc các chủ đề đã có trong bộ nhớ tạm (theo thứ tự số) và gắn giờ đăng dạng dễ đọc."""
     topics = []
-    for tid in sorted(TOPICS):
+    for tid in sorted(ids if ids is not None else TOPICS):
+        if tid not in TOPICS:
+            continue
         d = cache_load(tid, mode)
         if d:
             for a in d["articles"]:
@@ -761,22 +727,54 @@ def build_site(out_dir, mode="yesterday"):
                 except Exception:
                     a["hm"] = ""
             topics.append(d)
+    return topics
+
+
+def render_ban_tin(topics, mode, archive=None):
+    """Dựng trang bản tin (giao diện kiểu blog: nền trắng, chữ có chân, cột nội dung + thanh bên)."""
+    groups = []
+    for gi, g in enumerate(SOURCES["groups"]):
+        present = [t for t in topics if t["group"] == g["name"]]
+        if present:
+            emoji, short = GROUP_STYLE[gi] if gi < len(GROUP_STYLE) else ("", g["name"])
+            groups.append({"name": g["name"], "emoji": emoji, "short": short,
+                           "topics": [{"id": t["id"], "name": t["name"], "n": len(t["articles"])} for t in present]})
+    news_date = f"{now_vn():%d/%m/%Y}"
+    try:
+        if mode == "yesterday":
+            news_date = f"{datetime.fromisoformat(topics[0]['window'][0]):%d/%m/%Y}"
+    except Exception:
+        pass
+    n_sources = len({s["name"] for t in topics for s in TOPICS[t["id"]]["sources"]})
+    return render_template("ban_tin.html", topics=topics, groups=groups, news_date=news_date,
+                           n_sources=n_sources, archive=archive, generated=f"{now_vn():%H:%M %d/%m/%Y}")
+
+
+def build_site(out_dir, mode="yesterday"):
+    """Dựng trang web tĩnh (dùng cho bot GitHub): index.html = bản tin mới nhất, YYYY-MM-DD.html = lưu trữ theo ngày."""
+    os.makedirs(out_dir, exist_ok=True)
+    topics = load_topics_for_page(mode)
     if not topics:
         print(" Không có dữ liệu để dựng trang.")
         return None
     day = f"{now_vn():%Y-%m-%d}"
+    existing = {n[:-5] for n in os.listdir(out_dir) if re.fullmatch(r"\d{4}-\d\d-\d\d\.html", n)}
+    days = sorted(existing | {day}, reverse=True)
     with app.app_context():
-        html = render_template_string(EXPORT_TEMPLATE, topics=topics, date=f"{now_vn():%d/%m/%Y}",
-                                      mode_label=MODES[mode])
+        html = render_ban_tin(topics, mode, archive=days[:7])
     for name in (f"{day}.html", "index.html"):
         with open(os.path.join(out_dir, name), "w", encoding="utf-8") as f:
             f.write(html)
-    days = sorted((n[:-5] for n in os.listdir(out_dir) if re.fullmatch(r"\d{4}-\d\d-\d\d\.html", n)), reverse=True)
-    li = "".join(f'<li><a href="{d}.html">{d}</a></li>' for d in days)
+    li = "".join(f'<li><a href="{d}.html">{d[8:]}/{d[5:7]}/{d[:4]}</a></li>' for d in days)
     with open(os.path.join(out_dir, "luu-tru.html"), "w", encoding="utf-8") as f:
-        f.write('<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>Lưu trữ bản tin</title>'
-                '<body style="font:16px Segoe UI,sans-serif;max-width:600px;margin:30px auto"><h1>Lưu trữ bản tin</h1>'
-                f'<p><a href="index.html">← Bản tin mới nhất</a></p><ul>{li}</ul></body></html>')
+        f.write('<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">'
+                '<meta name="viewport" content="width=device-width, initial-scale=1"><title>Lưu trữ bản tin</title>'
+                '<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;800&display=swap" rel="stylesheet">'
+                '<style>body{margin:0;font:15px/27px "Noto Serif",Georgia,serif;color:#222}'
+                '.w{max-width:672px;margin:0 auto;padding:50px 15px}h1{font-size:36px;line-height:46px;font-weight:800;margin:0 0 16px}'
+                'a{color:#000;text-decoration:none;border-bottom:1px dotted #ccc}a:hover{color:#888}'
+                'li{margin:6px 0}</style></head><body><div class="w"><h1>Lưu trữ bản tin</h1>'
+                f'<p><a href="index.html">← Bản tin mới nhất</a></p><ul>{li}</ul></div></body></html>')
     print(f" Đã dựng trang: {out_dir} ({len(topics)} chủ đề)")
     return day
 
@@ -787,23 +785,16 @@ def api_export():
     mode = body.get("mode", "yesterday")
     if mode not in MODES:
         mode = "yesterday"
-    topics = []
-    for tid in body.get("topics", []):
-        tid = int(tid)
-        if tid in TOPICS:
-            d = cache_load(tid, mode)
-            if d:
-                for a in d["articles"]:
-                    try:
-                        a["hm"] = datetime.fromisoformat(a["time"]).strftime("%H:%M %d/%m")
-                    except Exception:
-                        a["hm"] = ""
-                topics.append(d)
+    ids = []
+    for t in body.get("topics", []):
+        try:
+            ids.append(int(t))
+        except (TypeError, ValueError):
+            pass
+    topics = load_topics_for_page(mode, ids)
     if not topics:
         return jsonify({"error": "Chưa có bản tin nào để xuất. Hãy bấm cập nhật tin trước."}), 400
-    topics.sort(key=lambda d: d["id"])
-    html = render_template_string(EXPORT_TEMPLATE, topics=topics, date=f"{now_vn():%d/%m/%Y}",
-                                  mode_label=MODES[mode])
+    html = render_ban_tin(topics, mode)
     base = f"BanTin_{now_vn():%Y-%m-%d_%H%M%S}_{mode}"
     name, n = base + ".html", 1
     while os.path.exists(os.path.join(EXPORT_DIR, name)):      # không bao giờ ghi đè file cũ
