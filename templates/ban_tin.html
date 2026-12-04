@@ -71,8 +71,22 @@ body[data-view=topic] .post .crumb{display:block}
 .meta{font-size:14px;color:var(--mute);line-height:22px;margin:0 0 18px}
 .meta .cat{color:var(--ink);border-bottom:1px dotted var(--dot);padding-bottom:1px}
 .meta .sep{margin-left:14px}
-.ov{background:#fafafa;border-radius:10px;padding:16px 22px 14px;margin:0 0 20px}
+.ov{background:#efeee9;border:1px solid #e3e1d9;border-radius:10px;padding:16px 22px 14px;margin:0 0 20px}
 .ov h3{font-size:15px;font-weight:700;margin:0 0 6px}
+.ov .s{color:#3d3d3d!important}
+/* ---- nút lưu tin + trang "Tin đã lưu" ---- */
+.save{font:13px/21px "Noto Serif","Helvetica Neue",Georgia,serif;background:none;border:0;padding:0 0 0 10px;color:var(--mute);cursor:pointer}
+.unsave{font:13px/21px "Noto Serif","Helvetica Neue",Georgia,serif;background:none;border:0;padding:0 0 0 10px;color:var(--mute);cursor:pointer}
+.unsave:hover{color:#c0392b}
+.save:hover{color:#000}
+.save.on{color:#000;font-weight:700}
+.sv-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.sv-tools .btn{margin:0;height:34px;line-height:32px;padding:0 16px;font-size:14px}
+.sv{padding:14px 0;border-top:1px dotted #e4e4e4}
+.sv a.t{font-weight:700;line-height:25px}
+.sv a.t:hover{color:#888}
+.sv .sm{font-size:14px;color:#444;line-height:24px;margin-top:2px}
+.sv .m{font-size:13px;color:var(--mute);line-height:21px;margin-top:2px}
 .ov ol{margin:0;padding-left:20px}
 .ov li{margin:10px 0}
 .ov li b{font-weight:700;color:#000}
@@ -133,11 +147,13 @@ body:not(.show-orig) .orig{display:none}
 {% macro photo(c) %}{% if c.image %}<a class="ph" href="{{ c.link }}" target="_blank" rel="noopener"><img src="{{ c.image }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="var p=this.parentNode,c=p.parentNode;p.remove();if(c.classList.contains('big'))c.classList.remove('big'),c.classList.add('row')"></a>{% endif %}{% endmacro %}
 {% macro title(c) %}<a href="{{ c.link }}" target="_blank" rel="noopener"><span class="vi">{{ c.title_vi }}</span><span class="orig">{{ c.title }}</span></a>{% endmacro %}
 {% macro summ(c) %}{% if c.summary_vi %}<p class="sm"><span class="vi">{{ c.summary_vi }}</span><span class="orig">{{ c.summary }}</span></p>{% endif %}{% endmacro %}
-{% macro meta(c) %}<div class="m">{{ c.source }} · {{ c.hm }} · <a href="#chu-de-{{ c.tid }}">{{ c.tname }}</a></div>{% endmacro %}
+{% macro savebtn(c) %}<button class="save" type="button" data-link="{{ c.link }}" data-tv="{{ c.title_vi }}" data-to="{{ c.title }}" data-sv="{{ c.summary_vi }}" data-so="{{ c.summary }}" data-src="{{ c.source }}" data-hm="{{ c.hm }}">☆ Lưu</button>{% endmacro %}
+{% macro meta(c) %}<div class="m">{{ c.source }} · {{ c.hm }} · <a href="#chu-de-{{ c.tid }}">{{ c.tname }}</a>{{ savebtn(c) }}</div>{% endmacro %}
 
 <div class="topbar"><div class="in" id="nav">
   <a href="#home" data-v="home">Trang chủ</a>
   {% for g in groups %}<a href="#nhom-{{ g.id }}" data-g="{{ g.id }}">{{ g.emoji }} {{ g.short }}</a>{% endfor %}
+  <a href="#da-luu" data-v="saved">⭐ Đã lưu <span id="saved-n"></span></a>
   {% if archive %}<a href="luu-tru.html">Lưu trữ</a>{% endif %}
   <span class="sp"></span>
   <label><input type="checkbox" id="orig"> Bản gốc</label>
@@ -171,6 +187,20 @@ body:not(.show-orig) .orig{display:none}
     {% endfor %}
   </section>
 
+  <!-- ===== TIN ĐÃ LƯU (lưu ngay trên thiết bị này, không bị xóa sau 30 ngày) ===== -->
+  <section id="v-saved" hidden>
+    <p class="crumb"><a href="#home">Trang chủ</a> › Tin đã lưu</p>
+    <h1 class="site-title">⭐ Tin đã lưu</h1>
+    <p class="intro">Bấm “☆ Lưu” dưới một tin để giữ lại tại đây (chỉ lưu tiêu đề, mô tả và đường dẫn nên rất nhẹ). Tin đã lưu <b>không bị xóa</b> khi tin cũ hơn 30 ngày được dọn. Danh sách này nằm trong trình duyệt của thiết bị bạn đang dùng; hãy bấm “Tải về máy” thỉnh thoảng để có bản sao lưu.</p>
+    <div class="sv-tools">
+      <button class="btn" type="button" id="sv-html">Tải về máy (đọc được)</button>
+      <button class="btn" type="button" id="sv-json">Tải bản sao lưu</button>
+      <button class="btn" type="button" id="sv-import">Nhập bản sao lưu</button>
+      <input type="file" id="sv-file" accept=".json,application/json" hidden>
+    </div>
+    <div id="sv-list"></div>
+  </section>
+
   <!-- ===== ĐẦU TRANG CỦA MỘT NHÓM ===== -->
   {% for g in groups %}
   <section class="gh" id="gh-{{ g.id }}" data-g="{{ g.id }}" hidden>
@@ -196,7 +226,7 @@ body:not(.show-orig) .orig{display:none}
     <div class="list">
     {% for a in t.articles %}{% if loop.index == 9 %}</div><div class="more list">{% endif %}
       <div class="art"><a class="t" href="{{ a.link }}" target="_blank" rel="noopener"><span class="vi">{{ a.title_vi }}</span><span class="orig">{{ a.title }}</span></a>
-        <div class="m">{{ a.source }} · {{ a.hm }}{% if a.also %} · cũng đưa tin: {{ a.also|map(attribute='source')|join(', ') }}{% endif %}</div>
+        <div class="m">{{ a.source }} · {{ a.hm }}{% if a.also %} · cũng đưa tin: {{ a.also|map(attribute='source')|join(', ') }}{% endif %}{{ savebtn({'link': a.link, 'title_vi': a.title_vi, 'title': a.title, 'summary_vi': a.summary_vi, 'summary': a.summary, 'source': a.source, 'hm': a.hm}) }}</div>
         {% if a.summary_vi %}<div class="sm"><span class="vi">{{ a.summary_vi }}</span><span class="orig">{{ a.summary }}</span></div>{% endif %}</div>
     {% endfor %}</div>
     {% if t.articles|length > 8 %}<button class="btn" type="button" data-more="{{ t.articles|length - 8 }}">Đọc tiếp ({{ t.articles|length - 8 }} bài)</button>{% endif %}
@@ -211,6 +241,7 @@ body:not(.show-orig) .orig{display:none}
     <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
   </div>
   <div class="side-h side-first"><a href="#home" data-v="home">Trang chủ</a></div>
+  <div class="side-h" style="margin-top:12px"><a href="#da-luu" data-v="saved">⭐ Tin đã lưu</a></div>
   {% for g in groups %}
   <div class="side-h"><a href="#nhom-{{ g.id }}" data-g="{{ g.id }}">{{ g.emoji }} {{ g.short }}</a></div>
   <ul>{% for t in g.topics %}<li data-n="{{ t.name }}"><a href="#chu-de-{{ t.id }}" data-t="{{ t.id }}">{{ t.name }}<span class="n">{{ t.n }}</span></a></li>{% endfor %}</ul>
@@ -234,6 +265,7 @@ body:not(.show-orig) .orig{display:none}
     var h = decodeURIComponent(location.hash.replace(/^#\/?/, "")), view = "home", id = "", m;
     if ((m = h.match(/^nhom-(\d+)$/))) { view = "group"; id = m[1]; }
     else if ((m = h.match(/^chu-de-(\d+)$/)) || (m = h.match(/^t(\d+)$/))) { view = "topic"; id = m[1]; }
+    else if (h === "da-luu") { view = "saved"; }
     var posts = $$(".post");
     if (view === "group" && !$("#gh-" + id)) view = "home";
     if (view === "topic" && !posts.some(function (p) { return p.dataset.t === id; })) view = "home";
@@ -241,6 +273,8 @@ body:not(.show-orig) .orig{display:none}
     body.setAttribute("data-view", searching ? "search" : view);
     if (searching) return;
     $("#v-home").hidden = view !== "home";
+    $("#v-saved").hidden = view !== "saved";
+    if (view === "saved") renderSaved();
     $$(".gh").forEach(function (s) { s.hidden = !(view === "group" && s.dataset.g === id); });
     var gid = view === "group" ? id : (view === "topic" ? (posts.filter(function (p) { return p.dataset.t === id; })[0] || {dataset: {}}).dataset.g : "");
     posts.forEach(function (p) {
@@ -252,7 +286,7 @@ body:not(.show-orig) .orig{display:none}
     $("#no-result").hidden = true;
     // đánh dấu mục đang xem ở menu trên và thanh bên
     $$("[data-v],[data-g],[data-t]", $("#nav")).concat($$(".side a[data-v],.side a[data-g],.side a[data-t]")).forEach(function (a) {
-      var on = (a.dataset.v && view === "home") || (a.dataset.g && gid && a.dataset.g === gid && view === "group") || (a.dataset.t && view === "topic" && a.dataset.t === id);
+      var on = (a.dataset.v && a.dataset.v === view) || (a.dataset.g && gid && a.dataset.g === gid && view === "group") || (a.dataset.t && view === "topic" && a.dataset.t === id);
       a.classList.toggle("on", !!on);
     });
     if (!noScroll) window.scrollTo(0, 0);
@@ -279,7 +313,7 @@ body:not(.show-orig) .orig{display:none}
     filterSide(k);
     if (!k) { route(true); return; }
     body.setAttribute("data-view", "search");
-    $("#v-home").hidden = true;
+    $("#v-home").hidden = true; $("#v-saved").hidden = true;
     $$(".gh").forEach(function (s) { s.hidden = true; });
     var found = 0;
     $$(".post").forEach(function (p) {
@@ -295,7 +329,75 @@ body:not(.show-orig) .orig{display:none}
     });
     $("#no-result").hidden = found > 0;
   });
+  // ---- Tin đã lưu: lưu ngay trong trình duyệt (localStorage), chỉ gồm tiêu đề + mô tả + link ----
+  var KEY = "banTinDaLuu";
+  function getSaved() { try { var a = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function putSaved(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) { alert("Trình duyệt không cho lưu. Hãy thử bấm “Tải về máy” để giữ bản sao."); } }
+  var okLink = function (u) { return /^https?:\/\//i.test(u || ""); };
+  function refreshSaveButtons() {
+    var set = {}; getSaved().forEach(function (x) { set[x.link] = 1; });
+    $$(".save").forEach(function (b) { var on = !!set[b.dataset.link]; b.classList.toggle("on", on); b.textContent = on ? "★ Đã lưu" : "☆ Lưu"; });
+    var n = getSaved().length; $("#saved-n").textContent = n ? "(" + n + ")" : "";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".save");
+    if (!b) return;
+    var list = getSaved(), link = b.dataset.link, i = -1;
+    list.forEach(function (x, k) { if (x.link === link) i = k; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({link: link, tv: b.dataset.tv, to: b.dataset.to, sv: b.dataset.sv, so: b.dataset.so, src: b.dataset.src, hm: b.dataset.hm, at: new Date().toISOString()});
+    putSaved(list); refreshSaveButtons();
+  });
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+  function both(tag, cls, vi, orig) { var w = el(tag, cls); w.appendChild(el("span", "vi", vi || orig || "")); w.appendChild(el("span", "orig", orig || vi || "")); return w; }
+  var fmt = function (iso) { var d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("vi-VN"); };
+  function renderSaved() {
+    var box = $("#sv-list"), list = getSaved().filter(function (x) { return okLink(x.link); });
+    box.textContent = "";
+    if (!list.length) { box.appendChild(el("p", "empty", "Bạn chưa lưu tin nào. Bấm “☆ Lưu” dưới một tin để giữ lại.")); return; }
+    list.forEach(function (x) {
+      var d = el("div", "sv"), a = both("a", "t", x.tv, x.to);
+      a.href = x.link; a.target = "_blank"; a.rel = "noopener";
+      d.appendChild(a);
+      if (x.sv || x.so) d.appendChild(both("div", "sm", x.sv, x.so));
+      var m = el("div", "m", [x.src, x.hm, x.at ? "đã lưu " + fmt(x.at) : ""].filter(Boolean).join(" · "));
+      var rm = el("button", "unsave", "Bỏ lưu"); rm.type = "button"; rm.dataset.link = x.link;
+      rm.addEventListener("click", function (e) { e.stopPropagation(); putSaved(getSaved().filter(function (y) { return y.link !== x.link; })); renderSaved(); refreshSaveButtons(); });
+      m.appendChild(rm); d.appendChild(m); box.appendChild(d);
+    });
+  }
+  function download(name, type, text) {
+    var u = URL.createObjectURL(new Blob([text], {type: type})), a = el("a"); a.href = u; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
+  }
+  var today = function () { return new Date().toISOString().slice(0, 10); };
+  $("#sv-json").addEventListener("click", function () { download("tin-da-luu-" + today() + ".json", "application/json", JSON.stringify(getSaved(), null, 1)); });
+  $("#sv-html").addEventListener("click", function () {
+    var esc = function (s) { return String(s || "").replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); };
+    var rows = getSaved().filter(function (x) { return okLink(x.link); }).map(function (x) {
+      return '<li><a href="' + esc(x.link) + '"><b>' + esc(x.tv || x.to) + '</b></a><br>' + (x.sv ? esc(x.sv) + '<br>' : '') +
+        '<small>' + esc([x.src, x.hm, x.at ? "đã lưu " + fmt(x.at) : ""].filter(Boolean).join(" · ")) + '</small></li>';
+    }).join("");
+    download("tin-da-luu-" + today() + ".html", "text/html", '<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tin đã lưu</title><style>body{font:15px/1.7 Georgia,serif;max-width:720px;margin:30px auto;padding:0 15px;color:#222}li{margin:0 0 16px}a{color:#000}small{color:#777}</style></head><body><h1>Tin đã lưu</h1><ul>' + rows + '</ul></body></html>');
+  });
+  $("#sv-import").addEventListener("click", function () { $("#sv-file").click(); });
+  $("#sv-file").addEventListener("change", function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var inc = JSON.parse(r.result), cur = getSaved(), have = {}; cur.forEach(function (x) { have[x.link] = 1; });
+        if (!Array.isArray(inc)) throw 0;
+        inc.forEach(function (x) { if (x && okLink(x.link) && !have[x.link]) { cur.push({link: x.link, tv: x.tv || "", to: x.to || "", sv: x.sv || "", so: x.so || "", src: x.src || "", hm: x.hm || "", at: x.at || ""}); have[x.link] = 1; } });
+        putSaved(cur); renderSaved(); refreshSaveButtons();
+      } catch (err) { alert("File này không đúng định dạng bản sao lưu."); }
+      e.target.value = "";
+    };
+    r.readAsText(f);
+  });
+  window.addEventListener("storage", function () { refreshSaveButtons(); });
   document.documentElement.classList.add("js");
+  refreshSaveButtons();
   route(true);
 })();
 </script>
