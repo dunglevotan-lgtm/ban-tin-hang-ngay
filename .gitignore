@@ -1,0 +1,8 @@
+.venv/
+models/
+cache/
+exports/
+site/
+__pycache__/
+favorites.json
+*.pyc
