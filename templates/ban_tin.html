@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bản tin hàng ngày · {{ news_date }}</title>
+{% if favicon %}<link rel="icon" type="image/png" href="{{ favicon }}">{% endif %}
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="NEWS">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
@@ -19,7 +22,8 @@ a{color:#000;text-decoration:none}
 .topbar .in{max-width:1023px;margin:0 auto;padding:0 15px;display:flex;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 .topbar .in::-webkit-scrollbar{display:none}
 .topbar a{display:block;padding:16px 10px 13px;font-size:14px;line-height:20px;border-bottom:2px solid transparent}
-.topbar a:first-child{margin-left:-10px}
+.topbar a.logo{margin:0 14px 0 0;padding:3px 11px 2px;background:#000;color:#fff;font:700 17px/24px "Times New Roman",Times,serif;letter-spacing:.06em;border-bottom:0}
+.topbar a.logo:hover{color:#fff;background:#333}
 .topbar a:hover{color:#888}
 .topbar a.on{border-bottom-color:#000}
 .topbar .sp{flex:1;min-width:12px}
@@ -169,6 +173,7 @@ body:not(.show-orig) .orig{display:none}
 {% macro meta(c) %}<div class="m">{{ c.source }} · {{ c.hm }} · <a href="#chu-de-{{ c.tid }}">{{ c.tname }}</a>{{ savebtn(c) }}</div>{% endmacro %}
 
 <div class="topbar"><div class="in" id="nav">
+  <a class="logo" href="#home" title="Trang chủ">NEWS</a>
   <a href="#home" data-v="home">Trang chủ</a>
   {% for g in groups %}<a href="#nhom-{{ g.id }}" data-g="{{ g.id }}">{{ g.emoji }} {{ g.short }}</a>{% endfor %}
   <a href="#da-luu" data-v="saved">⭐ Đã lưu <span id="saved-n"></span></a>

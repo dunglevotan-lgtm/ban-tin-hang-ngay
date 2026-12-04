@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bản tin hàng ngày</title>
+{% if favicon %}<link rel="icon" type="image/png" href="{{ favicon }}">{% endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
@@ -17,6 +18,7 @@ a{color:#000;text-decoration:none}
 .topbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
 .topbar .in{max-width:1023px;margin:0 auto;padding:0 15px;display:flex;align-items:center;gap:14px;min-height:50px}
 .topbar .brand{font-weight:800;font-size:16px;color:#000}
+.topbar .logo{background:#000;color:#fff;font:700 17px/24px "Times New Roman",Times,serif;letter-spacing:.06em;padding:3px 11px 2px;margin-right:-4px}
 .topbar .sp{flex:1}
 .topbar .pill{font-size:12.5px;color:var(--mute);border:1px solid var(--line);border-radius:30px;padding:0 12px;line-height:24px;display:none}
 .topbar .today{font-size:13px;color:var(--mute)}
@@ -101,7 +103,7 @@ button.sm{height:30px;padding:0 12px;font-size:13px}
 </head>
 <body>
 <div class="topbar"><div class="in">
-  <span class="brand">📰 Bản tin hàng ngày</span>
+  <span class="logo">NEWS</span><span class="brand">Bản tin hàng ngày</span>
   <span class="sp"></span>
   <span class="pill" id="prefetch"></span>
   <span class="today" id="today"></span>
