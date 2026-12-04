@@ -40,8 +40,21 @@ EXPORT_DIR = os.path.join(BASE, "exports")
 SOURCES_FILE = os.path.join(BASE, "sources.json")
 FAV_FILE = os.path.join(BASE, "favorites.json")
 TRANS_FILE = os.path.join(CACHE_DIR, "_dich_vinai2.json")    # bộ nhớ bản dịch (file cũ _dich.json không dùng nữa)
+ASSETS_DIR = os.path.join(BASE, "assets")        # logo NEWS (chữ trắng, nền đen, Times New Roman)
 os.makedirs(CACHE_DIR, exist_ok=True)
 os.makedirs(EXPORT_DIR, exist_ok=True)
+
+
+def _favicon_data():
+    try:
+        import base64
+        with open(os.path.join(ASSETS_DIR, "favicon.png"), "rb") as f:
+            return "data:image/png;base64," + base64.b64encode(f.read()).decode()
+    except Exception:
+        return ""
+
+
+FAVICON = _favicon_data()
 
 HOST, PORT = "127.0.0.1", 5000
 VN = timezone(timedelta(hours=7))
@@ -641,7 +654,7 @@ def only_local():
 # ---------------------------------------------------------------- các trang & API
 @app.route("/")
 def index():
-    return render_template("index.html")
+    return render_template("index.html", favicon=FAVICON)
 
 
 @app.route("/api/topics")
@@ -773,6 +786,7 @@ def render_ban_tin(topics, mode, archive=None):
         pass
     n_sources = len({s["name"] for t in topics for s in TOPICS[t["id"]]["sources"]})
     return render_template("ban_tin.html", topics=topics, groups=groups, news_date=news_date, hero=hero, gid_of=gid_of,
+                           favicon=FAVICON,
                            n_sources=n_sources, archive=archive, generated=f"{now_vn():%H:%M %d/%m/%Y}")
 
 
@@ -816,6 +830,11 @@ def build_site(out_dir, mode="yesterday"):
     for name in (f"{day}.html", "index.html"):
         with open(os.path.join(out_dir, name), "w", encoding="utf-8") as f:
             f.write(html)
+    if os.path.isdir(ASSETS_DIR):                      # logo + biểu tượng (iPhone dùng khi thêm vào Màn hình chính)
+        import shutil
+        for n in ("logo.png", "logo.svg", "logo-ngang.png", "apple-touch-icon.png", "favicon.png"):
+            if os.path.exists(os.path.join(ASSETS_DIR, n)):
+                shutil.copyfile(os.path.join(ASSETS_DIR, n), os.path.join(out_dir, n))
     li = "".join(f'<li><a href="{d}.html">{d[8:]}/{d[5:7]}/{d[:4]}</a></li>' for d in days)
     with open(os.path.join(out_dir, "luu-tru.html"), "w", encoding="utf-8") as f:
         f.write('<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">'
