@@ -23,6 +23,7 @@ import requests
 import feedparser
 import local_mt
 import highlights
+import relevance
 from bs4 import BeautifulSoup
 from deep_translator import GoogleTranslator
 from flask import Flask, jsonify, request, render_template, render_template_string, send_from_directory, abort
@@ -450,6 +451,13 @@ def first_sentences(text, limit=170):
     return cut.rsplit(" ", 1)[0] + "…"
 
 
+def rank_overview(articles):
+    """Tóm tắt tổng quan: ưu tiên tin được nhiều báo cùng đưa, rồi đến tin mới nhất."""
+    ranked = sorted(range(len(articles)),
+                    key=lambda i: (len(articles[i]["also"]), articles[i]["time"]), reverse=True)
+    return ranked[:OVERVIEW_COUNT]
+
+
 # ---------------------------------------------------------------- quét một chủ đề
 def scan_topic(tid, mode, progress_cb=None):
     topic = TOPICS[tid]
@@ -475,6 +483,9 @@ def scan_topic(tid, mode, progress_cb=None):
             if progress_cb:
                 progress_cb(i, len(srcs), src["name"])
 
+    n_before = len(items)
+    items = [i for i in items if relevance.keep(tid, i["title"], i["summary"], i["source"])]     # loại tin lạc chủ đề
+    dropped = n_before - len(items)
     items = dedupe(items, "title")
     items.sort(key=lambda i: i["time"], reverse=True)
     items = items[:MAX_PER_TOPIC + 20]
@@ -516,10 +527,7 @@ def scan_topic(tid, mode, progress_cb=None):
             "image": it.get("image", ""),
         })
 
-    # Tóm tắt tổng quan: ưu tiên tin được nhiều báo cùng đưa, rồi đến tin mới nhất
-    ranked = sorted(range(len(articles)),
-                    key=lambda i: (len(articles[i]["also"]), articles[i]["time"]), reverse=True)
-    overview = ranked[:OVERVIEW_COUNT]
+    overview = rank_overview(articles)
 
     start, end = window
     return {
@@ -535,6 +543,7 @@ def scan_topic(tid, mode, progress_cb=None):
         "sources_failed": failed,
         "overview": overview,
         "articles": articles,
+        "dropped": dropped,
         "mt": MT_TAG,
     }
 
@@ -560,6 +569,11 @@ def cache_load(tid, mode):
                 return None
             if local_mt.available() and data.get("mt") != MT_TAG:   # bản cũ dịch bằng Google/Sogou -> nâng cấp lên VinAI
                 return None
+            kept = relevance.filter_articles(tid, data["articles"])  # áp bộ lọc đúng chủ đề cả cho bộ nhớ tạm cũ
+            if len(kept) != len(data["articles"]):
+                data["dropped"] = data.get("dropped", 0) + len(data["articles"]) - len(kept)
+                data["articles"] = kept
+                data["overview"] = rank_overview(kept)
             return data
         except Exception:
             return None
