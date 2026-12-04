@@ -10,6 +10,7 @@
 <style>
 :root{--ink:#222;--mute:#666;--line:#eee;--dot:#ccc}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:15px/27px "Noto Serif","Helvetica Neue",Georgia,"Times New Roman",serif}
 a{color:#000;text-decoration:none}
@@ -17,9 +18,10 @@ a{color:#000;text-decoration:none}
 .topbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
 .topbar .in{max-width:1023px;margin:0 auto;padding:0 15px;display:flex;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 .topbar .in::-webkit-scrollbar{display:none}
-.topbar a{display:block;padding:16px 10px 13px;font-size:14px;line-height:20px}
+.topbar a{display:block;padding:16px 10px 13px;font-size:14px;line-height:20px;border-bottom:2px solid transparent}
 .topbar a:first-child{margin-left:-10px}
 .topbar a:hover{color:#888}
+.topbar a.on{border-bottom-color:#000}
 .topbar .sp{flex:1;min-width:12px}
 .topbar label{font-size:13px;color:var(--mute);cursor:pointer;padding:0 0 0 10px;display:flex;align-items:center;gap:6px}
 /* ---- khung 2 cột: nội dung 672px + thanh bên 266px ---- */
@@ -32,10 +34,40 @@ aside{flex:1;min-width:0;position:sticky;top:78px;max-height:calc(100vh - 98px);
 .intro-list li{margin:8px 0}
 .intro-list a{font-weight:700;border-bottom:2px solid #222}
 .intro-list a:hover{color:#888;border-color:#888}
+.crumb{font-size:13.5px;color:var(--mute);margin:0 0 14px;line-height:22px}
+.crumb a{border-bottom:1px dotted var(--dot)}
+.crumb a:hover{color:#888}
+/* ---- trang chủ: tin nổi bật ---- */
+.label{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+.ph{display:block;background:#f2f2f2;border-radius:10px;overflow:hidden}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.card.big .ph{aspect-ratio:16/9;margin:0 0 14px}
+.card.big h3{font-size:22px;line-height:32px;font-weight:700;margin:4px 0 6px}
+.hero h3{font-size:26px;line-height:36px;font-weight:800}
+.card h3 a:hover{color:#888}
+.card .sm{font-size:14px;color:#444;line-height:24px;margin:0 0 4px}
+.card .m{font-size:13px;color:var(--mute);line-height:21px;margin-top:2px}
+.card .m a{border-bottom:1px dotted var(--dot)}
+.card .m a:hover{color:#000}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 2px}
+.flag{font-size:11.5px;line-height:19px;padding:0 8px;border:1px solid #ddd;border-radius:30px;color:#555;background:#fff}
+.flag.sev{border-color:#c0392b;color:#c0392b}
+.card.row{display:flex;gap:16px;padding:14px 0;border-top:1px dotted #e4e4e4}
+.card.row .ph{flex:0 0 132px;width:132px;height:88px}
+.card.row .tx{flex:1;min-width:0}
+.card.row h3{font-size:16px;line-height:25px;font-weight:700;margin:0 0 2px}
+.hl{padding:34px 0 30px;border-top:1px solid var(--line)}
+.hl h2{font-size:26px;line-height:36px;font-weight:700;margin:0 0 4px}
+.hl h2 a:hover{color:#888}
+.hl .sub{font-size:14px;color:var(--mute);line-height:22px;margin:0 0 16px}
+.hero-sec{margin:0 0 34px}
 /* ---- mỗi chủ đề = một "bài viết" ---- */
 .post{padding:34px 0 38px;border-top:1px solid var(--line)}
 .post h2{font-size:26px;line-height:36px;font-weight:700;margin:0 0 4px;color:#000}
 .post h2 a:hover{color:#888}
+.post .crumb{display:none}
+body[data-view=topic] .post{border-top:0;padding-top:0}
+body[data-view=topic] .post .crumb{display:block}
 .meta{font-size:14px;color:var(--mute);line-height:22px;margin:0 0 18px}
 .meta .cat{color:var(--ink);border-bottom:1px dotted var(--dot);padding-bottom:1px}
 .meta .sep{margin-left:14px}
@@ -53,21 +85,27 @@ aside{flex:1;min-width:0;position:sticky;top:78px;max-height:calc(100vh - 98px);
 .art .m{font-size:13px;color:var(--mute);line-height:21px;margin-top:1px}
 .art .sm{font-size:14px;color:#444;line-height:24px;margin-top:2px}
 .more{display:none}
-.post.open .more{display:block}
+.post.open .more,body[data-view=topic] .more{display:block}
+body[data-view=topic] .post .btn{display:none}
 .btn{display:inline-block;margin-top:18px;height:38px;line-height:36px;padding:0 22px;border:.8px solid #000;border-radius:30px;background:transparent;color:var(--ink);font:15px/36px "Noto Serif","Helvetica Neue",Georgia,serif;cursor:pointer}
 .btn:hover{background:#000;color:#fff}
 .nores{color:var(--mute)}
+.empty{color:var(--mute);margin:20px 0}
 /* ---- thanh bên ---- */
 .search{position:relative;margin:0 0 26px}
 .search input{width:100%;border:1px solid #ecedec;background:#fff;padding:12px 40px 12px 12px;font:15px/20px "Noto Serif","Helvetica Neue",Georgia,serif;color:var(--ink);outline:none;border-radius:0}
 .search input:focus{border-color:#bbb}
 .search svg{position:absolute;right:14px;top:15px;width:14px;height:14px;fill:#555}
 .side-h{font-size:15px;color:var(--mute);margin:22px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.side-h:first-of-type{margin-top:0}
+.side-h a{color:var(--mute);display:block}
+.side-h a:hover,.side-h a.on{color:#000}
+.side-h a.on{font-weight:700}
+.side-first{margin-top:0}
 .side ul{list-style:disc;margin:0;padding-left:26px;color:#444}
 .side li{border-bottom:1px solid #f3f3f3;font-size:13px;line-height:20px}
 .side li a{display:block;padding:7px 8px 7px 0;color:#444}
-.side li a:hover{color:#000}
+.side li a:hover,.side li a.on{color:#000}
+.side li a.on{font-weight:700}
 .side li.hide{display:none}
 .side .n{color:#999;font-size:12px;margin-left:4px}
 .foot{margin-top:28px;font-size:12.5px;color:#888;line-height:21px}
@@ -80,15 +118,26 @@ body:not(.show-orig) .orig{display:none}
   main{max-width:none}
   aside{position:static;max-height:none;margin-top:40px;overflow:visible}
   .site-title{font-size:30px;line-height:40px}
-  .post h2{font-size:23px;line-height:32px}
+  .post h2,.hl h2{font-size:23px;line-height:32px}
+  .hero h3{font-size:23px;line-height:32px}
 }
-@media (max-width:420px){body{font-size:15px}.ov{padding:14px 16px 12px}}
+@media (max-width:480px){
+  body{font-size:15px}.ov{padding:14px 16px 12px}
+  .card.row .ph{flex-basis:96px;width:96px;height:72px}
+  .card.row{gap:12px}
+}
 </style>
 </head>
-<body>
-<div class="topbar"><div class="in">
-  <a href="#top">Trang chủ</a>
-  {% for g in groups %}<a href="#t{{ g.topics[0].id }}">{{ g.emoji }} {{ g.short }}</a>{% endfor %}
+<body data-view="home">
+{% macro flags(c) %}{% if c.level == 'nghiem-trong' %}<span class="flag sev">Nghiêm trọng</span>{% elif c.level == 'dac-biet' %}<span class="flag">Đặc biệt</span>{% endif %}{% if c.also %}<span class="flag">{{ c.also + 1 }} báo cùng đưa tin</span>{% endif %}{% endmacro %}
+{% macro photo(c) %}{% if c.image %}<a class="ph" href="{{ c.link }}" target="_blank" rel="noopener"><img src="{{ c.image }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="var p=this.parentNode,c=p.parentNode;p.remove();if(c.classList.contains('big'))c.classList.remove('big'),c.classList.add('row')"></a>{% endif %}{% endmacro %}
+{% macro title(c) %}<a href="{{ c.link }}" target="_blank" rel="noopener"><span class="vi">{{ c.title_vi }}</span><span class="orig">{{ c.title }}</span></a>{% endmacro %}
+{% macro summ(c) %}{% if c.summary_vi %}<p class="sm"><span class="vi">{{ c.summary_vi }}</span><span class="orig">{{ c.summary }}</span></p>{% endif %}{% endmacro %}
+{% macro meta(c) %}<div class="m">{{ c.source }} · {{ c.hm }} · <a href="#chu-de-{{ c.tid }}">{{ c.tname }}</a></div>{% endmacro %}
+
+<div class="topbar"><div class="in" id="nav">
+  <a href="#home" data-v="home">Trang chủ</a>
+  {% for g in groups %}<a href="#nhom-{{ g.id }}" data-g="{{ g.id }}">{{ g.emoji }} {{ g.short }}</a>{% endfor %}
   {% if archive %}<a href="luu-tru.html">Lưu trữ</a>{% endif %}
   <span class="sp"></span>
   <label><input type="checkbox" id="orig"> Bản gốc</label>
@@ -96,15 +145,47 @@ body:not(.show-orig) .orig{display:none}
 
 <div class="wrap" id="top">
 <main>
-  <h1 class="site-title">Bản tin hàng ngày</h1>
-  <p class="intro">Tin tức của <b>{{ news_date }}</b> từ {{ n_sources }} nguồn báo uy tín trong và ngoài nước, tự động tổng hợp, loại tin trùng và dịch sang tiếng Việt. Bạn có thể xem theo từng chủ đề trong danh sách bên dưới, hoặc dùng thanh menu phía trên:</p>
-  <ul class="intro-list">
-    {% for g in groups %}<li><a href="#t{{ g.topics[0].id }}">{{ g.name }}</a></li>{% endfor %}
-  </ul>
+  <!-- ===== TRANG CHỦ: tin nổi bật của 5 nhóm ===== -->
+  <section id="v-home">
+    <h1 class="site-title">Bản tin hàng ngày</h1>
+    <p class="intro">Tin tức của <b>{{ news_date }}</b> từ {{ n_sources }} nguồn báo uy tín trong và ngoài nước. Dưới đây là những tin đặc sắc, đặc biệt hoặc nghiêm trọng nhất của từng nhóm (được chọn theo số báo cùng đưa tin và các từ khóa quan trọng); bấm vào tên nhóm để xem toàn bộ tin của nhóm đó.</p>
+    {% if hero %}
+    <div class="hero-sec">
+      <div class="label">Tin nổi bật nhất hôm nay</div>
+      <article class="card big hero">{{ photo(hero) }}<div class="flags">{{ flags(hero) }}</div><h3>{{ title(hero) }}</h3>{{ summ(hero) }}{{ meta(hero) }}</article>
+    </div>
+    {% endif %}
+    {% for g in groups %}
+    <section class="hl">
+      <h2><a href="#nhom-{{ g.id }}">{{ g.emoji }} {{ g.name }}</a></h2>
+      <p class="sub">{{ g.topics|length }} chủ đề · {{ g.n_articles }} bài</p>
+      {% for c in g.highlights %}
+        {% if loop.first and c.image %}
+        <article class="card big">{{ photo(c) }}<div class="flags">{{ flags(c) }}</div><h3>{{ title(c) }}</h3>{{ summ(c) }}{{ meta(c) }}</article>
+        {% else %}
+        <article class="card row">{{ photo(c) }}<div class="tx"><div class="flags">{{ flags(c) }}</div><h3>{{ title(c) }}</h3>{{ summ(c) }}{{ meta(c) }}</div></article>
+        {% endif %}
+      {% endfor %}
+      <a class="btn" href="#nhom-{{ g.id }}">Xem tất cả {{ g.name }}</a>
+    </section>
+    {% endfor %}
+  </section>
+
+  <!-- ===== ĐẦU TRANG CỦA MỘT NHÓM ===== -->
+  {% for g in groups %}
+  <section class="gh" id="gh-{{ g.id }}" data-g="{{ g.id }}" hidden>
+    <p class="crumb"><a href="#home">Trang chủ</a> › {{ g.short }}</p>
+    <h1 class="site-title">{{ g.emoji }} {{ g.name }}</h1>
+    <p class="intro">{{ g.topics|length }} chủ đề · {{ g.n_articles }} bài. Bấm vào một chủ đề để chỉ xem chủ đề đó:</p>
+    <ul class="intro-list">{% for t in g.topics %}<li><a href="#chu-de-{{ t.id }}">{{ t.name }}</a></li>{% endfor %}</ul>
+  </section>
+  {% endfor %}
+  <p class="empty" id="no-result" hidden>Không tìm thấy tin nào khớp với từ khóa của bạn.</p>
 
   {% for t in topics %}
-  <article class="post" id="t{{ t.id }}" data-n="{{ t.name }}">
-    <h2><a href="#t{{ t.id }}">{{ t.name }}</a></h2>
+  <article class="post" id="t{{ t.id }}" data-n="{{ t.name }}" data-g="{{ gid_of[t.group] }}" data-t="{{ t.id }}" hidden>
+    <p class="crumb"><a href="#home">Trang chủ</a> › <a href="#nhom-{{ gid_of[t.group] }}">{{ t.group }}</a></p>
+    <h2><a href="#chu-de-{{ t.id }}">{{ t.name }}</a></h2>
     <div class="meta"><span class="cat">{{ t.group }}</span><span class="sep">{{ t.articles|length }} bài</span><span class="sep">{{ t.sources_ok }}/{{ t.sources_total }} nguồn</span></div>
     {% if t.articles %}
     <div class="ov"><h3>Tóm tắt tổng quan nhanh</h3><ol>
@@ -129,45 +210,93 @@ body:not(.show-orig) .orig{display:none}
     <input type="search" id="q" placeholder="Tìm kiếm ..." autocomplete="off">
     <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
   </div>
-  <div class="side-h">Trang chủ</div>
+  <div class="side-h side-first"><a href="#home" data-v="home">Trang chủ</a></div>
   {% for g in groups %}
-  <div class="side-h">{{ g.emoji }} {{ g.short }}</div>
-  <ul>{% for t in g.topics %}<li data-n="{{ t.name }}"><a href="#t{{ t.id }}">{{ t.name }}<span class="n">{{ t.n }}</span></a></li>{% endfor %}</ul>
+  <div class="side-h"><a href="#nhom-{{ g.id }}" data-g="{{ g.id }}">{{ g.emoji }} {{ g.short }}</a></div>
+  <ul>{% for t in g.topics %}<li data-n="{{ t.name }}"><a href="#chu-de-{{ t.id }}" data-t="{{ t.id }}">{{ t.name }}<span class="n">{{ t.n }}</span></a></li>{% endfor %}</ul>
   {% endfor %}
   {% if archive %}
   <div class="side-h">Lưu trữ</div>
   <ul>{% for d in archive %}<li><a href="{{ d }}.html">{{ d }}</a></li>{% endfor %}<li><a href="luu-tru.html">Tất cả các ngày</a></li></ul>
   {% endif %}
-  <div class="foot">Cập nhật lúc {{ generated }}. Tin được dịch tự động bằng máy nên có thể chưa hoàn hảo; bấm “Bản gốc” để xem nguyên văn.</div>
+  <div class="foot">Cập nhật lúc {{ generated }}. Tin được dịch tự động bằng máy nên có thể chưa hoàn hảo; bấm “Bản gốc” để xem nguyên văn. Ảnh thuộc về các trang báo gốc.</div>
 </aside>
 </div>
 
 <script>
 (function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var norm = function (s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d"); };
-  document.getElementById("orig").addEventListener("change", function (e) { document.body.classList.toggle("show-orig", e.target.checked); });
-  document.querySelectorAll(".btn[data-more]").forEach(function (b) {
+  var q = $("#q"), body = document.body;
+
+  // ---- chuyển trang: #home | #nhom-N | #chu-de-ID (không tải lại trang) ----
+  function route(noScroll) {
+    var h = decodeURIComponent(location.hash.replace(/^#\/?/, "")), view = "home", id = "", m;
+    if ((m = h.match(/^nhom-(\d+)$/))) { view = "group"; id = m[1]; }
+    else if ((m = h.match(/^chu-de-(\d+)$/)) || (m = h.match(/^t(\d+)$/))) { view = "topic"; id = m[1]; }
+    var posts = $$(".post");
+    if (view === "group" && !$("#gh-" + id)) view = "home";
+    if (view === "topic" && !posts.some(function (p) { return p.dataset.t === id; })) view = "home";
+    var searching = q.value.trim() !== "";
+    body.setAttribute("data-view", searching ? "search" : view);
+    if (searching) return;
+    $("#v-home").hidden = view !== "home";
+    $$(".gh").forEach(function (s) { s.hidden = !(view === "group" && s.dataset.g === id); });
+    var gid = view === "group" ? id : (view === "topic" ? (posts.filter(function (p) { return p.dataset.t === id; })[0] || {dataset: {}}).dataset.g : "");
+    posts.forEach(function (p) {
+      p.hidden = !((view === "group" && p.dataset.g === id) || (view === "topic" && p.dataset.t === id));
+      p.style.display = ""; $$(".art", p).forEach(function (a) { a.style.display = ""; });
+      var mo = $(".more", p), bt = $(".btn", p);
+      if (mo) mo.style.display = ""; if (bt) bt.style.display = "";
+    });
+    $("#no-result").hidden = true;
+    // đánh dấu mục đang xem ở menu trên và thanh bên
+    $$("[data-v],[data-g],[data-t]", $("#nav")).concat($$(".side a[data-v],.side a[data-g],.side a[data-t]")).forEach(function (a) {
+      var on = (a.dataset.v && view === "home") || (a.dataset.g && gid && a.dataset.g === gid && view === "group") || (a.dataset.t && view === "topic" && a.dataset.t === id);
+      a.classList.toggle("on", !!on);
+    });
+    if (!noScroll) window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", function () { q.value = ""; filterSide(""); route(); });
+
+  // ---- bản gốc / bản dịch ----
+  $("#orig").addEventListener("change", function (e) { body.classList.toggle("show-orig", e.target.checked); });
+
+  // ---- nút "Đọc tiếp" ----
+  $$(".btn[data-more]").forEach(function (b) {
     b.addEventListener("click", function () {
       var post = b.closest(".post"), open = post.classList.toggle("open");
       b.textContent = open ? "Thu gọn" : "Đọc tiếp (" + b.getAttribute("data-more") + " bài)";
     });
   });
-  var q = document.getElementById("q");
+
+  // ---- tìm kiếm: tìm trong tất cả các chủ đề ----
+  function filterSide(k) {
+    $$(".side li[data-n]").forEach(function (li) { li.classList.toggle("hide", !!k && norm(li.dataset.n).indexOf(k) < 0); });
+  }
   q.addEventListener("input", function () {
     var k = norm(q.value.trim());
-    document.querySelectorAll(".side li[data-n]").forEach(function (li) { li.classList.toggle("hide", !!k && norm(li.dataset.n).indexOf(k) < 0); });
-    document.querySelectorAll(".post").forEach(function (p) {
-      var nameHit = !k || norm(p.dataset.n).indexOf(k) >= 0, any = nameHit;
-      p.querySelectorAll(".art").forEach(function (a) {
-        var hit = !k || nameHit || norm(a.textContent).indexOf(k) >= 0;
-        a.style.display = hit ? "" : "none"; if (hit && k && !nameHit) any = true;
+    filterSide(k);
+    if (!k) { route(true); return; }
+    body.setAttribute("data-view", "search");
+    $("#v-home").hidden = true;
+    $$(".gh").forEach(function (s) { s.hidden = true; });
+    var found = 0;
+    $$(".post").forEach(function (p) {
+      var nameHit = norm(p.dataset.n).indexOf(k) >= 0, any = nameHit;
+      $$(".art", p).forEach(function (a) {
+        var hit = nameHit || norm(a.textContent).indexOf(k) >= 0;
+        a.style.display = hit ? "" : "none"; if (hit) any = true;
       });
-      p.style.display = any ? "" : "none";
-      var more = p.querySelector(".more"), btn = p.querySelector(".btn");
-      if (more) more.style.display = k ? "block" : "";
-      if (btn) btn.style.display = k ? "none" : "";
+      p.hidden = !any; p.style.display = ""; if (any) found++;
+      var more = $(".more", p), btn = $(".btn", p);
+      if (more) more.style.display = "block";
+      if (btn) btn.style.display = "none";
     });
+    $("#no-result").hidden = found > 0;
   });
+  document.documentElement.classList.add("js");
+  route(true);
 })();
 </script>
 </body>
