@@ -24,6 +24,7 @@ import feedparser
 import local_mt
 import highlights
 import relevance
+import events
 from bs4 import BeautifulSoup
 from deep_translator import GoogleTranslator
 from flask import Flask, jsonify, request, render_template, render_template_string, send_from_directory, abort
@@ -759,6 +760,10 @@ def load_topics_for_page(mode, ids=None):
                 except Exception:
                     a["hm"] = ""
             topics.append(d)
+    try:
+        events.merge_events(topics)       # gộp tin cùng sự kiện do nhiều báo / nhiều chủ đề đăng (chỉ giữ một bản)
+    except Exception as ex:
+        print(" Không gộp được tin cùng sự kiện:", ex)
     return topics
 
 
