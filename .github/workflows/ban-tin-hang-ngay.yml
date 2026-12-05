@@ -1,0 +1,75 @@
+name: Ban tin hang ngay
+
+# Bot tự chạy lúc 00:03 giờ Việt Nam mỗi ngày (= 17:03 UTC hôm trước): quét tin của ngày vừa kết thúc, dịch bằng mô hình VinAI, đăng trang web tĩnh vào thư mục docs.
+on:
+  schedule:
+    - cron: "3 17 * * *"
+  workflow_dispatch:        # cho phép bấm chạy thử bằng tay trên GitHub (tab Actions)
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: ban-tin
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Cai thu vien
+        run: pip install -r requirements.txt
+
+      - name: Nho mo hinh dich (chi tai & nen lan dau)
+        id: model_cache
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: vinai-en2vi-ct2-v1
+
+      - name: Tai va nen mo hinh VinAI (chi chay khi chua co trong bo nho)
+        if: steps.model_cache.outputs.cache-hit != 'true'
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install transformers protobuf tiktoken
+          python tools/get_model.py
+
+      - name: Nho tin da dich (de khong dich lai)
+        uses: actions/cache@v4
+        with:
+          path: cache
+          key: ban-tin-cache-${{ github.run_id }}
+          restore-keys: ban-tin-cache-
+
+      - name: Quet va dich 30 chu de, dung trang web
+        env:
+          PYTHONUTF8: "1"
+          SITE_DIR: docs
+        run: python app.py --prefetch-only --site
+
+      - name: Luu trang web vao kho
+        run: |
+          git config user.name "ban-tin-bot"
+          git config user.email "ban-tin-bot@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || git commit -m "Ban tin $(date -u +%Y-%m-%d)"
+          git push
+
+      # Lệnh push của bot không tự làm GitHub Pages dựng lại trang, nên phải yêu cầu dựng lại bằng tay.
+      - name: Yeu cau GitHub Pages dung lai trang
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds"
