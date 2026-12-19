@@ -4,191 +4,280 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bản tin hàng ngày · {{ news_date }}</title>
+<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
 {% if favicon %}<link rel="icon" type="image/png" href="{{ favicon }}">{% endif %}
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="NEWS">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#222;--mute:#666;--line:#eee;--dot:#ccc}
+:root{
+  --bg:#faf8f4;--surface:#fff;--ink:#16181d;--ink2:#3a3d45;--mute:#666a74;--line:#e6e2d9;--line2:#efece5;--soft:#f2efe7;
+  --sev:#c8102e;--ring:#1d4ed8;
+  --g1:#1d4ed8;--g2:#047857;--g3:#b45309;--g4:#7c3aed;--g5:#0f766e;
+  --shadow:0 1px 2px rgba(20,20,30,.05),0 10px 28px -14px rgba(20,20,30,.16);
+  --serif:"Newsreader","Noto Serif",Georgia,"Times New Roman",serif;
+  --sans:"Be Vietnam Pro","Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121316;--surface:#1b1d22;--ink:#f2f2ee;--ink2:#d0d2d7;--mute:#9da1ab;--line:#2d3037;--line2:#262930;--soft:#20232a;
+  --sev:#ff7a8a;--ring:#8fb0ff;
+  --g1:#8fb0ff;--g2:#5fd3a6;--g3:#f0b162;--g4:#b9a0ff;--g5:#5fd0c4;--shadow:none;
+}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:15px/27px "Noto Serif","Helvetica Neue",Georgia,"Times New Roman",serif}
-a{color:#000;text-decoration:none}
-/* ---- thanh menu trên cùng (giống blog: nền trắng, đường kẻ mảnh) ---- */
-.topbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
-.topbar .in{max-width:1023px;margin:0 auto;padding:0 15px;display:flex;align-items:center;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px;border-radius:4px}
+[data-g="1"]{--gc:var(--g1)}[data-g="2"]{--gc:var(--g2)}[data-g="3"]{--gc:var(--g3)}[data-g="4"]{--gc:var(--g4)}[data-g="5"]{--gc:var(--g5)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gc,var(--ink));margin-right:9px;flex:none;vertical-align:middle;position:relative;top:-1px}
+.bm{display:inline-block;width:15px;height:15px;background:currentColor;vertical-align:-2px;margin-right:6px;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18l-6-4-6 4z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18l-6-4-6 4z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* ---- thanh menu ---- */
+.topbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+@supports (backdrop-filter:blur(8px)){.topbar{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px)}}
+.topbar .in{max-width:1240px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:4px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 .topbar .in::-webkit-scrollbar{display:none}
-.topbar a{display:block;padding:16px 10px 13px;font-size:14px;line-height:20px;border-bottom:2px solid transparent}
-.topbar a.logo{margin:0 14px 0 0;padding:3px 11px 2px;background:#000;color:#fff;font:700 17px/24px "Times New Roman",Times,serif;letter-spacing:.06em;border-bottom:0}
-.topbar a.logo:hover{color:#fff;background:#333}
-.topbar a:hover{color:#888}
-.topbar a.on{border-bottom-color:#000}
+.topbar a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;font-size:14px;font-weight:500;color:var(--ink2);border-radius:999px;transition:background .18s,color .18s}
+.topbar a:hover{background:var(--soft);color:var(--ink)}
+.topbar a.on{background:var(--ink);color:var(--bg)}
+.topbar a.on .dot{background:var(--bg)}
+.topbar a.logo{margin:0 12px 0 0;padding:0 13px;min-height:36px;border-radius:6px;background:#000;color:#fff;font:700 18px/1 "Times New Roman",Times,serif;letter-spacing:.08em;border:1px solid #000}
+.topbar a.logo:hover{background:#2a2a2a;color:#fff}
+@media (prefers-color-scheme:dark){.topbar a.logo{border-color:#4a4d57}}
 .topbar .sp{flex:1;min-width:12px}
-.topbar label{font-size:13px;color:var(--mute);cursor:pointer;padding:0 0 0 10px;display:flex;align-items:center;gap:6px}
-/* ---- khung 2 cột: nội dung 672px + thanh bên 266px ---- */
-.wrap{max-width:1023px;margin:0 auto;padding:50px 15px 70px;display:flex;gap:85px;align-items:flex-start}
-main{flex:0 0 672px;max-width:672px;min-width:0}
-aside{flex:1;min-width:0;position:sticky;top:78px;max-height:calc(100vh - 98px);overflow-y:auto;scrollbar-width:thin}
-.site-title{font-size:36px;line-height:46px;font-weight:800;margin:0 0 16px;color:var(--ink)}
-.intro{margin:0 0 20px}
-.intro-list{margin:0 0 30px;padding-left:20px}
-.intro-list li{margin:8px 0}
-.intro-list a{font-weight:700;border-bottom:2px solid #222}
-.intro-list a:hover{color:#888;border-color:#888}
-.crumb{font-size:13.5px;color:var(--mute);margin:0 0 14px;line-height:22px}
-.crumb a{border-bottom:1px dotted var(--dot)}
-.crumb a:hover{color:#888}
-/* ---- trang chủ: tin nổi bật ---- */
-.label{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
-.ph{display:block;background:#f2f2f2;border-radius:10px;overflow:hidden}
-.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.topbar label{font-size:13px;color:var(--mute);cursor:pointer;padding:0 6px 0 10px;display:flex;align-items:center;gap:7px;min-height:40px}
+.topbar label input{accent-color:var(--ink);width:16px;height:16px;margin:0;cursor:pointer}
+/* ---- khung 2 cột ---- */
+.wrap{max-width:1240px;margin:0 auto;padding:44px 20px 90px;display:flex;gap:56px;align-items:flex-start}
+main{flex:1 1 0;min-width:0}
+aside{flex:0 0 296px;min-width:0;position:sticky;top:84px;max-height:calc(100vh - 104px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;padding:0 12px 0 10px;margin:0 -10px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+main>section:not([hidden]),main>.post:not([hidden]){animation:rise .28s ease-out both}
+/* ---- đầu trang chủ ---- */
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sev);box-shadow:0 0 0 4px color-mix(in srgb,var(--sev) 18%,transparent)}
+.site-title{font:700 clamp(34px,5vw,52px)/1.08 var(--serif);letter-spacing:-.015em;margin:0 0 14px;color:var(--ink)}
+.lede{font-size:17px;line-height:1.7;color:var(--ink2);margin:0 0 22px;max-width:62ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.stats div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 18px;min-width:112px}
+.stats b{display:block;font:700 26px/1.2 var(--serif)}
+.stats span{font-size:13px;color:var(--mute)}
+.plan{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.plan li{background:var(--soft);border-radius:var(--r);padding:16px 18px 14px;font-size:14px;line-height:1.55;color:var(--ink2)}
+.plan li b{display:block;font:600 16px/1.4 var(--serif);color:var(--ink);margin:2px 0 2px}
+.plan .t{display:inline-block;font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.label{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sev);margin:0 0 14px}
+.label::before{content:"";width:22px;height:2px;background:var(--sev)}
+.hero-sec{margin:0 0 56px;padding-bottom:44px;border-bottom:1px solid var(--line)}
+/* ---- thẻ tin ---- */
+.ph{display:block;background:var(--soft);border-radius:var(--r);overflow:hidden}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.ph:hover img{transform:scale(1.035)}
+.card h3{font:600 20px/1.32 var(--serif);margin:8px 0 8px;letter-spacing:-.005em}
+.card h3 a:hover,.art a.t:hover,.sv a.t:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .card.big .ph{aspect-ratio:16/9;margin:0 0 14px}
-.card.big h3{font-size:22px;line-height:32px;font-weight:700;margin:4px 0 6px}
-.hero h3{font-size:26px;line-height:36px;font-weight:800}
-.card h3 a:hover{color:#888}
-.card .sm{font-size:14px;color:#444;line-height:24px;margin:0 0 4px}
-.card .m{font-size:13px;color:var(--mute);line-height:21px;margin-top:2px}
-.card .m a{border-bottom:1px dotted var(--dot)}
-.card .m a:hover{color:#000}
+.card.big h3{font-size:26px;line-height:1.25}
+.hero h3{font-size:clamp(26px,3.4vw,36px);line-height:1.18;font-weight:700;letter-spacing:-.012em}
+.hero .sm{font-size:16.5px}
+.card .sm{font-size:15px;color:var(--ink2);line-height:1.65;margin:0 0 6px}
+.card .m,.art .m,.sv .m{font-size:13px;color:var(--mute);line-height:1.6;margin-top:4px}
+.card .m a,.m a.rd,.ov .src a{color:var(--ink2);border-bottom:1px solid var(--line)}
+.card .m a:hover,.ov .src a:hover{border-color:var(--ink)}
 .flags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 2px}
-.flag{font-size:11.5px;line-height:19px;padding:0 8px;border:1px solid #ddd;border-radius:30px;color:#555;background:#fff}
-.flag.sev{border-color:#c0392b;color:#c0392b}
-.card.row{display:flex;gap:16px;padding:14px 0;border-top:1px dotted #e4e4e4}
-.card.row .ph{flex:0 0 132px;width:132px;height:88px}
-.card.row .tx{flex:1;min-width:0}
-.card.row h3{font-size:16px;line-height:25px;font-weight:700;margin:0 0 2px}
-.hl{padding:34px 0 30px;border-top:1px solid var(--line)}
-.hl h2{font-size:26px;line-height:36px;font-weight:700;margin:0 0 4px}
-.hl h2 a:hover{color:#888}
-.hl .sub{font-size:14px;color:var(--mute);line-height:22px;margin:0 0 16px}
-.hero-sec{margin:0 0 34px}
-/* ---- mỗi chủ đề = một "bài viết" ---- */
-.post{padding:34px 0 38px;border-top:1px solid var(--line)}
-.post h2{font-size:26px;line-height:36px;font-weight:700;margin:0 0 4px;color:#000}
-.post h2 a:hover{color:#888}
+.flags:empty{display:none}
+.flag{font-size:12px;font-weight:500;line-height:20px;padding:0 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink2);background:var(--surface)}
+.flag.sev{border-color:color-mix(in srgb,var(--sev) 40%,transparent);color:var(--sev);background:color-mix(in srgb,var(--sev) 9%,transparent);font-weight:600}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px;margin-top:26px}
+.card.row{display:flex;flex-direction:column;border-top:2px solid var(--gc,var(--line));padding-top:14px}
+.card.row .ph{aspect-ratio:16/10;margin:0 0 12px;order:-1}
+.card.row h3{font-size:18px;line-height:1.35;margin:6px 0 6px}
+.card.row .sm{font-size:14px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card.row .tx{min-width:0}
+/* ---- khối nhóm ở trang chủ ---- */
+.hl{padding:6px 0 52px}
+.hl-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin:0 0 24px}
+.hl h2{font:700 clamp(24px,3vw,30px)/1.2 var(--serif);margin:0;letter-spacing:-.01em;display:flex;align-items:center}
+.hl h2 a{display:flex;align-items:center}
+.hl h2 a:hover{color:var(--gc,var(--ink))}
+.hl .sub{font-size:13px;color:var(--mute);margin:0}
+.hl>.btn,.post .btn{margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:500 14.5px/1 var(--sans);cursor:pointer;transition:background .18s,color .18s,transform .18s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:scale(.98)}
+a.btn::after{content:"→";font-size:15px;transition:transform .18s}
+a.btn:hover::after{transform:translateX(3px)}
+/* ---- đầu trang nhóm / chủ đề ---- */
+.crumb{font-size:13.5px;color:var(--mute);margin:0 0 14px;line-height:1.6}
+.crumb a{border-bottom:1px solid var(--line)}
+.crumb a:hover{color:var(--ink);border-color:var(--ink)}
+.gh .site-title{display:flex;align-items:center}
+.gh .site-title .dot{width:14px;height:14px;margin-right:14px}
+.intro{color:var(--ink2);margin:0 0 20px;max-width:64ch}
+.intro-list{list-style:none;margin:0 0 34px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.intro-list a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;background:var(--surface);border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;transition:border-color .18s,color .18s,background .18s}
+.intro-list a:hover{border-color:var(--gc,var(--ink));color:var(--gc,var(--ink))}
+.post{padding:30px 0 44px;border-top:1px solid var(--line)}
+.post h2{font:700 clamp(25px,3vw,32px)/1.2 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
+.post h2 a:hover{color:var(--gc,var(--ink))}
 .post .crumb{display:none}
 body[data-view=topic] .post{border-top:0;padding-top:0}
 body[data-view=topic] .post .crumb{display:block}
-.meta{font-size:14px;color:var(--mute);line-height:22px;margin:0 0 18px}
-.meta .cat{color:var(--ink);border-bottom:1px dotted var(--dot);padding-bottom:1px}
-.meta .sep{margin-left:14px}
-.ov{background:#efeee9;border:1px solid #e3e1d9;border-radius:10px;padding:16px 22px 14px;margin:0 0 20px}
-.ov h3{font-size:15px;font-weight:700;margin:0 0 6px}
-.ov .s{color:#3d3d3d!important}
-/* ---- nút lưu tin + trang "Tin đã lưu" ---- */
-.save{font:13px/21px "Noto Serif","Helvetica Neue",Georgia,serif;background:none;border:0;padding:0 0 0 10px;color:var(--mute);cursor:pointer}
-.unsave{font:13px/21px "Noto Serif","Helvetica Neue",Georgia,serif;background:none;border:0;padding:0 0 0 10px;color:var(--mute);cursor:pointer}
-.unsave:hover{color:#c0392b}
-.save:hover{color:#000}
-.save.on{color:#000;font-weight:700}
-.sv-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
-.sv-tools .btn{margin:0;height:34px;line-height:32px;padding:0 16px;font-size:14px}
-.sv{padding:14px 0;border-top:1px dotted #e4e4e4}
-.sv a.t{font-weight:700;line-height:25px}
-.sv a.t:hover{color:#888}
-.sv .sm{font-size:14px;color:#444;line-height:24px;margin-top:2px}
-.sv .m{font-size:13px;color:var(--mute);line-height:21px;margin-top:2px}
-.ov ol{margin:0;padding-left:20px}
-.ov li{margin:10px 0}
-.ov li b{font-weight:700;color:#000}
-.ov .s{display:block;font-size:14px;color:#444;line-height:24px;margin-top:1px}
-.ov .src{display:block;font-size:13px;color:var(--mute);margin-top:2px}
-.art{padding:11px 0;border-top:1px dotted #e4e4e4}
+body[data-view=topic] .post h2{font-size:clamp(30px,4vw,42px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute);margin:0 0 20px}
+.meta span{display:inline-flex;align-items:center;min-height:26px;padding:0 11px;border-radius:999px;background:var(--soft)}
+.meta .cat{background:color-mix(in srgb,var(--gc,var(--ink)) 12%,transparent);color:var(--gc,var(--ink));font-weight:600}
+.meta .sep{margin:0}
+/* ---- khối "Cần nhớ" ---- */
+.ov{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gc,var(--ink));border-radius:var(--r);padding:20px 26px 8px;margin:0 0 22px;box-shadow:var(--shadow)}
+.ov h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font:700 12.5px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gc,var(--ink));margin:0 0 4px}
+.ov ol{list-style:none;counter-reset:n;margin:0;padding:0}
+.ov li{counter-increment:n;position:relative;padding:18px 0 18px 46px;border-top:1px solid var(--line2)}
+.ov li:first-child{border-top:0}
+.ov li::before{content:counter(n);position:absolute;left:0;top:14px;font:700 32px/1 var(--serif);color:var(--gc,var(--ink));opacity:.9}
+.ov li b{display:block;font:600 19px/1.35 var(--serif);color:var(--ink);margin:2px 0 4px}
+.ov .s{display:block;font-size:15px;color:var(--ink2);line-height:1.65;margin-top:2px}
+.ov .src{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-size:13px;color:var(--mute);margin-top:6px}
+.ov li .flags{margin:0 0 6px}
+.dg .ov{margin-bottom:16px}
+.rt{font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--mute)}
+/* ---- nút lưu tin ---- */
+.save,.unsave{display:inline-flex;align-items:center;min-height:32px;font:500 13px/1 var(--sans);background:none;border:0;padding:0 4px 0 6px;color:var(--mute);cursor:pointer;border-radius:6px;transition:color .18s}
+.save::before{content:"";width:14px;height:14px;margin-right:5px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18l-6-4-6 4z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18l-6-4-6 4z'/%3E%3C/svg%3E") center/contain no-repeat}
+.save.on::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18l-6-4-6 4z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18l-6-4-6 4z'/%3E%3C/svg%3E")}
+.save:hover{color:var(--ink)}
+.save.on{color:var(--gc,var(--ink));font-weight:600}
+.unsave:hover{color:var(--sev)}
+.sv-tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.sv{padding:16px 0;border-top:1px solid var(--line)}
+.sv a.t{font:600 18px/1.4 var(--serif)}
+.sv .sm{font-size:14.5px;color:var(--ink2);line-height:1.65;margin-top:3px}
+/* ---- danh sách tầng 2, 3 ---- */
+.tier{display:flex;align-items:baseline;gap:10px;font:700 12.5px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:36px 0 6px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.tier span{font-weight:400;text-transform:none;letter-spacing:0;color:var(--mute);font-size:13px}
+.art{padding:16px 0;border-top:1px solid var(--line2)}
 .list:not(.more) .art:first-child{border-top:0}
-.art a.t{font-weight:700;color:#000;line-height:25px}
-.art a.t:hover{color:#888}
-.art .m{font-size:13px;color:var(--mute);line-height:21px;margin-top:1px}
-.art .sm{font-size:14px;color:#444;line-height:24px;margin-top:2px}
+.art a.t{font:600 18px/1.38 var(--serif);color:var(--ink)}
+.art .sm{font-size:14.5px;color:var(--ink2);line-height:1.65;margin-top:6px}
+.art .flags{margin:0 0 6px}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.art.mini{padding:10px 0}
+.art.mini a.t{font:500 15.5px/1.5 var(--sans)}
+.art.mini .m{display:inline;font-size:12.5px}
 .more{display:none}
 .post.open .more{display:block}
-/* bản rút gọn (xem nhóm) và bản đầy đủ (xem một chủ đề) */
-.dg{display:none}
-.full{display:none}
+.dg,.full{display:none}
 body[data-view=group] .dg{display:block}
 body[data-view=topic] .full,body[data-view=search] .full{display:block}
-.dg .ov{margin-bottom:12px}
-.ov li .flags{margin:0 0 3px}
-.ov li .src a,.m a.rd{border-bottom:1px dotted var(--dot)}
-.ov li .src a:hover{color:#000}
-.rt{font-size:12.5px;font-weight:400;color:var(--mute);margin-left:8px}
-.tier{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:30px 0 6px;padding-bottom:7px;border-bottom:1px solid #ddd;font-weight:700}
-.tier span{font-weight:400;text-transform:none;letter-spacing:0;margin-left:8px}
-.art .flags{margin:0 0 2px}
-.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.art.mini{padding:8px 0}
-.art.mini a.t{font-weight:600;font-size:14.5px;line-height:23px}
-.art.mini .m{display:inline;font-size:12.5px}
-.btn{display:inline-block;margin-top:18px;height:38px;line-height:36px;padding:0 22px;border:.8px solid #000;border-radius:30px;background:transparent;color:var(--ink);font:15px/36px "Noto Serif","Helvetica Neue",Georgia,serif;cursor:pointer}
-.btn:hover{background:#000;color:#fff}
-.nores{color:var(--mute)}
-.empty{color:var(--mute);margin:20px 0}
+.nores,.empty{color:var(--mute);margin:20px 0}
 /* ---- thanh bên ---- */
-.search{position:relative;margin:0 0 26px}
-.search input{width:100%;border:1px solid #ecedec;background:#fff;padding:12px 40px 12px 12px;font:15px/20px "Noto Serif","Helvetica Neue",Georgia,serif;color:var(--ink);outline:none;border-radius:0}
-.search input:focus{border-color:#bbb}
-.search svg{position:absolute;right:14px;top:15px;width:14px;height:14px;fill:#555}
-.side-h{font-size:15px;color:var(--mute);margin:22px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.side-h a{color:var(--mute);display:block}
-.side-h a:hover,.side-h a.on{color:#000}
-.side-h a.on{font-weight:700}
+.search{position:relative;margin:0 0 22px}
+.search input{width:100%;border:1px solid var(--line);background:var(--surface);padding:0 44px 0 16px;height:46px;font:15px/1 var(--sans);color:var(--ink);border-radius:999px;transition:border-color .18s,box-shadow .18s}
+.search input::placeholder{color:var(--mute)}
+.search input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 22%,transparent)}
+.search svg{position:absolute;right:17px;top:15px;width:16px;height:16px;fill:var(--mute);pointer-events:none}
+.side-h{font:600 12.5px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin:26px 0 6px}
+.side-h a{display:flex;align-items:center;min-height:32px;color:var(--mute);border-radius:6px}
+.side-h a:hover,.side-h a.on{color:var(--gc,var(--ink))}
+.side-h a.on{color:var(--ink)}
 .side-first{margin-top:0}
-.side ul{list-style:disc;margin:0;padding-left:26px;color:#444}
-.side li{border-bottom:1px solid #f3f3f3;font-size:13px;line-height:20px}
-.side li a{display:block;padding:7px 8px 7px 0;color:#444}
-.side li a:hover,.side li a.on{color:#000}
-.side li a.on{font-weight:700}
+.side ul{list-style:none;margin:0;padding:0}
+.side li{font-size:14px;line-height:1.4}
+.side li a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;margin:0 -10px;color:var(--ink2);border-radius:8px;transition:background .15s}
+.side li a:hover{background:var(--soft);color:var(--ink)}
+.side li a.on{background:var(--soft);color:var(--ink);font-weight:600}
 .side li.hide{display:none}
-.side .n{color:#999;font-size:12px;margin-left:4px}
-.foot{margin-top:28px;font-size:12.5px;color:#888;line-height:21px}
-.foot a{border-bottom:1px dotted var(--dot)}
+.side .n{font-size:12px;color:var(--mute);background:var(--soft);border-radius:999px;padding:0 8px;line-height:20px;flex:none}
+.side li a:hover .n,.side li a.on .n{background:var(--surface)}
+.foot{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);line-height:1.7}
+.foot a{border-bottom:1px solid var(--line)}
 body.show-orig .vi{display:none}
 body:not(.show-orig) .orig{display:none}
-/* ---- điện thoại / màn hình hẹp: 1 cột, thanh bên xuống dưới (như blog) ---- */
-@media (max-width:920px){
-  .wrap{display:block;padding-top:30px}
-  main{max-width:none}
-  aside{position:static;max-height:none;margin-top:40px;overflow:visible}
-  .site-title{font-size:30px;line-height:40px}
-  .post h2,.hl h2{font-size:23px;line-height:32px}
-  .hero h3{font-size:23px;line-height:32px}
+/* ---- màn hình vừa: thu nhỏ thanh bên ---- */
+@media (max-width:1100px){
+  .wrap{gap:36px}
+  aside{flex-basis:260px}
 }
-@media (max-width:480px){
-  body{font-size:15px}.ov{padding:14px 16px 12px}
-  .card.row .ph{flex-basis:96px;width:96px;height:72px}
-  .card.row{gap:12px}
+/* ---- điện thoại / máy tính bảng: 1 cột, ô tìm kiếm lên đầu ---- */
+@media (max-width:920px){
+  .wrap{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-top:20px}
+  aside{display:contents}
+  aside>*{order:2}
+  aside>.search{order:-1;margin:0 0 22px}
+  aside>.side-first{margin-top:36px}
+  .plan{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px}
+  .plan::-webkit-scrollbar{display:none}
+  .plan li{flex:0 0 74%;max-width:300px;scroll-snap-align:start}
+  .rows{gap:22px 20px}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{padding:18px 16px 70px}
+  .topbar .in{padding:6px 12px}
+  .lede{font-size:16px}
+  .stats div{flex:1;min-width:0;padding:10px 12px}
+  .rows{grid-template-columns:1fr}
+  .card.row{flex-direction:row;gap:14px;border-top:0;border-bottom:1px solid var(--line2);padding:0 0 16px}
+  .card.row .ph{flex:0 0 104px;width:104px;height:78px;aspect-ratio:auto;margin:0;order:0}
+  .card.row .sm,.card.row .tp{display:none}
+  .card.row h3{font-size:16.5px;margin:0 0 4px}
+  .ov{padding:16px 16px 4px}
+  .ov li{padding-left:34px}
+  .ov li::before{font-size:26px}
+  .ov li b{font-size:18px}
+  .card.big h3{font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body data-view="home">
 {% macro flags(c) %}{% if c.level == 'nghiem-trong' %}<span class="flag sev">Nghiêm trọng</span>{% elif c.level == 'dac-biet' %}<span class="flag">Đặc biệt</span>{% endif %}{% if c.also %}<span class="flag">{{ c.also + 1 }} báo cùng đưa tin</span>{% endif %}{% endmacro %}
-{% macro photo(c) %}{% if c.image %}<a class="ph" href="{{ c.link }}" target="_blank" rel="noopener"><img src="{{ c.image }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="var p=this.parentNode,c=p.parentNode;p.remove();if(c.classList.contains('big'))c.classList.remove('big'),c.classList.add('row')"></a>{% endif %}{% endmacro %}
+{% macro photo(c) %}{% if c.image %}<a class="ph" href="{{ c.link }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="{{ c.image }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="var p=this.parentNode,c=p.parentNode;p.remove();if(c.classList.contains('big'))c.classList.remove('big'),c.classList.add('row')"></a>{% endif %}{% endmacro %}
 {% macro title(c) %}<a href="{{ c.link }}" target="_blank" rel="noopener"><span class="vi">{{ c.title_vi }}</span><span class="orig">{{ c.title }}</span></a>{% endmacro %}
 {% macro summ(c) %}{% if c.summary_vi %}<p class="sm"><span class="vi">{{ c.summary_vi }}</span><span class="orig">{{ c.summary }}</span></p>{% endif %}{% endmacro %}
-{% macro savebtn(c) %}<button class="save" type="button" data-link="{{ c.link }}" data-tv="{{ c.title_vi }}" data-to="{{ c.title if c.title != c.title_vi else '' }}" data-sv="{{ c.summary_vi }}" data-so="{{ c.summary if c.summary != c.summary_vi else '' }}" data-src="{{ c.source }}" data-hm="{{ c.hm }}">☆ Lưu</button>{% endmacro %}
+{% macro savebtn(c) %}<button class="save" type="button" aria-pressed="false" data-link="{{ c.link }}" data-tv="{{ c.title_vi }}" data-to="{{ c.title if c.title != c.title_vi else '' }}" data-sv="{{ c.summary_vi }}" data-so="{{ c.summary if c.summary != c.summary_vi else '' }}" data-src="{{ c.source }}" data-hm="{{ c.hm }}">Lưu</button>{% endmacro %}
 {% macro saveart(a) %}{{ savebtn({'link': a.link, 'title_vi': a.title_vi, 'title': a.title, 'summary_vi': a.summary_vi, 'summary': a.summary, 'source': a.source, 'hm': a.hm}) }}{% endmacro %}
 {% macro aflags(a) %}{% if a.lv or a.also %}<div class="flags">{% if a.lv == 'nghiem-trong' %}<span class="flag sev">Nghiêm trọng</span>{% elif a.lv == 'dac-biet' %}<span class="flag">Đặc biệt</span>{% endif %}{% if a.also %}<span class="flag">{{ a.also|length + 1 }} báo cùng đưa tin</span>{% endif %}</div>{% endif %}{% endmacro %}
-{% macro meta(c) %}<div class="m">{{ c.source }} · {{ c.hm }} · <a href="#chu-de-{{ c.tid }}">{{ c.tname }}</a>{{ savebtn(c) }}</div>{% endmacro %}
+{% macro meta(c) %}<div class="m">{{ c.source }} · {{ c.hm }}<span class="tp"> · <a href="#chu-de-{{ c.tid }}">{{ c.tname }}</a></span> {{ savebtn(c) }}</div>{% endmacro %}
 
-<div class="topbar"><div class="in" id="nav">
-  <a class="logo" href="#home" title="Trang chủ">NEWS</a>
+<nav class="topbar" aria-label="Menu chính"><div class="in" id="nav">
+  <a class="logo" href="#home" title="Trang chủ" aria-label="NEWS - Trang chủ">NEWS</a>
   <a href="#home" data-v="home">Trang chủ</a>
-  {% for g in groups %}<a href="#nhom-{{ g.id }}" data-g="{{ g.id }}">{{ g.emoji }} {{ g.short }}</a>{% endfor %}
-  <a href="#da-luu" data-v="saved">⭐ Đã lưu <span id="saved-n"></span></a>
+  {% for g in groups %}<a href="#nhom-{{ g.id }}" data-g="{{ g.id }}"><i class="dot"></i>{{ g.short }}</a>{% endfor %}
+  <a href="#da-luu" data-v="saved"><span class="bm"></span>Đã lưu <span id="saved-n"></span></a>
   {% if archive %}<a href="luu-tru.html">Lưu trữ</a>{% endif %}
   <span class="sp"></span>
   <label><input type="checkbox" id="orig"> Bản gốc</label>
-</div></div>
+</div></nav>
 
 <div class="wrap" id="top">
 <main>
   <!-- ===== TRANG CHỦ: tin nổi bật của 5 nhóm ===== -->
   <section id="v-home">
+    <div class="kicker">{{ news_date }}</div>
     <h1 class="site-title">Bản tin hàng ngày</h1>
-    <p class="intro">Tin tức của <b>{{ news_date }}</b> từ {{ n_sources }} nguồn báo uy tín trong và ngoài nước. Dưới đây là những tin đặc sắc, đặc biệt hoặc nghiêm trọng nhất của từng nhóm (được chọn theo số báo cùng đưa tin và các từ khóa quan trọng); bấm vào tên nhóm để xem tin cần nhớ của từng chủ đề.</p>
-    <p class="intro" style="font-size:14px;color:var(--mute)"><b style="color:var(--ink)">Gợi ý đọc trong 15 phút:</b> đọc trang chủ này (khoảng 4 phút) → vào từng nhóm trong 5 nhóm, mỗi nhóm khoảng 2 phút → chủ đề nào cần đào sâu thì bấm vào xem đầy đủ. Tin hay thì bấm “☆ Lưu”.</p>
+    <p class="lede">Những tin đáng đọc nhất của hôm qua, chọn lọc từ {{ n_sources }} nguồn báo uy tín trong và ngoài nước, đã dịch sang tiếng Việt. Tin được xếp theo số báo cùng đưa tin và mức độ quan trọng.</p>
+    <div class="stats">
+      <div><b>{{ n_sources }}</b><span>nguồn báo</span></div>
+      <div><b>{{ topics|length }}</b><span>chủ đề</span></div>
+      <div><b>{{ groups|sum(attribute='n_articles') }}</b><span>bài viết</span></div>
+    </div>
+    <ol class="plan" aria-label="Gợi ý đọc trong 15 phút">
+      <li><span class="t">~4 phút</span><b>Đọc trang chủ này</b>Nắm những tin nổi bật nhất của cả 5 nhóm.</li>
+      <li><span class="t">~2 phút / nhóm</span><b>Lướt từng nhóm</b>Mỗi chủ đề chỉ giữ 3 tin cần nhớ nhất.</li>
+      <li><span class="t">Khi cần</span><b>Đào sâu một chủ đề</b>Bấm “Lưu” ở tin hay để đọc lại sau.</li>
+    </ol>
     {% if hero %}
     <div class="hero-sec">
       <div class="label">Tin nổi bật nhất hôm nay</div>
@@ -196,16 +285,21 @@ body:not(.show-orig) .orig{display:none}
     </div>
     {% endif %}
     {% for g in groups %}
-    <section class="hl">
-      <h2><a href="#nhom-{{ g.id }}">{{ g.emoji }} {{ g.name }}</a></h2>
-      <p class="sub">{{ g.topics|length }} chủ đề · {{ g.n_articles }} bài</p>
-      {% for c in g.highlights %}
-        {% if loop.first and c.image %}
-        <article class="card big">{{ photo(c) }}<div class="flags">{{ flags(c) }}</div><h3>{{ title(c) }}</h3>{{ summ(c) }}{{ meta(c) }}</article>
-        {% else %}
+    <section class="hl" data-g="{{ g.id }}">
+      <div class="hl-head">
+        <h2><a href="#nhom-{{ g.id }}"><i class="dot"></i>{{ g.name }}</a></h2>
+        <p class="sub">{{ g.topics|length }} chủ đề · {{ g.n_articles }} bài</p>
+      </div>
+      {% set lead = g.highlights[0] if g.highlights and g.highlights[0].image else none %}
+      {% set others = g.highlights[1:] if lead else g.highlights %}
+      {% if lead %}<article class="card big">{{ photo(lead) }}<div class="flags">{{ flags(lead) }}</div><h3>{{ title(lead) }}</h3>{{ summ(lead) }}{{ meta(lead) }}</article>{% endif %}
+      {% if others %}
+      <div class="rows">
+      {% for c in others %}
         <article class="card row">{{ photo(c) }}<div class="tx"><div class="flags">{{ flags(c) }}</div><h3>{{ title(c) }}</h3>{{ summ(c) }}{{ meta(c) }}</div></article>
-        {% endif %}
       {% endfor %}
+      </div>
+      {% endif %}
       <a class="btn" href="#nhom-{{ g.id }}">Xem tất cả {{ g.name }}</a>
     </section>
     {% endfor %}
@@ -214,8 +308,8 @@ body:not(.show-orig) .orig{display:none}
   <!-- ===== TIN ĐÃ LƯU (lưu ngay trên thiết bị này, không bị xóa sau 30 ngày) ===== -->
   <section id="v-saved" hidden>
     <p class="crumb"><a href="#home">Trang chủ</a> › Tin đã lưu</p>
-    <h1 class="site-title">⭐ Tin đã lưu</h1>
-    <p class="intro">Bấm “☆ Lưu” dưới một tin để giữ lại tại đây (chỉ lưu tiêu đề, mô tả và đường dẫn nên rất nhẹ). Tin đã lưu <b>không bị xóa</b> khi tin cũ hơn 30 ngày được dọn. Danh sách này nằm trong trình duyệt của thiết bị bạn đang dùng; hãy bấm “Tải về máy” thỉnh thoảng để có bản sao lưu.</p>
+    <h1 class="site-title">Tin đã lưu</h1>
+    <p class="intro">Bấm “Lưu” dưới một tin để giữ lại tại đây (chỉ lưu tiêu đề, mô tả và đường dẫn nên rất nhẹ). Tin đã lưu <b>không bị xóa</b> khi tin cũ hơn 30 ngày được dọn. Danh sách này nằm trong trình duyệt của thiết bị bạn đang dùng; hãy bấm “Tải về máy” thỉnh thoảng để có bản sao lưu.</p>
     <div class="sv-tools">
       <button class="btn" type="button" id="sv-html">Tải về máy (đọc được)</button>
       <button class="btn" type="button" id="sv-json">Tải bản sao lưu</button>
@@ -229,7 +323,7 @@ body:not(.show-orig) .orig{display:none}
   {% for g in groups %}
   <section class="gh" id="gh-{{ g.id }}" data-g="{{ g.id }}" hidden>
     <p class="crumb"><a href="#home">Trang chủ</a> › {{ g.short }}</p>
-    <h1 class="site-title">{{ g.emoji }} {{ g.name }}</h1>
+    <h1 class="site-title"><i class="dot"></i>{{ g.name }}</h1>
     <p class="intro">{{ g.topics|length }} chủ đề · {{ g.n_articles }} bài. Bên dưới, mỗi chủ đề chỉ giữ <b>3 tin cần nhớ nhất</b> để bạn nắm nhanh. Muốn xem sâu hơn, bấm tên chủ đề:</p>
     <ul class="intro-list">{% for t in g.topics %}<li><a href="#chu-de-{{ t.id }}">{{ t.name }}</a></li>{% endfor %}</ul>
   </section>
@@ -247,7 +341,7 @@ body:not(.show-orig) .orig{display:none}
       <div class="ov"><h3>Cần nhớ</h3><ol>
       {% for a in t.must[:3] %}<li>{{ aflags(a) }}<b><span class="vi">{{ a.title_vi }}</span><span class="orig">{{ a.title }}</span></b>
         {% if a.summary_vi %}<span class="s"><span class="vi">{{ a.summary_vi|truncate(170, False, '…') }}</span><span class="orig">{{ a.summary|truncate(170, False, '…') }}</span></span>{% endif %}
-        <span class="src">{{ a.source }} · {{ a.hm }} · <a href="{{ a.link }}" target="_blank" rel="noopener">Đọc bài gốc</a>{{ saveart(a) }}</span></li>{% endfor %}
+        <span class="src">{{ a.source }} · {{ a.hm }} · <a href="{{ a.link }}" target="_blank" rel="noopener">Đọc bài gốc</a> {{ saveart(a) }}</span></li>{% endfor %}
       </ol></div>
       <a class="btn" href="#chu-de-{{ t.id }}">Xem đầy đủ {{ t.articles|length }} bài</a>
     </div>
@@ -256,14 +350,14 @@ body:not(.show-orig) .orig{display:none}
       <div class="ov"><h3>Cần nhớ <span class="rt">{{ t.must|length }} tin quan trọng nhất · đọc nhanh khoảng {{ t.read_min }} phút</span></h3><ol>
       {% for a in t.must %}<li>{{ aflags(a) }}<b><span class="vi">{{ a.title_vi }}</span><span class="orig">{{ a.title }}</span></b>
         {% if a.summary_vi %}<span class="s"><span class="vi">{{ a.summary_vi }}</span><span class="orig">{{ a.summary }}</span></span>{% endif %}
-        <span class="src">{{ a.source }} · {{ a.hm }}{% if a.also %} · cũng đưa tin: {{ a.also|map(attribute='source')|join(', ') }}{% endif %} · <a href="{{ a.link }}" target="_blank" rel="noopener">Đọc bài gốc</a>{{ saveart(a) }}</span></li>{% endfor %}
+        <span class="src">{{ a.source }} · {{ a.hm }}{% if a.also %} · cũng đưa tin: {{ a.also|map(attribute='source')|join(', ') }}{% endif %} · <a href="{{ a.link }}" target="_blank" rel="noopener">Đọc bài gốc</a> {{ saveart(a) }}</span></li>{% endfor %}
       </ol></div>
       {% if t.notable %}
       <h3 class="tier">Đáng chú ý <span>{{ t.notable|length }} tin</span></h3>
       <div class="list">
       {% for a in t.notable %}
         <div class="art">{{ aflags(a) }}<a class="t" href="{{ a.link }}" target="_blank" rel="noopener"><span class="vi">{{ a.title_vi }}</span><span class="orig">{{ a.title }}</span></a>
-          <div class="m">{{ a.source }} · {{ a.hm }}{{ saveart(a) }}</div>
+          <div class="m">{{ a.source }} · {{ a.hm }} {{ saveart(a) }}</div>
           {% if a.summary_vi %}<div class="sm clamp"><span class="vi">{{ a.summary_vi }}</span><span class="orig">{{ a.summary }}</span></div>{% endif %}</div>
       {% endfor %}</div>
       {% endif %}
@@ -272,7 +366,7 @@ body:not(.show-orig) .orig{display:none}
         <h3 class="tier">Tin khác <span>{{ t.rest|length }} tin, mới nhất trước</span></h3>
         {% for a in t.rest %}
         <div class="art mini"><a class="t" href="{{ a.link }}" target="_blank" rel="noopener"><span class="vi">{{ a.title_vi }}</span><span class="orig">{{ a.title }}</span></a>
-          <span class="m"> · {{ a.source }} · {{ a.hm }}</span>{{ saveart(a) }}</div>
+          <span class="m"> · {{ a.source }} · {{ a.hm }}</span> {{ saveart(a) }}</div>
         {% endfor %}
       </div>
       <button class="btn" type="button" data-more="{{ t.rest|length }}">Xem thêm {{ t.rest|length }} tin khác</button>
@@ -285,14 +379,14 @@ body:not(.show-orig) .orig{display:none}
 
 <aside class="side">
   <div class="search">
-    <input type="search" id="q" placeholder="Tìm kiếm ..." autocomplete="off">
+    <input type="search" id="q" placeholder="Tìm tin, chủ đề…" aria-label="Tìm kiếm" autocomplete="off">
     <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>
   </div>
   <div class="side-h side-first"><a href="#home" data-v="home">Trang chủ</a></div>
-  <div class="side-h" style="margin-top:12px"><a href="#da-luu" data-v="saved">⭐ Tin đã lưu</a></div>
+  <div class="side-h" style="margin-top:6px"><a href="#da-luu" data-v="saved"><span class="bm"></span>Tin đã lưu</a></div>
   {% for g in groups %}
-  <div class="side-h"><a href="#nhom-{{ g.id }}" data-g="{{ g.id }}">{{ g.emoji }} {{ g.short }}</a></div>
-  <ul>{% for t in g.topics %}<li data-n="{{ t.name }}"><a href="#chu-de-{{ t.id }}" data-t="{{ t.id }}">{{ t.name }}<span class="n">{{ t.n }}</span></a></li>{% endfor %}</ul>
+  <div class="side-h" data-g="{{ g.id }}"><a href="#nhom-{{ g.id }}" data-g="{{ g.id }}"><i class="dot"></i>{{ g.short }}</a></div>
+  <ul>{% for t in g.topics %}<li data-n="{{ t.name }}" data-g="{{ g.id }}"><a href="#chu-de-{{ t.id }}" data-t="{{ t.id }}">{{ t.name }}<span class="n">{{ t.n }}</span></a></li>{% endfor %}</ul>
   {% endfor %}
   {% if archive %}
   <div class="side-h">Lưu trữ</div>
@@ -336,6 +430,7 @@ body:not(.show-orig) .orig{display:none}
     $$("[data-v],[data-g],[data-t]", $("#nav")).concat($$(".side a[data-v],.side a[data-g],.side a[data-t]")).forEach(function (a) {
       var on = (a.dataset.v && a.dataset.v === view) || (a.dataset.g && gid && a.dataset.g === gid && view === "group") || (a.dataset.t && view === "topic" && a.dataset.t === id);
       a.classList.toggle("on", !!on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     if (!noScroll) window.scrollTo(0, 0);
   }
@@ -384,7 +479,7 @@ body:not(.show-orig) .orig{display:none}
   var okLink = function (u) { return /^https?:\/\//i.test(u || ""); };
   function refreshSaveButtons() {
     var set = {}; getSaved().forEach(function (x) { set[x.link] = 1; });
-    $$(".save").forEach(function (b) { var on = !!set[b.dataset.link]; b.classList.toggle("on", on); b.textContent = on ? "★ Đã lưu" : "☆ Lưu"; });
+    $$(".save").forEach(function (b) { var on = !!set[b.dataset.link]; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); b.textContent = on ? "Đã lưu" : "Lưu"; });
     var n = getSaved().length; $("#saved-n").textContent = n ? "(" + n + ")" : "";
   }
   document.addEventListener("click", function (e) {
@@ -402,13 +497,13 @@ body:not(.show-orig) .orig{display:none}
   function renderSaved() {
     var box = $("#sv-list"), list = getSaved().filter(function (x) { return okLink(x.link); });
     box.textContent = "";
-    if (!list.length) { box.appendChild(el("p", "empty", "Bạn chưa lưu tin nào. Bấm “☆ Lưu” dưới một tin để giữ lại.")); return; }
+    if (!list.length) { box.appendChild(el("p", "empty", "Bạn chưa lưu tin nào. Bấm “Lưu” dưới một tin để giữ lại.")); return; }
     list.forEach(function (x) {
       var d = el("div", "sv"), a = both("a", "t", x.tv, x.to);
       a.href = x.link; a.target = "_blank"; a.rel = "noopener";
       d.appendChild(a);
       if (x.sv || x.so) d.appendChild(both("div", "sm", x.sv, x.so));
-      var m = el("div", "m", [x.src, x.hm, x.at ? "đã lưu " + fmt(x.at) : ""].filter(Boolean).join(" · "));
+      var m = el("div", "m", [x.src, x.hm, x.at ? "đã lưu " + fmt(x.at) : ""].filter(Boolean).join(" · ") + " · ");
       var rm = el("button", "unsave", "Bỏ lưu"); rm.type = "button"; rm.dataset.link = x.link;
       rm.addEventListener("click", function (e) { e.stopPropagation(); putSaved(getSaved().filter(function (y) { return y.link !== x.link; })); renderSaved(); refreshSaveButtons(); });
       m.appendChild(rm); d.appendChild(m); box.appendChild(d);
