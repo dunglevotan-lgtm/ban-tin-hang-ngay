@@ -858,13 +858,17 @@ def build_site(out_dir, mode="yesterday"):
     with open(os.path.join(out_dir, "luu-tru.html"), "w", encoding="utf-8") as f:
         f.write('<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width, initial-scale=1"><title>Lưu trữ bản tin</title>'
-                '<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;800&display=swap" rel="stylesheet">'
-                '<style>body{margin:0;font:15px/27px "Noto Serif",Georgia,serif;color:#222}'
-                '.w{max-width:672px;margin:0 auto;padding:50px 15px}h1{font-size:36px;line-height:46px;font-weight:800;margin:0 0 16px}'
-                'a{color:#000;text-decoration:none;border-bottom:1px dotted #ccc}a:hover{color:#888}'
-                'li{margin:6px 0}</style></head><body><div class="w"><h1>Lưu trữ bản tin</h1>'
-                f'<p><a href="index.html">← Bản tin mới nhất</a></p><ul>{li}</ul>'
-                f'<p style="color:#888;font-size:13px">Tin cũ hơn {KEEP_DAYS} ngày được tự xóa. Tin bạn đã bấm “Lưu” thì được giữ lại.</p></div></body></html>')
+                '<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Newsreader:opsz,wght@6..72,700&display=swap" rel="stylesheet">'
+                '<style>:root{--bg:#faf8f4;--ink:#16181d;--mute:#666a74;--line:#e6e2d9;--card:#fff}'
+                '@media (prefers-color-scheme:dark){:root{--bg:#121316;--ink:#f2f2ee;--mute:#9da1ab;--line:#2d3037;--card:#1b1d22}}'
+                'body{margin:0;background:var(--bg);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink)}'
+                '.w{max-width:640px;margin:0 auto;padding:56px 20px}'
+                'h1{font:700 clamp(32px,6vw,44px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.01em;margin:0 0 18px}'
+                'a{color:inherit;text-decoration:none}.back{display:inline-block;margin:0 0 22px;color:var(--mute);border-bottom:1px solid var(--line)}.back:hover{color:var(--ink)}'
+                'ul{list-style:none;margin:0;padding:0}li a{display:block;margin:0 0 8px;padding:13px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-weight:500}'
+                'li a:hover{border-color:var(--ink)}p.n{color:var(--mute);font-size:13px;margin-top:22px}</style></head><body><div class="w"><h1>Lưu trữ bản tin</h1>'
+                f'<a class="back" href="index.html">← Bản tin mới nhất</a><ul>{li}</ul>'
+                f'<p class="n">Tin cũ hơn {KEEP_DAYS} ngày được tự xóa. Tin bạn đã bấm “Lưu” thì được giữ lại.</p></div></body></html>')
     print(f" Đã dựng trang: {out_dir} ({len(topics)} chủ đề)")
     return day
 
